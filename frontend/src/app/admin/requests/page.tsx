@@ -263,7 +263,7 @@ function MaintenanceRequestsContent() {
     p: string | null | undefined,
   ): "High" | "Medium" | "Low" => {
     const s = (p || "").toLowerCase();
-    if (s.includes("high")) return "High";
+    if (s.includes("high") || s.includes("urgent")) return "High";
     if (s.includes("low")) return "Low";
     return "Medium";
   };
@@ -1480,34 +1480,66 @@ function MaintenanceRequestsContent() {
                 onSubmit={handleSaveStatusModal}
                 className="p-4 sm:p-5 space-y-4"
               >
-                <div className="space-y-1.5">
-                  <label className="text-xs sm:text-sm font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider">
-                    Status
-                  </label>
-                  <DropdownSelect
-                    value={statusForm.status}
-                    onChange={(val) =>
-                      setStatusForm({ ...statusForm, status: val })
-                    }
-                    options={[
-                      {
-                        value: "Pending",
-                        label: "Pending",
-                        dotColor: "bg-amber-500",
-                      },
-                      {
-                        value: "In Progress",
-                        label: "In Progress",
-                        dotColor: "bg-blue-600",
-                      },
-                      {
-                        value: "Resolved",
-                        label: "Resolved",
-                        dotColor: "bg-emerald-500",
-                      },
-                    ]}
-                    className="w-full px-3.5 py-2.5 text-sm sm:text-base rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white font-medium"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="space-y-1.5">
+                    <label className="text-xs sm:text-sm font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider">
+                      Status
+                    </label>
+                    <DropdownSelect
+                      value={statusForm.status}
+                      onChange={(val) =>
+                        setStatusForm({ ...statusForm, status: val })
+                      }
+                      options={[
+                        {
+                          value: "Pending",
+                          label: "Pending",
+                          dotColor: "bg-amber-500",
+                        },
+                        {
+                          value: "In Progress",
+                          label: "In Progress",
+                          dotColor: "bg-blue-600",
+                        },
+                        {
+                          value: "Resolved",
+                          label: "Resolved",
+                          dotColor: "bg-emerald-500",
+                        },
+                      ]}
+                      className="w-full px-3.5 py-2.5 text-sm sm:text-base rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white font-medium"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs sm:text-sm font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider">
+                      Priority
+                    </label>
+                    <DropdownSelect
+                      value={statusForm.priority}
+                      onChange={(val) =>
+                        setStatusForm({ ...statusForm, priority: val })
+                      }
+                      options={[
+                        {
+                          value: "Low",
+                          label: "Low",
+                          dotColor: "bg-teal-500",
+                        },
+                        {
+                          value: "Medium",
+                          label: "Medium",
+                          dotColor: "bg-amber-500",
+                        },
+                        {
+                          value: "High",
+                          label: "High",
+                          dotColor: "bg-rose-500",
+                        },
+                      ]}
+                      className="w-full px-3.5 py-2.5 text-sm sm:text-base rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white font-medium"
+                    />
+                  </div>
                 </div>
 
                 <div className="space-y-1.5">
