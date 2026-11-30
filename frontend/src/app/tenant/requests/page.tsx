@@ -61,7 +61,6 @@ export default function TenantMaintenance() {
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [category, setCategory] = useState('Plumbing');
-    const [priority, setPriority] = useState('Medium');
     const [schedule, setSchedule] = useState('');
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -148,7 +147,6 @@ export default function TenantMaintenance() {
         setTitle(''); 
         setDescription(''); 
         setCategory('Plumbing'); 
-        setPriority('Medium'); 
         setSchedule(''); 
         setImageFile(null); 
         setFormError("");
@@ -170,7 +168,6 @@ export default function TenantMaintenance() {
             formData.append('title', title.trim());
             formData.append('description', description.trim());
             formData.append('category', category);
-            formData.append('priority', priority);
             if (schedule.trim()) formData.append('schedule', schedule.trim()); 
             if (imageFile) formData.append('attachment', imageFile);
 
@@ -318,38 +315,22 @@ export default function TenantMaintenance() {
                             />
                         </div>
 
-                        <div className="grid grid-cols-2 gap-3">
-                            <div>
-                                <label className="block text-sm font-bold text-slate-700 dark:text-zinc-300 mb-1.5">Category</label>
-                                <DropdownSelect 
-                                    value={category} 
-                                    onChange={(val) => setCategory(val)} 
-                                    options={[
-                                        "Plumbing",
-                                        "Electrical",
-                                        "HVAC",
-                                        "Furniture",
-                                        "Internet",
-                                        "Appliance",
-                                        "Other"
-                                    ]}
-                                    className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-zinc-400 dark:focus:border-zinc-600 text-slate-900 dark:text-white"
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-sm font-bold text-slate-700 dark:text-zinc-300 mb-1.5">Priority</label>
-                                <DropdownSelect 
-                                    value={priority} 
-                                    onChange={(val) => setPriority(val)} 
-                                    options={[
-                                        { value: "Low", label: "Low", dotColor: "bg-blue-500" },
-                                        { value: "Medium", label: "Medium", dotColor: "bg-emerald-500" },
-                                        { value: "High", label: "High", dotColor: "bg-amber-500" },
-                                        { value: "Urgent", label: "Urgent", dotColor: "bg-rose-500" },
-                                    ]}
-                                    className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-zinc-400 dark:focus:border-zinc-600 text-slate-900 dark:text-white"
-                                />
-                            </div>
+                        <div>
+                            <label className="block text-sm font-bold text-slate-700 dark:text-zinc-300 mb-1.5">Category</label>
+                            <DropdownSelect 
+                                value={category} 
+                                onChange={(val) => setCategory(val)} 
+                                options={[
+                                    "Plumbing",
+                                    "Electrical",
+                                    "HVAC",
+                                    "Furniture",
+                                    "Internet",
+                                    "Appliance",
+                                    "Other"
+                                ]}
+                                className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-zinc-400 dark:focus:border-zinc-600 text-slate-900 dark:text-white"
+                            />
                         </div>
 
                         <div>

@@ -68,7 +68,6 @@ export default function TenantChatPopup() {
   const [maintTitle, setMaintTitle] = useState("");
   const [maintDesc, setMaintDesc] = useState("");
   const [maintCategory, setMaintCategory] = useState("Plumbing");
-  const [maintPriority, setMaintPriority] = useState("Medium");
   const [maintImage, setMaintImage] = useState<File | null>(null);
   const [maintImagePreview, setMaintImagePreview] = useState<string | null>(null);
   const [isSubmittingMaint, setIsSubmittingMaint] = useState(false);
@@ -310,7 +309,6 @@ export default function TenantChatPopup() {
       formData.append("title", maintTitle.trim());
       formData.append("description", maintDesc.trim());
       formData.append("category", maintCategory);
-      formData.append("priority", maintPriority);
       if (maintImage) {
         formData.append("attachment", maintImage);
       }
@@ -839,39 +837,21 @@ export default function TenantChatPopup() {
                       />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2">
-                      <div>
-                        <label className="text-[11px] font-bold text-slate-600 dark:text-[#b0b3b8] block mb-1">
-                          Category
-                        </label>
-                        <select
-                          value={maintCategory}
-                          onChange={(e) => setMaintCategory(e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-[#3a3b3c] border border-slate-200 dark:border-[#4e4f50] text-slate-900 dark:text-[#e4e6eb] outline-none"
-                        >
-                          <option value="Plumbing">Plumbing</option>
-                          <option value="Electrical">Electrical</option>
-                          <option value="Appliance">Appliance</option>
-                          <option value="Carpentry">Carpentry</option>
-                          <option value="General">General</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="text-[11px] font-bold text-slate-600 dark:text-[#b0b3b8] block mb-1">
-                          Priority
-                        </label>
-                        <select
-                          value={maintPriority}
-                          onChange={(e) => setMaintPriority(e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-[#3a3b3c] border border-slate-200 dark:border-[#4e4f50] text-slate-900 dark:text-[#e4e6eb] outline-none"
-                        >
-                          <option value="Low">Low</option>
-                          <option value="Medium">Medium</option>
-                          <option value="High">High</option>
-                          <option value="Urgent">Urgent</option>
-                        </select>
-                      </div>
+                    <div>
+                      <label className="text-[11px] font-bold text-slate-600 dark:text-[#b0b3b8] block mb-1">
+                        Category
+                      </label>
+                      <select
+                        value={maintCategory}
+                        onChange={(e) => setMaintCategory(e.target.value)}
+                        className="w-full px-2.5 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-[#3a3b3c] border border-slate-200 dark:border-[#4e4f50] text-slate-900 dark:text-[#e4e6eb] outline-none"
+                      >
+                        <option value="Plumbing">Plumbing</option>
+                        <option value="Electrical">Electrical</option>
+                        <option value="Appliance">Appliance</option>
+                        <option value="Carpentry">Carpentry</option>
+                        <option value="General">General</option>
+                      </select>
                     </div>
 
                     <div>

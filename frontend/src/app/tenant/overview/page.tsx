@@ -16,7 +16,9 @@ import {
   Calendar,
   AlertCircle,
   Wallet,
-  TrendingUp,
+  Wrench,
+  MessageSquare,
+  ArrowRight,
 } from "lucide-react";
 
 function AnimatedBalance({ value }: { value: number }) {
@@ -26,7 +28,7 @@ function AnimatedBalance({ value }: { value: number }) {
     if (value > 0) {
       let start = 0;
       const end = value;
-      const duration = 800;
+      const duration = 600;
       const increment = end / (duration / 16);
 
       const timer = setInterval(() => {
@@ -100,17 +102,19 @@ export default function TenantDashboard() {
           paymentMethod: tx.payment_method || "E-Wallet",
           referenceNumber:
             tx.reference_number ||
-            tx.reference_number ||
-            (tx.id ? `REF-${tx.id}` : "—"),
+            (tx.id ? `REF-${String(tx.id).padStart(6, "0")}` : "—"),
           invoiceNumber: tx.invoice_number || null,
           date:
             tx.payment_date || tx.created_at
-              ? new Date(tx.payment_date || tx.created_at).toLocaleDateString()
+              ? new Date(tx.payment_date || tx.created_at).toLocaleDateString(
+                  "en-US",
+                  { month: "short", day: "numeric", year: "numeric" },
+                )
               : "N/A",
           amount: parseFloat(tx.amount_paid || tx.total_amount || 0),
           status:
             tx.status === "Verified" || tx.status === "Approved"
-              ? "Paid"
+              ? "Verified"
               : tx.status || "Paid",
         })),
         recentActivities: (data.recentActivities || []).map((act: any) => ({
@@ -120,9 +124,14 @@ export default function TenantDashboard() {
           category: act.category || "Account",
           status:
             act.status === "Verified" || act.status === "Approved"
-              ? "Paid"
+              ? "Verified"
               : act.status || "Updated",
-          date: act.date ? new Date(act.date).toLocaleDateString() : "N/A",
+          date: act.date
+            ? new Date(act.date).toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+              })
+            : "N/A",
         })),
         unreadCount: unreadRes.data?.unreadCount || 0,
         announcements: announcementsRes.data || [],
@@ -180,7 +189,9 @@ export default function TenantDashboard() {
     .filter(
       (tx: any) =>
         tx.type === "payment" &&
-        (tx.status === "Paid" || tx.status === "Approved"),
+        (tx.status === "Paid" ||
+          tx.status === "Approved" ||
+          tx.status === "Verified"),
     )
     .reduce((sum: number, tx: any) => sum + (tx.amount || 0), 0);
 
@@ -189,97 +200,69 @@ export default function TenantDashboard() {
       ? tenantData.announcements[0]
       : null;
 
-  // 1:1 SKELETON LOADER
+  const formatDueDateDisplay = (dateValue: any) => {
+    if (!dateValue) return "5th of the month";
+    try {
+      const d = new Date(dateValue);
+      if (isNaN(d.getTime())) return String(dateValue);
+      return d.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+    } catch {
+      return String(dateValue);
+    }
+  };
+
+  // SKELETON LOADER
   if (isLoading || !isMounted) {
     return (
-      <div className="w-full h-full flex-1 flex flex-col gap-4 pb-1 font-sans text-slate-900 dark:text-slate-100 animate-pulse overflow-hidden">
+      <div
+        className="w-full flex-1 flex flex-col gap-5 pb-6 font-sans text-slate-900 dark:text-slate-100 animate-pulse"
+        suppressHydrationWarning
+      >
         {/* Header Skeleton */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
-          <div>
-            <div className="h-7 w-64 bg-slate-200 dark:bg-slate-800 rounded-lg"></div>
-            <div className="h-3.5 w-80 bg-slate-200 dark:bg-slate-800 rounded-md mt-2"></div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <div className="space-y-2">
+            <div className="h-7 w-56 bg-slate-200 dark:bg-slate-800 rounded-lg"></div>
+            <div className="h-4 w-40 bg-slate-200 dark:bg-slate-800 rounded-md"></div>
           </div>
-          <div className="h-12 w-full sm:w-80 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl"></div>
-        </div>
-
-        {/* Telemetry Ribbon Card Skeleton */}
-        <div className="grid grid-cols-1 gap-3 shrink-0">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-xs flex items-center justify-between">
-            <div className="space-y-1.5 flex-1">
-              <div className="h-2.5 w-24 bg-slate-200 dark:bg-slate-800 rounded"></div>
-              <div className="h-6 w-32 bg-slate-200 dark:bg-slate-800 rounded-md"></div>
-              <div className="h-2.5 w-20 bg-slate-200 dark:bg-slate-800 rounded"></div>
-            </div>
-            <div className="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+          <div className="flex items-center gap-2.5">
+            <div className="h-9 w-32 bg-slate-200 dark:bg-slate-800 rounded-lg"></div>
+            <div className="h-9 w-32 bg-slate-200 dark:bg-slate-800 rounded-lg"></div>
           </div>
         </div>
 
-        {/* 3. Main Split Section Skeleton */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 flex-1 min-h-0">
-          {/* Statement & Recent Payments Box Skeleton */}
-          <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs flex flex-col justify-between h-full min-h-[380px] overflow-hidden">
-            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
-              <div className="space-y-1">
-                <div className="h-4 w-52 bg-slate-200 dark:bg-slate-800 rounded"></div>
-                <div className="h-3 w-64 bg-slate-200 dark:bg-slate-800 rounded"></div>
-              </div>
-              <div className="h-8 w-32 bg-slate-200 dark:bg-slate-800 rounded-lg"></div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 mt-3">
-              <div className="md:col-span-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 p-4 space-y-3">
-                <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded"></div>
-                <div className="space-y-2 pt-2">
-                  <div className="h-3 w-full bg-slate-200 dark:bg-slate-800 rounded"></div>
-                  <div className="h-3 w-full bg-slate-200 dark:bg-slate-800 rounded"></div>
-                  <div className="h-3 w-full bg-slate-200 dark:bg-slate-800 rounded"></div>
-                </div>
-                <div className="h-9 w-full bg-slate-200 dark:bg-slate-800 rounded-lg mt-4"></div>
-              </div>
-              <div className="md:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 p-4 space-y-2.5">
-                {[...Array(4)].map((_, i) => (
-                  <div
-                    key={i}
-                    className="h-12 bg-slate-200/70 dark:bg-slate-800/60 rounded-lg"
-                  ></div>
-                ))}
-              </div>
-            </div>
+        {/* 2-Column Responsive Skeleton */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div className="lg:col-span-7 xl:col-span-8 space-y-5">
+            <div className="h-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5"></div>
+            <div className="h-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5"></div>
           </div>
-
-          {/* Recent Transactions Skeleton */}
-          <div className="lg:col-span-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs flex flex-col justify-between h-full min-h-[380px] overflow-hidden">
-            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
-              <div className="h-4 w-36 bg-slate-200 dark:bg-slate-800 rounded"></div>
-              <div className="h-3.5 w-16 bg-slate-200 dark:bg-slate-800 rounded"></div>
-            </div>
-            <div className="space-y-2.5 my-auto">
-              {[...Array(4)].map((_, i) => (
-                <div
-                  key={i}
-                  className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 flex items-center justify-between"
-                >
-                  <div className="space-y-1 flex-1">
-                    <div className="h-3 w-32 bg-slate-200 dark:bg-slate-800 rounded"></div>
-                    <div className="h-2.5 w-20 bg-slate-200 dark:bg-slate-800 rounded"></div>
-                  </div>
-                  <div className="h-4 w-16 bg-slate-200 dark:bg-slate-800 rounded"></div>
-                </div>
-              ))}
-            </div>
-            <div className="h-3 w-28 bg-slate-200 dark:bg-slate-800 rounded mx-auto mt-2"></div>
+          <div className="lg:col-span-5 xl:col-span-4 space-y-5">
+            <div className="h-44 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5"></div>
+            <div className="h-60 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5"></div>
           </div>
         </div>
       </div>
     );
   }
 
-  // REAL UI RENDER
+  const remainingBalance = Number(
+    currentBill?.remainingBalance ?? tenantData.balanceDue ?? 0,
+  );
+  const hasActiveBalance = remainingBalance > 0;
+
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col gap-3.5 font-sans text-slate-900 dark:text-slate-100 overflow-hidden">
-      {/* Header Strip */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
-        <div className="shrink-0">
-          <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+    <div
+      className="w-full flex-1 flex flex-col gap-5 pb-8 font-sans text-slate-900 dark:text-slate-100"
+      suppressHydrationWarning
+    >
+      {/* 1. Header Banner */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
             Hello, {userName.split(" ")[0] || "Resident"}
           </h1>
           <div className="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -296,574 +279,518 @@ export default function TenantDashboard() {
             </span>
           </div>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Track your bills, monitor utilities, and view payment history.
+            Track your monthly billing statement, verified payment receipts, and
+            room notices.
           </p>
         </div>
-
-        {latestAnnouncement && (
-          <div className="flex items-start gap-2.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs max-w-xl w-full lg:w-auto">
-            <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center shrink-0 mt-0.5">
-              <Bell className="w-4 h-4" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">
-                  Announcement
-                </span>
-                <span className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100">
-                  {latestAnnouncement.title}
-                </span>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
-                  &bull;{" "}
-                  {new Date(latestAnnouncement.created_at).toLocaleDateString()}
-                </span>
-              </div>
-              {latestAnnouncement.content &&
-                latestAnnouncement.content.trim() !==
-                  latestAnnouncement.title?.trim() && (
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 whitespace-pre-wrap break-words">
-                    {latestAnnouncement.content}
-                  </p>
-                )}
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">
-                Issued by:{" "}
-                {latestAnnouncement.created_by_name &&
-                !latestAnnouncement.created_by_name
-                  .toLowerCase()
-                  .includes("master")
-                  ? latestAnnouncement.created_by_name
-                  : "Administrator"}
-              </p>
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* 2. Single-Row Balance & Action Required Strip */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 shrink-0 items-stretch">
-        {/* Left Side: Total Outstanding Balance */}
-        <div
-          className={`${
-            isOverdue || isDueSoon ? "lg:col-span-4" : "lg:col-span-12"
-          } bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-xs flex items-center justify-between`}
-        >
-          <div>
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Total Outstanding
-            </span>
-            <div
-              className={`text-xl sm:text-2xl font-black font-mono mt-0.5 leading-tight ${
-                tenantData.balanceDue > 0
-                  ? "text-rose-600 dark:text-rose-400"
-                  : "text-slate-900 dark:text-slate-100"
-              }`}
-            >
-              <AnimatedBalance value={tenantData.balanceDue} />
+      {/* Critical Alert (Overdue, Due Soon or Announcement) */}
+      {isOverdue && (
+        <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-rose-900 dark:text-rose-200">
+          <div className="flex items-start sm:items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-rose-100 dark:bg-rose-900/60 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0">
+              <AlertCircle className="w-5 h-5" />
             </div>
-            <div className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1">
-              {tenantData.balanceDue > 0 ? (
-                <span
-                  className={
-                    daysUntilDue < 0
-                      ? "text-rose-600 dark:text-rose-400 font-bold"
-                      : "text-amber-600 dark:text-amber-400 font-bold"
-                  }
-                >
-                  {daysUntilDue < 0
-                    ? `Overdue by ${Math.abs(daysUntilDue)} day${Math.abs(daysUntilDue) === 1 ? "" : "s"}`
-                    : daysUntilDue === 0
-                      ? "Due today"
-                      : `Due in ${daysUntilDue} days`}
-                </span>
-              ) : (
-                <span className="text-slate-500 dark:text-slate-400 font-bold">
-                  Account Settled
-                </span>
-              )}
-            </div>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center shrink-0">
-            <Wallet className="w-5 h-5" />
-          </div>
-        </div>
-
-        {/* Right Side: Action Required (Overdue or Due Soon) */}
-        {isOverdue && (
-          <div className="lg:col-span-8 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 text-rose-700 dark:text-rose-400 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
-            <div className="flex items-start sm:items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 flex items-center justify-center shrink-0">
-                <AlertCircle className="w-4.5 h-4.5" />
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs sm:text-sm font-bold text-rose-800 dark:text-rose-300">
-                    Action Required &bull; Payment Overdue for
-                  </span>
-                  <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30">
-                    {currentBill.month}
-                  </span>
-                </div>
-                <p className="text-xs sm:text-[13px] text-rose-700 dark:text-rose-200/90 mt-0.5">
-                  Your balance of{" "}
-                  <strong className="font-mono font-bold text-rose-900 dark:text-rose-300">
-                    ₱{Number(currentBill.remainingBalance).toLocaleString()}
-                  </strong>{" "}
-                  was due on {currentBill.dueDate}. Please settle your invoice
-                  immediately to prevent late penalties.
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/tenant/bill_and_payment"
-              className="px-3.5 py-2 text-xs sm:text-[13px] font-bold rounded-lg bg-rose-600 hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-600 text-white transition-all shrink-0 self-start sm:self-center shadow-xs flex items-center gap-1.5"
-            >
-              <span>Settle Overdue Bill</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        )}
-
-        {!isOverdue && isDueSoon && (
-          <div className="lg:col-span-8 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-amber-700 dark:text-amber-400 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
-            <div className="flex items-start sm:items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30 flex items-center justify-center shrink-0">
-                <Clock className="w-4.5 h-4.5" />
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs sm:text-sm font-bold text-amber-800 dark:text-amber-300">
-                    Payment Reminder &bull; Invoice Due Soon
-                  </span>
-                  <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">
-                    {currentBill.month}
-                  </span>
-                </div>
-                <p className="text-xs sm:text-[13px] text-amber-700 dark:text-amber-200/90 mt-0.5">
-                  Your statement balance of{" "}
-                  <strong className="font-mono font-bold text-amber-900 dark:text-amber-300">
-                    ₱{Number(currentBill.remainingBalance).toLocaleString()}
-                  </strong>{" "}
-                  is due on {currentBill.dueDate}. Settle early to keep your
-                  account clear.
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/tenant/bill_and_payment"
-              className="px-3.5 py-2 text-xs sm:text-[13px] font-bold rounded-lg bg-amber-500 hover:bg-amber-600 text-white transition-all shrink-0 self-start sm:self-center shadow-xs flex items-center gap-1.5"
-            >
-              <span>View & Pay Invoice</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        )}
-      </div>
-
-      {/* Current Billing Statement & Recent Payments + Recent Account Activity */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-1 gap-4 flex-1 h-full min-h-[540px] items-stretch">
-        {/* Current Billing Statement & Recent Payments */}
-        <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs flex flex-col justify-between h-full min-h-[540px] overflow-hidden">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
             <div>
-              <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                <CreditCard className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400" />
-                <span>Current Billing Statement &amp; Recent Payments</span>
-              </h2>
-              <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">
-                View your monthly rent, utility charges, and payment history.
+              <div className="flex items-center gap-2">
+                <span className="text-xs sm:text-sm font-bold text-rose-900 dark:text-rose-200">
+                  Statement Overdue
+                </span>
+                <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-rose-200/60 dark:bg-rose-900/80 text-rose-900 dark:text-rose-200">
+                  {currentBill?.month || "Current Cycle"}
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-rose-700 dark:text-rose-300/90 mt-0.5">
+                Balance of{" "}
+                <strong className="font-mono font-bold text-rose-950 dark:text-rose-100">
+                  ₱{remainingBalance.toLocaleString()}
+                </strong>{" "}
+                was due on {formatDueDateDisplay(currentBill?.dueDate)}. Settle
+                now to maintain your active room reservation.
               </p>
             </div>
+          </div>
+          <Link
+            href="/tenant/bill_and_payment"
+            className="px-3.5 py-2 text-xs sm:text-[13px] font-bold rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition-colors shrink-0 flex items-center gap-1.5 self-start sm:self-center shadow-xs"
+          >
+            <span>Settle via E-Wallet</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      )}
 
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 text-xs sm:text-[13px] font-bold shrink-0 self-start sm:self-center">
-              <Calendar className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-              <span>
-                Due Date:{" "}
-                <span className="font-mono font-extrabold text-slate-900 dark:text-white">
-                  {currentBill?.dueDate
-                    ? new Date(currentBill.dueDate).toLocaleDateString(
-                        "en-US",
-                        {
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric",
-                        },
-                      )
-                    : billDueDate.toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                      })}
+      {!isOverdue && isDueSoon && (
+        <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-amber-900 dark:text-amber-200">
+          <div className="flex items-start sm:items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-amber-100 dark:bg-amber-900/60 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0">
+              <Clock className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs sm:text-sm font-bold text-amber-900 dark:text-amber-200">
+                  Invoice Due Soon
                 </span>
+                <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-200/60 dark:bg-amber-900/80 text-amber-900 dark:text-amber-200">
+                  {currentBill?.month || "Current Cycle"}
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-amber-700 dark:text-amber-300/90 mt-0.5">
+                Balance of{" "}
+                <strong className="font-mono font-bold text-amber-950 dark:text-amber-100">
+                  ₱{remainingBalance.toLocaleString()}
+                </strong>{" "}
+                is due on {formatDueDateDisplay(currentBill?.dueDate)} (
+                {daysUntilDue} day{daysUntilDue === 1 ? "" : "s"} left).
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/tenant/bill_and_payment"
+            className="px-3.5 py-2 text-xs sm:text-[13px] font-bold rounded-lg bg-amber-600 hover:bg-amber-700 text-white transition-colors shrink-0 flex items-center gap-1.5 self-start sm:self-center shadow-xs"
+          >
+            <span>Pay Statement</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      )}
+
+      {latestAnnouncement && (
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex items-start gap-3 shadow-2xs">
+          <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center shrink-0 mt-0.5">
+            <Bell className="w-4 h-4" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                Notice
+              </span>
+              <h2 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
+                {latestAnnouncement.title}
+              </h2>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                &bull;{" "}
+                {new Date(latestAnnouncement.created_at).toLocaleDateString(
+                  "en-US",
+                  { month: "short", day: "numeric", year: "numeric" },
+                )}
               </span>
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 flex-1 h-full mt-3 min-h-0 overflow-hidden">
-            {/* Left Column: Active Monthly Statement Breakdown */}
-            <div className="md:col-span-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 flex flex-col justify-between min-h-0">
-              <div>
-                <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-200 dark:border-slate-800">
-                  <div className="min-w-0">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
-                      Active Statement
-                    </span>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 truncate mt-0.5">
-                      {currentBill?.hasBill
-                        ? currentBill.month
-                        : "Current Billing Cycle"}
-                    </h3>
-                    <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 block truncate mt-0.5">
-                      {currentBill?.invoice_number ||
-                        (currentBill?.id
-                          ? `INV-${String(currentBill.id).padStart(6, "0")}`
-                          : "No Pending Invoice")}
-                    </span>
-                  </div>
-
-                  <span
-                    className={`px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wide shrink-0 ${
-                      !currentBill?.hasBill
-                        ? "bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
-                        : currentBill.remainingBalance <= 0 ||
-                            currentBill.status === "Paid"
-                          ? "bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-400 border border-teal-200 dark:border-teal-500/30"
-                          : isOverdue
-                            ? "bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30"
-                            : "bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30"
-                    }`}
-                  >
-                    {!currentBill?.hasBill
-                      ? "No Bill"
-                      : currentBill.remainingBalance <= 0
-                        ? "Paid"
-                        : currentBill.status || "Active"}
-                  </span>
-                </div>
-
-                {/* Itemized Charges */}
-                <div className="py-3 space-y-2 text-[13px] sm:text-sm">
-                  <div className="flex items-center justify-between py-0.5">
-                    <span className="text-slate-600 dark:text-slate-400 font-medium flex items-center gap-2">
-                      <Building2 className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
-                      <span>Room Rent</span>
-                    </span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
-                      ₱
-                      {Number(
-                        currentBill?.breakdown?.rent || 0,
-                      ).toLocaleString()}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between py-0.5">
-                    <span className="text-slate-600 dark:text-slate-400 font-medium flex items-center gap-2">
-                      <Droplets className="w-4 h-4 text-sky-500 dark:text-sky-400" />
-                      <span>Water Bill</span>
-                    </span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
-                      ₱
-                      {Number(
-                        currentBill?.hasBill
-                          ? (currentBill?.breakdown?.water ?? 300)
-                          : 300,
-                      ).toLocaleString()}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between py-0.5">
-                    <span className="text-slate-600 dark:text-slate-400 font-medium flex items-center gap-2">
-                      <Zap className="w-4 h-4 text-amber-500 dark:text-amber-400" />
-                      <span>Electricity Bill</span>
-                    </span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
-                      ₱
-                      {Number(
-                        currentBill?.hasBill
-                          ? (currentBill?.breakdown?.electricity ?? 500)
-                          : 500,
-                      ).toLocaleString()}
-                    </span>
-                  </div>
-
-                  {(currentBill?.additionalCharges &&
-                  currentBill.additionalCharges.length > 0
-                    ? currentBill.additionalCharges
-                    : (currentBill?.breakdown?.other || 0) > 0
-                      ? [
-                          {
-                            label:
-                              currentBill?.notes &&
-                              currentBill.notes !== "Auto-generated bill"
-                                ? currentBill.notes
-                                : "Additional Charge",
-                            amount: currentBill.breakdown.other,
-                          },
-                        ]
-                      : []
-                  ).map(
-                    (
-                      charge: { label: string; amount: number },
-                      idx: number,
-                    ) => (
-                      <div
-                        key={idx}
-                        className="flex items-center justify-between py-0.5"
-                      >
-                        <span className="text-slate-600 dark:text-slate-400 font-medium flex items-center gap-2 min-w-0 pr-2">
-                          <AlertCircle className="w-4 h-4 text-rose-500 dark:text-rose-400 shrink-0" />
-                          <span className="truncate">{charge.label}</span>
-                        </span>
-                        <span className="font-mono font-bold text-slate-900 dark:text-slate-100 shrink-0">
-                          ₱{Number(charge.amount || 0).toLocaleString()}
-                        </span>
-                      </div>
-                    ),
-                  )}
-
-                  <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                    <span className="font-extrabold text-sm sm:text-[15px] text-slate-800 dark:text-slate-200">
-                      Total Statement
-                    </span>
-                    <span className="font-mono font-black text-base sm:text-lg text-slate-900 dark:text-slate-100">
-                      ₱{Number(currentBill?.totalAmount || 0).toLocaleString()}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between text-teal-600 dark:text-teal-400 font-semibold text-[13px] sm:text-sm">
-                    <span>Amount Paid</span>
-                    <span className="font-mono font-bold">
-                      ₱{Number(currentBill?.amountPaid || 0).toLocaleString()}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Balance & Quick Action */}
-              <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 space-y-2">
-                <div className="flex items-baseline justify-between">
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
-                      Balance
-                    </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                      Due: {currentBill?.dueDate || "5th of month"}
-                    </span>
-                  </div>
-                  <span
-                    className={`text-xl sm:text-2xl font-black font-mono ${
-                      Number(
-                        currentBill?.remainingBalance ?? tenantData.balanceDue,
-                      ) > 0
-                        ? "text-rose-600 dark:text-rose-400"
-                        : "text-teal-600 dark:text-teal-400"
-                    }`}
-                  >
-                    ₱
-                    {Number(
-                      currentBill?.remainingBalance ??
-                        tenantData.balanceDue ??
-                        0,
-                    ).toLocaleString()}
-                  </span>
-                </div>
-
-                <Link
-                  href="/tenant/bill_and_payment"
-                  className={`w-full py-2 px-3 rounded-lg text-[13px] sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5 ${
-                    Number(
-                      currentBill?.remainingBalance ?? tenantData.balanceDue,
-                    ) > 0
-                      ? "bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white shadow-xs"
-                      : "bg-slate-200/80 hover:bg-slate-300/70 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200"
-                  }`}
-                >
-                  <CreditCard className="w-4 h-4" />
-                  <span>
-                    {Number(
-                      currentBill?.remainingBalance ?? tenantData.balanceDue,
-                    ) > 0
-                      ? "Pay using E-Wallet"
-                      : "View Billing Statement"}
-                  </span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Column: Recent Payment Transactions */}
-            <div className="md:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40 p-3.5 flex flex-col min-h-0 overflow-hidden">
-              <div className="flex items-center justify-between pb-2.5 border-b border-slate-200 dark:border-slate-800 shrink-0">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-teal-600 dark:text-teal-400" />
-                  <span className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100">
-                    Payment Transactions
-                  </span>
-                </div>
-                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                  {tenantData.recentTransactions.length} Record
-                  {tenantData.recentTransactions.length !== 1 ? "s" : ""}
-                </span>
-              </div>
-
-              <div className="relative flex-1 mt-2 min-h-[380px]">
-                <div className="absolute inset-0 overflow-y-auto custom-scrollbar space-y-2 pr-1.5">
-                  {tenantData.recentTransactions &&
-                  tenantData.recentTransactions.length > 0 ? (
-                    tenantData.recentTransactions.map(
-                      (tx: any, idx: number) => (
-                        <div
-                          key={tx.id || idx}
-                          className="p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/90 flex items-center justify-between gap-2.5 shadow-2xs"
-                        >
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
-                                {tx.description}
-                              </p>
-                              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/30">
-                                {tx.paymentMethod || "E-Wallet"}
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-2 mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 font-mono">
-                              <span>{tx.referenceNumber}</span>
-                              <span>&bull;</span>
-                              <span>{tx.date}</span>
-                            </div>
-                          </div>
-
-                          <div className="text-right shrink-0">
-                            <p className="text-sm sm:text-base font-black font-mono text-slate-900 dark:text-slate-100">
-                              ₱{Number(tx.amount || 0).toLocaleString()}
-                            </p>
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase text-teal-600 dark:text-teal-400">
-                              <span className="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400"></span>
-                              {tx.status || "Paid"}
-                            </span>
-                          </div>
-                        </div>
-                      ),
-                    )
-                  ) : (
-                    <div className="flex flex-col items-center justify-center h-full text-center p-6 text-slate-500 dark:text-slate-400">
-                      <Wallet className="w-8 h-8 opacity-35 mb-2" />
-                      <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
-                        No payment transactions recorded yet
-                      </p>
-                      <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
-                        Once you settle a monthly statement via QR Ph or cash at
-                        the admin office, your official receipts will appear
-                        here.
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
+            {latestAnnouncement.content && (
+              <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed whitespace-pre-wrap break-words">
+                {latestAnnouncement.content}
+              </p>
+            )}
+            <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
+              Posted by:{" "}
+              {latestAnnouncement.created_by_name &&
+              !latestAnnouncement.created_by_name
+                .toLowerCase()
+                .includes("master")
+                ? latestAnnouncement.created_by_name
+                : "Boarding House Management"}
+            </p>
           </div>
         </div>
+      )}
 
-        {/* Recent Account Activity */}
-        <div className="lg:col-span-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs flex flex-col justify-between h-full min-h-[540px] overflow-hidden">
-          <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
-            <div>
-              <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                <Clock className="w-4.5 h-4.5 text-slate-500 dark:text-slate-400" />
-                <span>Recent Activity</span>
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Tracks data changes in your account
-              </p>
+      {/* Main Dashboard*/}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {/* LEFT COLUMN: Active Bill */}
+        <div className="lg:col-span-7 xl:col-span-8 space-y-5">
+          {/* Active Monthly Billing Statement */}
+          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div>
+                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                  <CreditCard className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400" />
+                  <span>
+                    Current Statement &bull;{" "}
+                    {currentBill?.month || "Active Billing Cycle"}
+                  </span>
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Invoice Ref:{" "}
+                  <span className="font-mono font-medium text-slate-700 dark:text-slate-300">
+                    {currentBill?.invoice_number ||
+                      (currentBill?.id
+                        ? `INV-${String(currentBill.id).padStart(6, "0")}`
+                        : "No Pending Statement")}
+                  </span>
+                </p>
+              </div>
+
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider shrink-0 self-start sm:self-center ${
+                  !currentBill?.hasBill
+                    ? "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                    : remainingBalance <= 0 || currentBill.status === "Paid"
+                      ? "bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-400 border border-teal-200 dark:border-teal-500/30"
+                      : isOverdue
+                        ? "bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30"
+                        : "bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30"
+                }`}
+              >
+                {!currentBill?.hasBill
+                  ? "Settled"
+                  : remainingBalance <= 0
+                    ? "Paid"
+                    : currentBill.status || "Unpaid"}
+              </span>
             </div>
-          </div>
 
-          <div className="relative flex-1 my-2 min-h-[380px]">
-            <div className="absolute inset-0 overflow-y-auto custom-scrollbar space-y-2 pr-1.5">
-              {tenantData.recentActivities &&
-              tenantData.recentActivities.length > 0 ? (
-                tenantData.recentActivities.map((act: any, i) => {
-                  const isPositive =
-                    act.status === "Paid" ||
-                    act.status === "Updated" ||
-                    act.status === "Active" ||
-                    act.status === "Resolved";
-                  const isWarning =
-                    act.status === "Pending" ||
-                    act.status === "In Progress" ||
-                    act.status === "Partial";
-                  const isDanger =
-                    act.status === "Overdue" || act.status === "Unpaid";
+            {/* Bill Summary Strip */}
+            <div className="p-5 bg-slate-50/70 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+                  Amount Due
+                </span>
+                <div
+                  className={`text-2xl sm:text-3xl font-black font-mono mt-0.5 ${
+                    hasActiveBalance
+                      ? "text-rose-600 dark:text-rose-400"
+                      : "text-teal-600 dark:text-teal-400"
+                  }`}
+                >
+                  ₱{remainingBalance.toLocaleString()}
+                </div>
+                <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                  <span>
+                    Due Date: {formatDueDateDisplay(currentBill?.dueDate)}
+                  </span>
+                </div>
+              </div>
 
-                  return (
+              <Link
+                href="/tenant/bill_and_payment"
+                className={`px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 shrink-0 ${
+                  hasActiveBalance
+                    ? "bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs"
+                    : "bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs"
+                }`}
+              >
+                <CreditCard className="w-4 h-4" />
+                <span>
+                  {hasActiveBalance
+                    ? "Pay via QR Ph / E-Wallet"
+                    : "View Statement Breakdown"}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {/* Line-item statement breakdown */}
+            <div className="p-5 space-y-3">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Itemized Statement Breakdown
+              </h3>
+
+              <dl className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                <div className="py-2.5 flex items-center justify-between">
+                  <dt className="text-slate-600 dark:text-slate-400 flex items-center gap-2">
+                    <Building2 className="w-4 h-4 text-slate-400" />
+                    <span>Base Room Rent</span>
+                  </dt>
+                  <dd className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+                    ₱
+                    {Number(currentBill?.breakdown?.rent || 0).toLocaleString()}
+                  </dd>
+                </div>
+
+                <div className="py-2.5 flex items-center justify-between">
+                  <dt className="text-slate-600 dark:text-slate-400 flex items-center gap-2">
+                    <Droplets className="w-4 h-4 text-sky-500 dark:text-sky-400" />
+                    <span>Water Utility (Fixed Rate)</span>
+                  </dt>
+                  <dd className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+                    ₱
+                    {Number(
+                      currentBill?.hasBill
+                        ? (currentBill?.breakdown?.water ?? 300)
+                        : 300,
+                    ).toLocaleString()}
+                  </dd>
+                </div>
+
+                <div className="py-2.5 flex items-center justify-between">
+                  <dt className="text-slate-600 dark:text-slate-400 flex items-center gap-2">
+                    <Zap className="w-4 h-4 text-amber-500 dark:text-amber-400" />
+                    <span>Electricity Utility</span>
+                  </dt>
+                  <dd className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+                    ₱
+                    {Number(
+                      currentBill?.hasBill
+                        ? (currentBill?.breakdown?.electricity ?? 500)
+                        : 500,
+                    ).toLocaleString()}
+                  </dd>
+                </div>
+
+                {(currentBill?.additionalCharges &&
+                currentBill.additionalCharges.length > 0
+                  ? currentBill.additionalCharges
+                  : (currentBill?.breakdown?.other || 0) > 0
+                    ? [
+                        {
+                          label:
+                            currentBill?.notes &&
+                            currentBill.notes !== "Auto-generated bill"
+                              ? currentBill.notes
+                              : "Additional Charge",
+                          amount: currentBill.breakdown.other,
+                        },
+                      ]
+                    : []
+                ).map(
+                  (charge: { label: string; amount: number }, idx: number) => (
                     <div
-                      key={act.id || i}
-                      className="p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-950/60 flex items-start justify-between gap-2.5"
+                      key={idx}
+                      className="py-2.5 flex items-center justify-between"
                     >
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                              isPositive
-                                ? "bg-teal-500 dark:bg-teal-400"
-                                : isWarning
-                                  ? "bg-amber-500 dark:bg-amber-400"
-                                  : isDanger
-                                    ? "bg-rose-500"
-                                    : "bg-slate-400"
-                            }`}
-                          ></span>
-                          <p className="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-slate-200 leading-snug">
-                            {act.title}
-                          </p>
-                        </div>
-                        {act.detail && (
-                          <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 pl-3 leading-snug break-words">
-                            {act.detail}
-                          </p>
-                        )}
-                        <p className="text-[11px] text-slate-500 dark:text-slate-500 font-mono mt-1 pl-3">
-                          {act.date}
-                        </p>
-                      </div>
-                      <div className="text-right shrink-0">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                          {act.category}
-                        </p>
-                        <span
-                          className={`text-[10px] font-bold uppercase ${
-                            isPositive
-                              ? "text-teal-600 dark:text-teal-400"
-                              : isWarning
-                                ? "text-amber-600 dark:text-amber-400"
-                                : isDanger
-                                  ? "text-rose-600 dark:text-rose-400"
-                                  : "text-slate-500 dark:text-slate-400"
-                          }`}
-                        >
-                          {act.status}
-                        </span>
-                      </div>
+                      <dt className="text-slate-600 dark:text-slate-400 flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4 text-rose-500 dark:text-rose-400 shrink-0" />
+                        <span className="truncate">{charge.label}</span>
+                      </dt>
+                      <dd className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+                        ₱{Number(charge.amount || 0).toLocaleString()}
+                      </dd>
                     </div>
-                  );
-                })
+                  ),
+                )}
+
+                <div className="pt-3 pb-1 flex items-center justify-between">
+                  <dt className="font-bold text-slate-900 dark:text-slate-100">
+                    Total Statement Amount
+                  </dt>
+                  <dd className="font-mono font-bold text-base text-slate-900 dark:text-slate-100">
+                    ₱{Number(currentBill?.totalAmount || 0).toLocaleString()}
+                  </dd>
+                </div>
+
+                <div className="pt-2 flex items-center justify-between text-teal-600 dark:text-teal-400">
+                  <dt className="font-medium">Less: Total Payments Credited</dt>
+                  <dd className="font-mono font-bold">
+                    -₱{Number(currentBill?.amountPaid || 0).toLocaleString()}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          {/* Payment History & Official Receipts */}
+          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4.5 h-4.5 text-teal-600 dark:text-teal-400" />
+                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+                  Payment History &amp; Receipts
+                </h2>
+              </div>
+              <Link
+                href="/tenant/bill_and_payment"
+                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
+              >
+                <span>View all in Billing</span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
+
+            <div className="p-0">
+              {tenantData.recentTransactions &&
+              tenantData.recentTransactions.length > 0 ? (
+                <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                  {tenantData.recentTransactions
+                    .slice(0, 5)
+                    .map((tx: any, idx: number) => (
+                      <div
+                        key={tx.id || idx}
+                        className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                              {tx.description}
+                            </p>
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                              {tx.paymentMethod || "E-Wallet"}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2 mt-1 text-xs text-slate-500 dark:text-slate-400 font-mono">
+                            <span>{tx.referenceNumber}</span>
+                            <span>&bull;</span>
+                            <span>{tx.date}</span>
+                          </div>
+                        </div>
+
+                        <div className="text-left sm:text-right shrink-0">
+                          <p className="text-base font-bold font-mono text-slate-900 dark:text-slate-100">
+                            ₱{Number(tx.amount || 0).toLocaleString()}
+                          </p>
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-600 dark:text-teal-400">
+                            <span className="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400"></span>
+                            <span>{tx.status || "Verified"}</span>
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                </div>
               ) : (
-                <div className="flex flex-col items-center justify-center h-full text-center p-6 text-slate-500 dark:text-slate-400">
-                  <Clock className="w-8 h-8 opacity-40 mb-2" />
-                  <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
-                    No recent account activity recorded
+                <div className="p-8 text-center text-slate-500 dark:text-slate-400">
+                  <Wallet className="w-8 h-8 opacity-40 mx-auto mb-2" />
+                  <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                    No payment records yet
                   </p>
-                  <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1">
-                    Account changes, billings, payments, and tickets will
-                    display here
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
+                    Once you pay your rent or utilities via GCash, Maya, or cash
+                    at the office, official receipts will be listed here.
                   </p>
                 </div>
               )}
             </div>
-          </div>
+          </section>
+        </div>
 
-          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-end items-center text-xs text-slate-500 dark:text-slate-400 shrink-0">
-            <span className="text-slate-600 dark:text-slate-300 font-sans font-semibold">
-              Account Activity Log
-            </span>
-          </div>
+        {/* RIGHT RAIL (lg:col-span-5 xl:col-span-4): Account Snapshot, Quick Actions & Recent Activity */}
+        <div className="lg:col-span-5 xl:col-span-4 space-y-5">
+          {/* Account Snapshot Card */}
+          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Account Overview
+            </h2>
+
+            <div className="mt-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
+                Total Unsettled Balance
+              </span>
+              <div
+                className={`text-2xl sm:text-3xl font-black font-mono mt-0.5 ${
+                  tenantData.balanceDue > 0
+                    ? "text-rose-600 dark:text-rose-400"
+                    : "text-slate-900 dark:text-slate-100"
+                }`}
+              >
+                <AnimatedBalance value={tenantData.balanceDue} />
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                {tenantData.balanceDue > 0
+                  ? "Requires settlement to avoid late fees"
+                  : "All current invoices are settled in full"}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 pt-4">
+              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800">
+                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">
+                  Total Paid (Year)
+                </span>
+                <span className="text-sm font-bold font-mono text-slate-900 dark:text-slate-100 mt-0.5 block truncate">
+                  ₱{totalPaidThisYear.toLocaleString()}
+                </span>
+              </div>
+
+              <Link
+                href="/tenant/my_room"
+                className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-800 transition-colors block group"
+              >
+                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+                  My Room Unit
+                </span>
+                <span className="text-sm font-bold text-slate-900 dark:text-slate-100 mt-0.5 flex items-center justify-between">
+                  <span className="truncate">
+                    {tenantData.roomNumber
+                      ? `Room ${tenantData.roomNumber}`
+                      : "View Room"}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </Link>
+            </div>
+          </section>
+
+          {/* Recent Activity Timeline */}
+          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <span>Account Activity Log</span>
+              </h2>
+              <span className="text-[11px] text-slate-400 dark:text-slate-500 font-mono">
+                {tenantData.recentActivities.length} event
+                {tenantData.recentActivities.length !== 1 ? "s" : ""}
+              </span>
+            </div>
+
+            <div className="mt-3">
+              {tenantData.recentActivities &&
+              tenantData.recentActivities.length > 0 ? (
+                <div className="space-y-3">
+                  {tenantData.recentActivities
+                    .slice(0, 5)
+                    .map((act: any, i: number) => {
+                      const isPositive =
+                        act.status === "Verified" ||
+                        act.status === "Paid" ||
+                        act.status === "Resolved" ||
+                        act.status === "Active";
+                      const isWarning =
+                        act.status === "Pending" ||
+                        act.status === "In Progress" ||
+                        act.status === "Partial";
+
+                      return (
+                        <div
+                          key={act.id || i}
+                          className="flex items-start justify-between gap-3 text-xs"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                  isPositive
+                                    ? "bg-teal-500"
+                                    : isWarning
+                                      ? "bg-amber-500"
+                                      : "bg-slate-400"
+                                }`}
+                              />
+                              <p className="font-semibold text-slate-800 dark:text-slate-200 truncate">
+                                {act.title}
+                              </p>
+                            </div>
+                            {act.detail && (
+                              <p className="text-[11px] text-slate-500 dark:text-slate-400 pl-3 mt-0.5 line-clamp-2">
+                                {act.detail}
+                              </p>
+                            )}
+                            <span className="text-[10px] text-slate-400 dark:text-slate-500 pl-3 block font-mono mt-0.5">
+                              {act.date}
+                            </span>
+                          </div>
+                          <span
+                            className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded shrink-0 ${
+                              isPositive
+                                ? "bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400"
+                                : isWarning
+                                  ? "bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400"
+                                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                            }`}
+                          >
+                            {act.status}
+                          </span>
+                        </div>
+                      );
+                    })}
+                </div>
+              ) : (
+                <div className="p-4 text-center text-slate-500 dark:text-slate-400">
+                  <p className="text-xs">No recent account events</p>
+                </div>
+              )}
+            </div>
+          </section>
         </div>
       </div>
     </div>
