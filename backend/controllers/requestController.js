@@ -8,6 +8,8 @@ const createRequest = async (req, res) => {
     try {
         const tenant_id = req.user.id;
         const { title, description, category, priority } = req.body;
+        const assignedPriority =
+            req.user?.role === 'admin' && priority ? priority : 'Medium';
         let attachment_url = null;
 
         if (req.file && req.file.filename) {
@@ -20,7 +22,7 @@ const createRequest = async (req, res) => {
         const newRequest = await db.query(
             `INSERT INTO requests (tenant_id, title, description, category, priority, attachment_url, request_number) 
              VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
-            [tenant_id, title, description, category || 'Other', priority || 'Normal', attachment_url, request_number]
+            [tenant_id, title, description, category || 'Other', assignedPriority, attachment_url, request_number]
         );
 
         const createdReq = newRequest.rows[0];
