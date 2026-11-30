@@ -51,7 +51,6 @@ export default function TenantChat() {
     const [maintenanceTitle, setMaintenanceTitle] = useState('');
     const [maintenanceDesc, setMaintenanceDesc] = useState('');
     const [maintenanceCategory, setMaintenanceCategory] = useState('Plumbing');
-    const [maintenancePriority, setMaintenancePriority] = useState('Medium');
     const [maintenanceImage, setMaintenanceImage] = useState<File | null>(null);
     const [isSubmittingMaintenance, setIsSubmittingMaintenance] = useState(false);
 
@@ -60,7 +59,6 @@ export default function TenantChat() {
         setMaintenanceTitle('');
         setMaintenanceDesc('');
         setMaintenanceCategory('Plumbing');
-        setMaintenancePriority('Medium');
         setMaintenanceImage(null);
     };
 
@@ -73,7 +71,6 @@ export default function TenantChat() {
             formData.append('title', maintenanceTitle);
             formData.append('description', maintenanceDesc);
             formData.append('category', maintenanceCategory);
-            formData.append('priority', maintenancePriority);
             if (maintenanceImage) formData.append('attachment', maintenanceImage);
 
             const res = await api.post('/requests', formData, {
@@ -547,36 +544,20 @@ export default function TenantChat() {
                                             required
                                         ></textarea>
                                     </div>
-                                    <div className="grid grid-cols-2 gap-4">
-                                        <div>
-                                            <label className="block text-sm font-semibold text-slate-700 dark:text-zinc-300 mb-1">Category</label>
-                                            <Select value={maintenanceCategory} onValueChange={val => setMaintenanceCategory(val || 'Plumbing')}>
-                                                <SelectTrigger className="w-full px-4 bg-slate-50 dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-zinc-400 focus:border-zinc-400 h-[42px] outline-none transition-colors hover:bg-slate-100 dark:hover:bg-zinc-800/80">
-                                                    <SelectValue placeholder="Select Category" />
-                                                </SelectTrigger>
-                                                <SelectContent alignItemWithTrigger={false} className="bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 rounded-xl shadow-lg">
-                                                    <SelectItem value="Plumbing" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">Plumbing</SelectItem>
-                                                    <SelectItem value="Electrical" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">Electrical</SelectItem>
-                                                    <SelectItem value="Appliance" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">Appliance</SelectItem>
-                                                    <SelectItem value="Structural" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">Structural</SelectItem>
-                                                    <SelectItem value="Other" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">Other</SelectItem>
-                                                </SelectContent>
-                                            </Select>
-                                        </div>
-                                        <div>
-                                            <label className="block text-sm font-semibold text-slate-700 dark:text-zinc-300 mb-1">Priority</label>
-                                            <Select value={maintenancePriority} onValueChange={val => setMaintenancePriority(val || 'Medium')}>
-                                                <SelectTrigger className="w-full px-4 bg-slate-50 dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-zinc-400 focus:border-zinc-400 h-[42px] outline-none transition-colors hover:bg-slate-100 dark:hover:bg-zinc-800/80">
-                                                    <SelectValue placeholder="Select Priority" />
-                                                </SelectTrigger>
-                                                <SelectContent alignItemWithTrigger={false} className="bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 rounded-xl shadow-lg">
-                                                    <SelectItem value="Low" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">Low</SelectItem>
-                                                    <SelectItem value="Medium" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">Medium</SelectItem>
-                                                    <SelectItem value="High" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">High</SelectItem>
-                                                    <SelectItem value="Urgent" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">Urgent</SelectItem>
-                                                </SelectContent>
-                                            </Select>
-                                        </div>
+                                    <div>
+                                        <label className="block text-sm font-semibold text-slate-700 dark:text-zinc-300 mb-1">Category</label>
+                                        <Select value={maintenanceCategory} onValueChange={val => setMaintenanceCategory(val || 'Plumbing')}>
+                                            <SelectTrigger className="w-full px-4 bg-slate-50 dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:ring-zinc-400 focus:border-zinc-400 h-[42px] outline-none transition-colors hover:bg-slate-100 dark:hover:bg-zinc-800/80">
+                                                <SelectValue placeholder="Select Category" />
+                                            </SelectTrigger>
+                                            <SelectContent alignItemWithTrigger={false} className="bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 rounded-xl shadow-lg">
+                                                <SelectItem value="Plumbing" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">Plumbing</SelectItem>
+                                                <SelectItem value="Electrical" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">Electrical</SelectItem>
+                                                <SelectItem value="Appliance" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">Appliance</SelectItem>
+                                                <SelectItem value="Structural" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">Structural</SelectItem>
+                                                <SelectItem value="Other" className="rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">Other</SelectItem>
+                                            </SelectContent>
+                                        </Select>
                                     </div>
                                     <div>
                                         <label className="block text-sm font-semibold text-slate-700 dark:text-zinc-300 mb-1">Upload Image (Optional)</label>
