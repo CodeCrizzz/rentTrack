@@ -254,7 +254,14 @@ export default function AdminChat() {
             try {
                 const { data } = await api.get('/admin/announcements');
                 if (cancelled) return;
-                setLatestAnnouncement(Array.isArray(data) && data.length > 0 ? data[0] : null);
+                const activeAnnouncement = Array.isArray(data)
+                    ? data.find((a: any) => {
+                          if (!a?.created_at) return false;
+                          const ageMs = Date.now() - new Date(a.created_at).getTime();
+                          return ageMs >= 0 && ageMs < 24 * 60 * 60 * 1000;
+                      })
+                    : null;
+                setLatestAnnouncement(activeAnnouncement || null);
             } catch {
                 // Keep whatever announcement is already on screen
             }
