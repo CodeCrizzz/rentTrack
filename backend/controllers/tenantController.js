@@ -917,6 +917,7 @@ const getAnnouncements = async (req, res) => {
             SELECT a.*, u.name as created_by_name 
             FROM announcements a
             LEFT JOIN users u ON a.created_by = u.id
+            WHERE a.created_at >= NOW() - INTERVAL '24 hours'
             ORDER BY a.created_at DESC
         `;
         const result = await db.query(query);
