@@ -14,7 +14,7 @@ function TenantIndexRedirect() {
     } else if (tab === "payments") {
       router.replace("/tenant/bill_and_payment");
     } else {
-      router.replace("/tenant/overview");
+      router.replace("/tenant/home_page");
     }
   }, [router, searchParams]);
 
