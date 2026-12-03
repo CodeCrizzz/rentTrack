@@ -613,7 +613,12 @@ export default function AdminDashboard() {
     try {
       const { data } = await api.get("/admin/announcements");
       if (Array.isArray(data) && data.length > 0) {
-        setCurrentAnnouncement(data[0]);
+        const activeAnnouncement = data.find((a: any) => {
+          if (!a?.created_at) return false;
+          const ageMs = Date.now() - new Date(a.created_at).getTime();
+          return ageMs >= 0 && ageMs < 24 * 60 * 60 * 1000;
+        });
+        setCurrentAnnouncement(activeAnnouncement || null);
       } else {
         setCurrentAnnouncement(null);
       }
