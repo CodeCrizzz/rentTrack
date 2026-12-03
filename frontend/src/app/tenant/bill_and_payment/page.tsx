@@ -27,10 +27,193 @@ import {
   Copy,
   X,
   Mail,
+  Landmark,
 } from "lucide-react";
 import { toast } from "sonner";
 
 type CheckoutStep = "overview" | "details" | "qrph";
+
+const PAYMONGO_PAYMENT_METHODS = [
+  {
+    id: "gcash",
+    label: "GCash",
+    category: "E-Wallet",
+    description: "Pay via GCash mobile wallet",
+  },
+  {
+    id: "maya",
+    label: "Maya",
+    category: "E-Wallet",
+    description: "Pay via Maya wallet or account",
+  },
+  {
+    id: "grab_pay",
+    label: "GrabPay",
+    category: "E-Wallet",
+    description: "Pay via GrabPay wallet",
+  },
+  {
+    id: "qrph",
+    label: "QR Ph",
+    category: "QR Code",
+    description: "Any PH bank or e-wallet app",
+  },
+  {
+    id: "bpi",
+    label: "BPI Online",
+    category: "Online Banking",
+    description: "Direct debit via BPI account",
+  },
+  {
+    id: "ubp",
+    label: "UnionBank Online",
+    category: "Online Banking",
+    description: "Direct debit via UnionBank",
+  },
+  {
+    id: "card",
+    label: "Credit / Debit Card",
+    category: "Card",
+    description: "Visa, Mastercard, or JCB",
+  },
+] as const;
+
+// Per-channel presentation used by the success modal so the confirmation
+// matches the online payment method the tenant actually selected.
+const ONLINE_METHOD_DETAILS = {
+  gcash: {
+    label: "GCash",
+    category: "E-Wallet",
+    icon: Wallet,
+    description:
+      "Your GCash wallet payment was confirmed and posted to your RentTrack account.",
+    ring: "bg-sky-500/15 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 ring-sky-500/10",
+    badge:
+      "bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-400 border-sky-200 dark:border-sky-500/30",
+    accent: "text-sky-600 dark:text-sky-400",
+  },
+  maya: {
+    label: "Maya",
+    category: "E-Wallet",
+    icon: Wallet,
+    description:
+      "Your Maya wallet payment was confirmed and posted to your RentTrack account.",
+    ring: "bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 ring-emerald-500/10",
+    badge:
+      "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/30",
+    accent: "text-emerald-600 dark:text-emerald-400",
+  },
+  grab_pay: {
+    label: "GrabPay",
+    category: "E-Wallet",
+    icon: Wallet,
+    description:
+      "Your GrabPay wallet payment was confirmed and posted to your RentTrack account.",
+    ring: "bg-green-500/15 dark:bg-green-500/20 text-green-600 dark:text-green-400 ring-green-500/10",
+    badge:
+      "bg-green-50 dark:bg-green-500/15 text-green-700 dark:text-green-400 border-green-200 dark:border-green-500/30",
+    accent: "text-green-600 dark:text-green-400",
+  },
+  qrph: {
+    label: "QR Ph",
+    category: "QR Code",
+    icon: QrCode,
+    description:
+      "Your QR Ph payment was confirmed by your bank or e-wallet app and posted to your RentTrack account.",
+    ring: "bg-indigo-500/15 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 ring-indigo-500/10",
+    badge:
+      "bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-400 border-indigo-200 dark:border-indigo-500/30",
+    accent: "text-indigo-600 dark:text-indigo-400",
+  },
+  bpi: {
+    label: "BPI Online",
+    category: "Online Banking",
+    icon: Landmark,
+    description:
+      "Your BPI Online payment was confirmed and posted to your RentTrack account.",
+    ring: "bg-rose-500/15 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 ring-rose-500/10",
+    badge:
+      "bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-500/30",
+    accent: "text-rose-600 dark:text-rose-400",
+  },
+  ubp: {
+    label: "UnionBank Online",
+    category: "Online Banking",
+    icon: Landmark,
+    description:
+      "Your UnionBank Online payment was confirmed and posted to your RentTrack account.",
+    ring: "bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 ring-amber-500/10",
+    badge:
+      "bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/30",
+    accent: "text-amber-600 dark:text-amber-400",
+  },
+  card: {
+    label: "Credit / Debit Card",
+    category: "Card",
+    icon: CreditCard,
+    description:
+      "Your card payment was authorized and posted to your RentTrack account.",
+    ring: "bg-violet-500/15 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 ring-violet-500/10",
+    badge:
+      "bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-400 border-violet-200 dark:border-violet-500/30",
+    accent: "text-violet-600 dark:text-violet-400",
+  },
+} as const;
+
+type OnlineMethodId = keyof typeof ONLINE_METHOD_DETAILS;
+
+const normalizeOnlineMethodId = (raw?: string | null): OnlineMethodId => {
+  const value = (raw || "").toLowerCase();
+  if (value.includes("gcash")) return "gcash";
+  if (value.includes("maya")) return "maya";
+  if (value.includes("grab")) return "grab_pay";
+  if (value.includes("bpi")) return "bpi";
+  if (value.includes("union") || value === "ubp" || value.includes("ubp"))
+    return "ubp";
+  if (value.includes("card")) return "card";
+  return "qrph";
+};
+
+const CHANNEL_THEME: Record<
+  OnlineMethodId,
+  { hero: string; button: string; soft: string }
+> = {
+  gcash: {
+    hero: "bg-gradient-to-br from-sky-500 to-blue-600 text-white",
+    button: "bg-sky-600 hover:bg-sky-700",
+    soft: "bg-sky-50 dark:bg-sky-500/10 border-sky-200 dark:border-sky-500/30 text-sky-700 dark:text-sky-300",
+  },
+  maya: {
+    hero: "bg-gradient-to-br from-emerald-500 to-emerald-700 text-white",
+    button: "bg-emerald-600 hover:bg-emerald-700",
+    soft: "bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300",
+  },
+  grab_pay: {
+    hero: "bg-gradient-to-br from-green-500 to-green-700 text-white",
+    button: "bg-green-600 hover:bg-green-700",
+    soft: "bg-green-50 dark:bg-green-500/10 border-green-200 dark:border-green-500/30 text-green-700 dark:text-green-300",
+  },
+  qrph: {
+    hero: "bg-gradient-to-br from-indigo-500 to-indigo-700 text-white",
+    button: "bg-indigo-600 hover:bg-indigo-700",
+    soft: "bg-indigo-50 dark:bg-indigo-500/10 border-indigo-200 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300",
+  },
+  bpi: {
+    hero: "bg-gradient-to-br from-rose-600 to-red-700 text-white",
+    button: "bg-rose-600 hover:bg-rose-700",
+    soft: "bg-rose-50 dark:bg-rose-500/10 border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300",
+  },
+  ubp: {
+    hero: "bg-gradient-to-br from-amber-500 to-orange-600 text-white",
+    button: "bg-amber-600 hover:bg-amber-700",
+    soft: "bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-300",
+  },
+  card: {
+    hero: "bg-gradient-to-br from-violet-600 to-purple-700 text-white",
+    button: "bg-violet-600 hover:bg-violet-700",
+    soft: "bg-violet-50 dark:bg-violet-500/10 border-violet-200 dark:border-violet-500/30 text-violet-700 dark:text-violet-300",
+  },
+};
 
 interface PendingQrPhSettlement {
   billId: number;
@@ -153,10 +336,22 @@ export default function TenantPayments() {
 
   // Multi-step QRPh checkout states
   const [checkoutStep, setCheckoutStep] = useState<CheckoutStep>("overview");
+  // Alternate online-payment layout: "desktop" = two-column checkout, "compact" = stacked card
+  const [detailsLayout, setDetailsLayout] = useState<"desktop" | "compact">(
+    "desktop",
+  );
+  const [selectedPaymongoMethod, setSelectedPaymongoMethod] =
+    useState<string>("gcash");
   const [hasAcceptedTerms, setHasAcceptedTerms] = useState(false);
   const [generatedQrDataUrl, setGeneratedQrDataUrl] = useState("");
   const [qrDownloadCount, setQrDownloadCount] = useState(0);
   const [adminQrCode, setAdminQrCode] = useState<string | null>(null);
+
+  // Card checkout fields
+  const [cardNumber, setCardNumber] = useState("");
+  const [cardName, setCardName] = useState("");
+  const [cardExpiry, setCardExpiry] = useState("");
+  const [cardCvv, setCardCvv] = useState("");
 
   // Success modal shown upon confirmed QRPh payment settlement
   const [viewingPayment, setViewingPayment] = useState<any | null>(null);
@@ -167,6 +362,7 @@ export default function TenantPayments() {
     invoiceNumber: string;
     paidAt: string;
     merchant: string;
+    paymentMethodId?: OnlineMethodId;
   } | null>(null);
 
   // Optional receipt email request from the success modal
@@ -204,6 +400,21 @@ export default function TenantPayments() {
   const totalToPay = Number(currentBill?.remainingBalance || 0);
   const formattedTotalToPay = formatPhp(totalToPay);
   const simulatedWalletBalance = formatPhp(Math.max(25000, totalToPay + 5000));
+
+  // Channel branding shown in the success modal (falls back to the tenant's
+  // current selection, then QR Ph).
+  const successMethodId =
+    successModalData?.paymentMethodId ||
+    normalizeOnlineMethodId(selectedPaymongoMethod);
+  const successMethod =
+    ONLINE_METHOD_DETAILS[successMethodId] || ONLINE_METHOD_DETAILS.qrph;
+  const SuccessMethodIcon = successMethod.icon;
+  const pendingMethodId = normalizeOnlineMethodId(pendingSettlement?.method);
+  const pendingMethodLabel =
+    (ONLINE_METHOD_DETAILS[pendingMethodId] || ONLINE_METHOD_DETAILS.qrph).label;
+  const selectedChannelMeta =
+    ONLINE_METHOD_DETAILS[normalizeOnlineMethodId(selectedPaymongoMethod)] ||
+    ONLINE_METHOD_DETAILS.qrph;
 
   const fetchPaymentData = useCallback(async () => {
     try {
@@ -268,6 +479,7 @@ export default function TenantPayments() {
       targetBillId: number,
       targetAmount: number,
       referenceNumber?: string,
+      methodId: OnlineMethodId = "qrph",
     ) => {
       if (isProcessingRef.current || !targetBillId) return;
 
@@ -284,14 +496,14 @@ export default function TenantPayments() {
         // The server generates the authoritative 10-digit reference. Show that
         // same value in the success dialog and in the payment history.
         const settledRef =
-          response?.data?.reference_number ||
-          response?.data?.referenceNumber;
+          response?.data?.reference_number || response?.data?.referenceNumber;
         if (settledRef) {
           setSuccessModalData((prev) =>
             prev
               ? {
                   ...prev,
                   referenceNumber: String(settledRef),
+                  paymentMethodId: prev.paymentMethodId || methodId,
                 }
               : prev,
           );
@@ -308,9 +520,10 @@ export default function TenantPayments() {
           window.dispatchEvent(new Event("renttrack_refresh_all"));
         }
 
-        toast.success("E-Wallet Payment Settled!", {
-          description:
-            "Your balance is now ₱0, status is Paid, and payment method is recorded as E-Wallet.",
+        const settledMethod =
+          ONLINE_METHOD_DETAILS[methodId] || ONLINE_METHOD_DETAILS.qrph;
+        toast.success(`${settledMethod.label} Payment Settled!`, {
+          description: `Your balance is now ₱0, status is Paid, and payment method is recorded as ${settledMethod.label}.`,
         });
       } catch (error: any) {
         console.error("Auto-settle payment error:", error);
@@ -394,6 +607,7 @@ export default function TenantPayments() {
               minute: "2-digit",
             }),
           merchant: pending.merchant || "RentTrack",
+          paymentMethodId: normalizeOnlineMethodId(pending.method),
         });
 
         // Trigger immediate settlement update
@@ -401,6 +615,7 @@ export default function TenantPayments() {
           pending.billId,
           pending.amount,
           pending.referenceNumber,
+          normalizeOnlineMethodId(pending.method),
         );
       }
     };
@@ -449,6 +664,7 @@ export default function TenantPayments() {
           pendingSettlement.billId,
           pendingSettlement.amount,
           pendingSettlement.referenceNumber,
+          normalizeOnlineMethodId(pendingSettlement.method),
         );
       }
     };
@@ -471,7 +687,7 @@ export default function TenantPayments() {
     const payload: PendingQrPhSettlement = {
       billId: currentBill.id,
       amount: totalToPay,
-      method: "E-Wallet",
+      method: selectedPaymongoMethod,
       confirmed: true,
       referenceNumber: refNo,
       startedAt: now,
@@ -489,16 +705,54 @@ export default function TenantPayments() {
       } catch (e) {}
     }
     setPendingSettlement(payload);
+    setCheckoutStep("overview");
     setSuccessModalData({
       amount: totalToPay,
       referenceNumber: refNo,
       invoiceNumber: invoiceDisplay || "INV-ONLINE",
       paidAt: paidAtStr,
       merchant: "RentTrack",
+      paymentMethodId: normalizeOnlineMethodId(selectedPaymongoMethod),
     });
     setSecondsUntilSettled(8);
-    autoSettlePayment(currentBill.id, totalToPay, refNo);
+    autoSettlePayment(
+      currentBill.id,
+      totalToPay,
+      refNo,
+      normalizeOnlineMethodId(selectedPaymongoMethod),
+    );
     return payload;
+  };
+
+  // Final action for the channel-specific checkout screens. The server still
+  // issues the authoritative reference number during settlement.
+  const handleConfirmChannelPayment = () => {
+    if (!currentBill?.id || totalToPay <= 0 || isCompletingPayment) return;
+    const provisionalRef = String(
+      Math.floor(1000000000 + Math.random() * 9000000000),
+    );
+    saveConfirmedPendingSettlement(provisionalRef);
+  };
+
+  const handleSubmitCardPayment = () => {
+    const digits = cardNumber.replace(/\s+/g, "");
+    if (!cardName.trim()) {
+      toast.error("Enter the cardholder name.");
+      return;
+    }
+    if (digits.length < 12) {
+      toast.error("Enter a valid card number.");
+      return;
+    }
+    if (!/^\d{2}\/\d{2}$/.test(cardExpiry.trim())) {
+      toast.error("Enter the expiry date as MM/YY.");
+      return;
+    }
+    if (!/^\d{3,4}$/.test(cardCvv.trim())) {
+      toast.error("Enter a valid CVV.");
+      return;
+    }
+    handleConfirmChannelPayment();
   };
 
   const handleStartPayNow = () => {
@@ -511,6 +765,15 @@ export default function TenantPayments() {
 
   const handleProceedToQrPh = async () => {
     if (!hasAcceptedTerms || !currentBill?.id) return;
+
+    // Only the QR Ph channel renders a scannable code. Wallet, bank, and card
+    // channels open their own dedicated checkout screens.
+    if (normalizeOnlineMethodId(selectedPaymongoMethod) !== "qrph") {
+      setCheckoutStep("qrph");
+      if (typeof window !== "undefined")
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
 
     const trimmedAdminQr = adminQrCode?.trim() || "";
     const isAdminEmvString = trimmedAdminQr.startsWith("000201");
@@ -754,8 +1017,8 @@ export default function TenantPayments() {
   // PAYMENT DETAILS & TERMS CONFIRMATION PAGE
   if (checkoutStep === "details") {
     return (
-      <div className="w-full max-w-3xl mx-auto py-2 space-y-5 font-sans text-slate-900 dark:text-slate-100">
-        <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+      <div className="w-full max-w-[1400px] mx-auto py-2 space-y-5 font-sans text-slate-900 dark:text-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setCheckoutStep("overview")}
@@ -764,285 +1027,1054 @@ export default function TenantPayments() {
             <ArrowLeft className="w-4 h-4" />
             <span>Back to My Bills</span>
           </button>
-          <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            Payment Details
-          </span>
-        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden"
-        >
-          {/* Header Banner */}
-          <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                E-Wallet Online Payment
-              </p>
-            </div>
-            <div className="text-left sm:text-right">
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">
-                Total Amount
-              </span>
-              <span className="text-2xl font-black font-mono text-teal-600 dark:text-teal-400">
-                PHP {formattedTotalToPay}
-              </span>
+          <div className="flex items-center gap-3">
+            <span className="hidden sm:inline text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              Payment Details
+            </span>
+            {/* Layout switcher: stacked classic card vs. two-column checkout */}
+            <div
+              className="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/70 p-0.5"
+              role="group"
+              aria-label="Payment layout style"
+            >
+              <button
+                type="button"
+                onClick={() => setDetailsLayout("desktop")}
+                aria-pressed={detailsLayout === "desktop"}
+                className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                  detailsLayout === "desktop"
+                    ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 shadow-xs"
+                    : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+                }`}
+              >
+                Desktop
+              </button>
+              <button
+                type="button"
+                onClick={() => setDetailsLayout("compact")}
+                aria-pressed={detailsLayout === "compact"}
+                className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                  detailsLayout === "compact"
+                    ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 shadow-xs"
+                    : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+                }`}
+              >
+                Compact
+              </button>
             </div>
           </div>
+        </div>
 
-          <div className="p-6 space-y-6">
-            {/* Transaction Account Metadata */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-sm">
+        {detailsLayout === "compact" ? (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden"
+          >
+            {/* Header Banner */}
+            <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Biller
-                </span>
-                <p className="font-extrabold text-slate-900 dark:text-slate-100 mt-0.5">
-                  RentTrack
+                <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                  Online Payment
                 </p>
               </div>
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Invoice Number
-                </span>
-                <p className="font-mono font-bold text-slate-900 dark:text-slate-100 mt-0.5">
-                  {invoiceDisplay}
-                </p>
-              </div>
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Tenant Account
-                </span>
-                <p className="font-bold text-slate-900 dark:text-slate-100 mt-0.5">
-                  {residentName}
-                </p>
-              </div>
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Unit / Period
-                </span>
-                <p className="font-semibold text-slate-700 dark:text-slate-200 mt-0.5">
-                  {currentBill.roomNumber && String(currentBill.roomNumber).trim() !== "" && String(currentBill.roomNumber).toLowerCase() !== "null"
-                    ? `Room ${currentBill.roomNumber}`
-                    : "Not Assigned"}{" "}
-                  · {statementPeriodMonth}
-                </p>
-              </div>
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Due Date
-                </span>
-                <p className="font-medium text-slate-700 dark:text-slate-200 mt-0.5">
-                  {formatDate(currentBill.dueDate)}
-                </p>
-              </div>
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Settlement Method
-                </span>
-                <p className="font-bold text-indigo-600 dark:text-indigo-300 mt-0.5">
-                  E-Wallet (QRPh)
-                </p>
-              </div>
-            </div>
-
-            {/* Itemized Transaction Breakdown */}
-            <div className="space-y-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-sm">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800">
-                Transaction Summary
-              </h2>
-              <div className="space-y-2">
-                <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
-                  <span>Room Rent</span>
-                  <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
-                    PHP {formatPhp(currentBill.breakdown?.rent || 0)}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
-                  <span>Water Bill</span>
-                  <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
-                    PHP {formatPhp(currentBill.breakdown?.water || 0)}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
-                  <span>Electricity Bill</span>
-                  <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
-                    PHP {formatPhp(currentBill.breakdown?.electricity || 0)}
-                  </span>
-                </div>
-                {(currentBill.additionalCharges &&
-                currentBill.additionalCharges.length > 0
-                  ? currentBill.additionalCharges
-                  : (currentBill.breakdown?.other || 0) > 0
-                    ? [
-                        {
-                          label: "Additional Charge",
-                          amount: currentBill.breakdown.other,
-                        },
-                      ]
-                    : []
-                ).map(
-                  (charge: { label: string; amount: number }, idx: number) => (
-                    <div
-                      key={idx}
-                      className="flex justify-between items-center text-slate-600 dark:text-slate-300"
-                    >
-                      <span>{charge.label}</span>
-                      <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
-                        PHP {formatPhp(charge.amount || 0)}
-                      </span>
-                    </div>
-                  ),
-                )}
-                {Number(currentBill.amountPaid || 0) > 0 && (
-                  <div className="flex justify-between items-center text-teal-600 dark:text-teal-400 font-semibold">
-                    <span>Less: Previous Payments</span>
-                    <span className="font-mono font-bold">
-                      -PHP {formatPhp(currentBill.amountPaid)}
-                    </span>
-                  </div>
-                )}
-              </div>
-              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-baseline">
-                <span className="text-base font-bold text-slate-900 dark:text-slate-100">
+              <div className="text-left sm:text-right">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">
                   Total Amount
                 </span>
-                <span className="text-2xl font-black font-mono text-slate-900 dark:text-slate-100">
+                <span className="text-2xl font-black font-mono text-teal-600 dark:text-teal-400">
                   PHP {formattedTotalToPay}
                 </span>
               </div>
             </div>
 
-            {/* Checkbox and proceed button */}
-            <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-5">
-              <label className="flex items-start gap-3 cursor-pointer select-none group">
-                <input
-                  type="checkbox"
-                  checked={hasAcceptedTerms}
-                  onChange={(e) => setHasAcceptedTerms(e.target.checked)}
-                  className="mt-1 h-4.5 w-4.5 rounded border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-500 focus:ring-indigo-500 cursor-pointer shrink-0"
-                />
-                <span className="text-sm text-slate-600 dark:text-slate-200 leading-relaxed group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
-                  I have reviewed the payment transaction above and accepted the{" "}
-                  <strong className="text-indigo-600 dark:text-indigo-400 font-semibold">
-                    Terms and Conditions
-                  </strong>{" "}
-                  and{" "}
-                  <strong className="text-indigo-600 dark:text-indigo-400 font-semibold">
-                    Privacy Policy
-                  </strong>{" "}
-                  for processing my E-Wallet payment to RentTrack.
-                </span>
-              </label>
+            <div className="p-6 space-y-6">
+              {/* Transaction Account Metadata */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-sm">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Biller
+                  </span>
+                  <p className="font-extrabold text-slate-900 dark:text-slate-100 mt-0.5">
+                    RentTrack
+                  </p>
+                </div>
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Invoice Number
+                  </span>
+                  <p className="font-mono font-bold text-slate-900 dark:text-slate-100 mt-0.5">
+                    {invoiceDisplay}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Tenant Account
+                  </span>
+                  <p className="font-bold text-slate-900 dark:text-slate-100 mt-0.5">
+                    {residentName}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Unit / Period
+                  </span>
+                  <p className="font-semibold text-slate-700 dark:text-slate-200 mt-0.5">
+                    {currentBill.roomNumber &&
+                    String(currentBill.roomNumber).trim() !== "" &&
+                    String(currentBill.roomNumber).toLowerCase() !== "null"
+                      ? `Room ${currentBill.roomNumber}`
+                      : "Not Assigned"}{" "}
+                    · {statementPeriodMonth}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Due Date
+                  </span>
+                  <p className="font-medium text-slate-700 dark:text-slate-200 mt-0.5">
+                    {formatDate(currentBill.dueDate)}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Settlement Method
+                  </span>
+                  <p className="font-bold text-indigo-600 dark:text-indigo-300 mt-0.5">
+                    {PAYMONGO_PAYMENT_METHODS.find(
+                      (m) => m.id === selectedPaymongoMethod,
+                    )?.label || selectedChannelMeta.label}
+                  </p>
+                </div>
+              </div>
 
-              <button
-                type="button"
-                disabled={!hasAcceptedTerms}
-                onClick={handleProceedToQrPh}
-                className={`w-full py-3.5 px-5 rounded-xl font-extrabold text-base transition-all flex items-center justify-center gap-3 ${
-                  hasAcceptedTerms
-                    ? "bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white shadow-lg cursor-pointer"
-                    : "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-300 dark:border-slate-700 cursor-not-allowed"
-                }`}
+              {/* PayMongo Online Payment Method Selector */}
+              <div className="space-y-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+                  <div>
+                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Select Online Payment Method
+                    </h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      Choose an e-wallet, online bank, QR Ph, or card supported
+                      by PayMongo.
+                    </p>
+                  </div>
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 shrink-0">
+                    PayMongo
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {PAYMONGO_PAYMENT_METHODS.map((method) => {
+                    const isSelected = selectedPaymongoMethod === method.id;
+                    const Icon =
+                      method.category === "E-Wallet"
+                        ? Wallet
+                        : method.category === "Online Banking"
+                          ? Landmark
+                          : method.category === "QR Code"
+                            ? QrCode
+                            : CreditCard;
+
+                    return (
+                      <button
+                        key={method.id}
+                        type="button"
+                        onClick={() => setSelectedPaymongoMethod(method.id)}
+                        className={`p-3 rounded-xl border text-left transition-all flex items-start gap-3 cursor-pointer ${
+                          isSelected
+                            ? "border-indigo-600 dark:border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/40 ring-1 ring-indigo-600/30 dark:ring-indigo-400/30"
+                            : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700"
+                        }`}
+                      >
+                        <div
+                          className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+                            isSelected
+                              ? "bg-indigo-600 text-white"
+                              : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                          }`}
+                        >
+                          <Icon className="w-4.5 h-4.5" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                              {method.label}
+                            </span>
+                            <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                              {method.category}
+                            </span>
+                          </div>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            {method.description}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Itemized Transaction Breakdown */}
+              <div className="space-y-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-sm">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800">
+                  Transaction Summary
+                </h2>
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
+                    <span>Room Rent</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                      PHP {formatPhp(currentBill.breakdown?.rent || 0)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
+                    <span>Water Bill</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                      PHP {formatPhp(currentBill.breakdown?.water || 0)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
+                    <span>Electricity Bill</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                      PHP {formatPhp(currentBill.breakdown?.electricity || 0)}
+                    </span>
+                  </div>
+                  {(currentBill.additionalCharges &&
+                  currentBill.additionalCharges.length > 0
+                    ? currentBill.additionalCharges
+                    : (currentBill.breakdown?.other || 0) > 0
+                      ? [
+                          {
+                            label: "Additional Charge",
+                            amount: currentBill.breakdown.other,
+                          },
+                        ]
+                      : []
+                  ).map(
+                    (
+                      charge: { label: string; amount: number },
+                      idx: number,
+                    ) => (
+                      <div
+                        key={idx}
+                        className="flex justify-between items-center text-slate-600 dark:text-slate-300"
+                      >
+                        <span>{charge.label}</span>
+                        <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                          PHP {formatPhp(charge.amount || 0)}
+                        </span>
+                      </div>
+                    ),
+                  )}
+                  {Number(currentBill.amountPaid || 0) > 0 && (
+                    <div className="flex justify-between items-center text-teal-600 dark:text-teal-400 font-semibold">
+                      <span>Less: Previous Payments</span>
+                      <span className="font-mono font-bold">
+                        -PHP {formatPhp(currentBill.amountPaid)}
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-baseline">
+                  <span className="text-base font-bold text-slate-900 dark:text-slate-100">
+                    Total Amount
+                  </span>
+                  <span className="text-2xl font-black font-mono text-slate-900 dark:text-slate-100">
+                    PHP {formattedTotalToPay}
+                  </span>
+                </div>
+              </div>
+
+              {/* Checkbox and proceed button */}
+              <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-5">
+                <label className="flex items-start gap-3 cursor-pointer select-none group">
+                  <input
+                    type="checkbox"
+                    checked={hasAcceptedTerms}
+                    onChange={(e) => setHasAcceptedTerms(e.target.checked)}
+                    className="mt-1 h-4.5 w-4.5 rounded border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-500 focus:ring-indigo-500 cursor-pointer shrink-0"
+                  />
+                  <span className="text-sm text-slate-600 dark:text-slate-200 leading-relaxed group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+                    I have reviewed the payment transaction above and accepted
+                    the{" "}
+                    <strong className="text-indigo-600 dark:text-indigo-400 font-semibold">
+                      Terms and Conditions
+                    </strong>{" "}
+                    and{" "}
+                    <strong className="text-indigo-600 dark:text-indigo-400 font-semibold">
+                      Privacy Policy
+                    </strong>{" "}
+                    for processing my {selectedChannelMeta.label} payment to
+                  RentTrack.
+                  </span>
+                </label>
+
+                <button
+                  type="button"
+                  disabled={!hasAcceptedTerms}
+                  onClick={handleProceedToQrPh}
+                  className={`w-full py-3.5 px-5 rounded-xl font-extrabold text-base transition-all flex items-center justify-center gap-3 ${
+                    hasAcceptedTerms
+                      ? "bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white shadow-lg cursor-pointer"
+                      : "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-300 dark:border-slate-700 cursor-not-allowed"
+                  }`}
+                >
+                  <span>Proceed to Payment</span>
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        ) : (
+          /* ALTERNATE TWO-COLUMN CHECKOUT LAYOUT */
+          <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 sm:gap-5 items-start">
+            {/* Left column: method selection + transaction review */}
+            <div className="sm:col-span-3 space-y-4">
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden"
               >
-                <span>Proceed to Payment</span>
-              </button>
+                <div className="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                      Step 1 · Payment method
+                    </p>
+                    <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 mt-0.5">
+                      How would you like to pay?
+                    </h2>
+                  </div>
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 shrink-0">
+                    PayMongo
+                  </span>
+                </div>
+
+                <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {PAYMONGO_PAYMENT_METHODS.map((method) => {
+                    const isSelected = selectedPaymongoMethod === method.id;
+                    const Icon =
+                      method.category === "E-Wallet"
+                        ? Wallet
+                        : method.category === "Online Banking"
+                          ? Landmark
+                          : method.category === "QR Code"
+                            ? QrCode
+                            : CreditCard;
+
+                    return (
+                      <button
+                        key={method.id}
+                        type="button"
+                        onClick={() => setSelectedPaymongoMethod(method.id)}
+                        className={`p-3 rounded-xl border text-left transition-all flex items-start gap-3 cursor-pointer ${
+                          isSelected
+                            ? "border-indigo-600 dark:border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/40 ring-1 ring-indigo-600/30 dark:ring-indigo-400/30"
+                            : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700"
+                        }`}
+                      >
+                        <div
+                          className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+                            isSelected
+                              ? "bg-indigo-600 text-white"
+                              : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                          }`}
+                        >
+                          <Icon className="w-4.5 h-4.5" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                              {method.label}
+                            </span>
+                            <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                              {method.category}
+                            </span>
+                          </div>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            {method.description}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.05 }}
+                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden"
+              >
+                <div className="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                    Step 2 · Review details
+                  </p>
+                  <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 mt-0.5">
+                    Confirm your transaction
+                  </h2>
+                </div>
+
+                <div className="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Biller
+                    </span>
+                    <p className="font-extrabold text-slate-900 dark:text-slate-100 mt-0.5">
+                      RentTrack
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Invoice Number
+                    </span>
+                    <p className="font-mono font-bold text-slate-900 dark:text-slate-100 mt-0.5">
+                      {invoiceDisplay}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Tenant Account
+                    </span>
+                    <p className="font-bold text-slate-900 dark:text-slate-100 mt-0.5">
+                      {residentName}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Unit / Period
+                    </span>
+                    <p className="font-semibold text-slate-700 dark:text-slate-200 mt-0.5">
+                      {currentBill.roomNumber &&
+                      String(currentBill.roomNumber).trim() !== "" &&
+                      String(currentBill.roomNumber).toLowerCase() !== "null"
+                        ? `Room ${currentBill.roomNumber}`
+                        : "Not Assigned"}{" "}
+                      · {statementPeriodMonth}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Due Date
+                    </span>
+                    <p className="font-medium text-slate-700 dark:text-slate-200 mt-0.5">
+                      {formatDate(currentBill.dueDate)}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Settlement Method
+                    </span>
+                    <p className="font-bold text-indigo-600 dark:text-indigo-300 mt-0.5">
+                      {PAYMONGO_PAYMENT_METHODS.find(
+                        (m) => m.id === selectedPaymongoMethod,
+                      )?.label || selectedChannelMeta.label}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              <div className="flex items-start gap-2.5 px-4 py-3 rounded-xl bg-teal-50/70 dark:bg-teal-500/10 border border-teal-200/70 dark:border-teal-500/30 text-[11px] text-teal-800 dark:text-teal-300">
+                <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
+                <p className="leading-relaxed">
+                  Your payment is processed over an encrypted connection. A
+                  reference number is generated after the transaction is
+                  confirmed, and a receipt can be downloaded or emailed to you.
+                </p>
+              </div>
+            </div>
+
+            {/* Right column: sticky bill summary */}
+            <div className="sm:col-span-2 space-y-4 sm:sticky sm:top-4">
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-lg overflow-hidden"
+              >
+                <div className="px-5 py-5 bg-slate-900 dark:bg-slate-950 text-white">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                    Amount to pay
+                  </p>
+                  <p className="text-2xl md:text-3xl xl:text-4xl font-black font-mono tracking-tight mt-1">
+                    PHP {formattedTotalToPay}
+                  </p>
+                  <div className="flex items-center gap-1.5 mt-2 text-[11px] text-slate-300 font-mono">
+                    <span>{invoiceDisplay}</span>
+                    <span className="text-slate-500">·</span>
+                    <span>{statementPeriodMonth}</span>
+                  </div>
+                </div>
+
+                <div className="p-5 space-y-2.5 text-sm">
+                  <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
+                    <span>Room Rent</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                      PHP {formatPhp(currentBill.breakdown?.rent || 0)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
+                    <span>Water Bill</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                      PHP {formatPhp(currentBill.breakdown?.water || 0)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
+                    <span>Electricity Bill</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                      PHP {formatPhp(currentBill.breakdown?.electricity || 0)}
+                    </span>
+                  </div>
+                  {(currentBill.additionalCharges &&
+                  currentBill.additionalCharges.length > 0
+                    ? currentBill.additionalCharges
+                    : (currentBill.breakdown?.other || 0) > 0
+                      ? [
+                          {
+                            label: "Additional Charge",
+                            amount: currentBill.breakdown.other,
+                          },
+                        ]
+                      : []
+                  ).map(
+                    (
+                      charge: { label: string; amount: number },
+                      idx: number,
+                    ) => (
+                      <div
+                        key={idx}
+                        className="flex justify-between items-center text-slate-600 dark:text-slate-300"
+                      >
+                        <span>{charge.label}</span>
+                        <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                          PHP {formatPhp(charge.amount || 0)}
+                        </span>
+                      </div>
+                    ),
+                  )}
+                  {Number(currentBill.amountPaid || 0) > 0 && (
+                    <div className="flex justify-between items-center text-teal-600 dark:text-teal-400 font-semibold">
+                      <span>Less: Previous Payments</span>
+                      <span className="font-mono font-bold">
+                        -PHP {formatPhp(currentBill.amountPaid)}
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="pt-3 mt-1 border-t border-slate-200 dark:border-slate-800 flex justify-between items-baseline">
+                    <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                      Total Amount
+                    </span>
+                    <span className="text-2xl font-black font-mono text-slate-900 dark:text-slate-100">
+                      PHP {formattedTotalToPay}
+                    </span>
+                  </div>
+
+                  <div className="mt-2 flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                        <Wallet className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          Paying with
+                        </p>
+                        <p className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">
+                          {PAYMONGO_PAYMENT_METHODS.find(
+                            (m) => m.id === selectedPaymongoMethod,
+                          )?.label || "GCash"}
+                        </p>
+                      </div>
+                    </div>
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
+                  </div>
+                </div>
+              </motion.div>
+
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-5 space-y-4">
+                <label className="flex items-start gap-3 cursor-pointer select-none group">
+                  <input
+                    type="checkbox"
+                    checked={hasAcceptedTerms}
+                    onChange={(e) => setHasAcceptedTerms(e.target.checked)}
+                    className="mt-1 h-4.5 w-4.5 rounded border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-500 focus:ring-indigo-500 cursor-pointer shrink-0"
+                  />
+                  <span className="text-xs text-slate-600 dark:text-slate-200 leading-relaxed group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+                    I have reviewed the payment transaction above and accepted
+                    the{" "}
+                    <strong className="text-indigo-600 dark:text-indigo-400 font-semibold">
+                      Terms and Conditions
+                    </strong>{" "}
+                    and{" "}
+                    <strong className="text-indigo-600 dark:text-indigo-400 font-semibold">
+                      Privacy Policy
+                    </strong>{" "}
+                    for processing my {selectedChannelMeta.label} payment to
+                  RentTrack.
+                  </span>
+                </label>
+
+                <button
+                  type="button"
+                  disabled={!hasAcceptedTerms}
+                  onClick={handleProceedToQrPh}
+                  className={`w-full py-3.5 px-5 rounded-xl font-extrabold text-base transition-all flex items-center justify-center gap-3 ${
+                    hasAcceptedTerms
+                      ? "bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white shadow-lg cursor-pointer"
+                      : "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-300 dark:border-slate-700 cursor-not-allowed"
+                  }`}
+                >
+                  <span>Proceed to Payment</span>
+                  <ChevronRight className="w-4.5 h-4.5" />
+                </button>
+
+                <p className="text-[10px] text-center text-slate-500 dark:text-slate-400 leading-relaxed">
+                  {normalizeOnlineMethodId(selectedPaymongoMethod) === "qrph"
+                    ? "You will be shown a QR Ph code to scan in your bank or e-wallet app."
+                    : normalizeOnlineMethodId(selectedPaymongoMethod) === "card"
+                      ? "You will enter your card details on a secure checkout screen."
+                      : normalizeOnlineMethodId(selectedPaymongoMethod) ===
+                            "bpi" ||
+                          normalizeOnlineMethodId(selectedPaymongoMethod) ===
+                            "ubp"
+                        ? `You will receive the ${selectedChannelMeta.label} transfer details on the next screen.`
+                        : `You will continue to a secure ${selectedChannelMeta.label} checkout screen.`}
+                </p>
+              </div>
             </div>
           </div>
-        </motion.div>
+        )}
       </div>
     );
   }
 
-  // GENERATED QRPH QR CODE PAGE
+  // CHANNEL-SPECIFIC ONLINE PAYMENT SCREEN
   if (checkoutStep === "qrph") {
+    const channelId = normalizeOnlineMethodId(selectedPaymongoMethod);
+    const channel = ONLINE_METHOD_DETAILS[channelId];
+    const theme = CHANNEL_THEME[channelId];
+    const ChannelIcon = channel.icon;
+    const isWallet =
+      channelId === "gcash" || channelId === "maya" || channelId === "grab_pay";
+    const isBank = channelId === "bpi" || channelId === "ubp";
+    const bankAccount =
+      channelId === "bpi" ? "1234-5678-9012" : "1098-7654-3210";
+    const channelLabel = isBank
+      ? "Online banking"
+      : isWallet
+        ? "E-Wallet checkout"
+        : channelId === "card"
+          ? "Card checkout"
+          : "QR Ph checkout";
+
+    const copyValue = (value: string, label: string) => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(value);
+        toast.success(`${label} copied!`);
+      }
+    };
+
     return (
-      <div className="w-full flex-1 min-h-[calc(100vh-6.2rem)] flex flex-col items-center justify-center py-4 font-sans text-slate-900 dark:text-slate-100">
+      <div className="w-full flex-1 min-h-[calc(100vh-6.2rem)] flex flex-col items-center justify-start sm:justify-center py-4 font-sans text-slate-900 dark:text-slate-100">
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-md mx-auto space-y-4 flex flex-col items-center justify-center"
+          className="w-full max-w-lg mx-auto space-y-4"
         >
-          {/* Official QRPh Merchant Display Card */}
-          <div className="w-full max-w-md bg-white text-slate-900 rounded-3xl shadow-2xl border border-slate-200 overflow-hidden select-none cursor-default">
-            <div className="px-6 py-6 flex flex-col items-center text-center">
-              {/* QR Ph Header */}
-              <div className="flex items-center gap-2">
-                <span className="text-2xl font-black tracking-tight">
-                  <span className="text-rose-600">QR</span>{" "}
-                  <span className="text-[#0057E7]">Ph</span>
-                </span>
-              </div>
-              <p className="text-xs text-slate-500 font-medium mt-1">
-                Scan or screenshot to pay using GCash, Maya or other E-wallet
-              </p>
+          {/* Context bar */}
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => setCheckoutStep("details")}
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to payment details</span>
+            </button>
+            <span
+              className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${theme.soft}`}
+            >
+              {channel.label}
+            </span>
+          </div>
 
-              {/* Generated or Uploaded QRPh QR Code */}
-              <div className="mt-5 p-3 rounded-2xl bg-white border-2 border-slate-200 shadow-xs relative inline-flex items-center justify-center">
-                {generatedQrDataUrl ? (
-                  <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={generatedQrDataUrl}
-                      alt="Official QRPh Payment QR Code"
-                      className="w-60 h-60 sm:w-64 sm:h-64 object-contain select-none rounded-lg"
-                    />
-                    {/* Centered Official QRPh Logo Badge (only shown on generated QR, not on fallback screenshot) */}
-                    {(!adminQrCode ||
-                      adminQrCode.trim().startsWith("000201") ||
-                      generatedQrDataUrl !==
-                        (resolveReceiptUrl(adminQrCode) || adminQrCode)) && (
-                      <div className="absolute bg-white px-2.5 py-1 rounded-md border border-slate-300 shadow-xs flex items-center justify-center pointer-events-none">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/images/logo/qrph-logo.svg"
-                          alt="QRPh Logo"
-                          className="h-4 sm:h-5 w-auto max-w-[64px] object-contain select-none"
-                        />
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  <div className="w-60 h-60 flex items-center justify-center text-slate-400">
-                    <QrCode className="w-16 h-16 animate-pulse" />
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            {/* Channel hero */}
+            <div className={`px-6 py-5 ${theme.hero}`}>
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-2xl bg-white/20 border border-white/20 flex items-center justify-center">
+                    <ChannelIcon className="w-5 h-5" />
                   </div>
-                )}
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-white/70">
+                      {channelLabel}
+                    </p>
+                    <h2 className="text-lg font-black leading-tight">
+                      {channel.label}
+                    </h2>
+                  </div>
+                </div>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/20">
+                  Secure
+                </span>
               </div>
 
-              {/* Divider */}
-              <div className="w-full border-t border-slate-200 my-5" />
-
-              {/* Below QR Code: Total Amount */}
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
-                  Total Amount
-                </span>
-                <p className="text-3xl font-black font-mono text-slate-900 tracking-tight mt-0.5">
+              <div className="mt-5">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-white/70">
+                  Amount to pay
+                </p>
+                <p className="text-3xl font-black font-mono tracking-tight">
                   PHP {formattedTotalToPay}
                 </p>
-              </div>
-
-              {/* Below Total Amount: Company Name (RentTrack) */}
-              <div className="mt-3">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block">
-                  Merchant
-                </span>
-                <p className="text-xl font-black text-[#0057E7] tracking-tight">
-                  RentTrack
-                </p>
-                <p className="text-xs font-mono font-semibold text-slate-500 mt-0.5">
+                <p className="text-[11px] font-mono text-white/80 mt-1">
                   {invoiceDisplay} · {statementPeriodMonth}
                 </p>
               </div>
             </div>
+
+            <div className="p-6 space-y-5">
+              {/* E-Wallet flow: GCash, Maya, GrabPay */}
+              {isWallet && (
+                <>
+                  <div className="space-y-3">
+                    {[
+                      `Open your ${channel.label} app and sign in.`,
+                      `Choose Pay QR or Send Money, then enter PHP ${formattedTotalToPay}.`,
+                      `Review the merchant RentTrack and authorize the payment.`,
+                    ].map((step, index) => (
+                      <div key={index} className="flex items-start gap-3">
+                        <div
+                          className={`w-6 h-6 rounded-full border flex items-center justify-center text-[11px] font-black shrink-0 ${theme.soft}`}
+                        >
+                          {index + 1}
+                        </div>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-0.5">
+                          {step}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div
+                    className={`p-3.5 rounded-xl border space-y-2 text-xs ${theme.soft}`}
+                  >
+                    <div className="flex justify-between items-center">
+                      <span className="opacity-80">Paying from</span>
+                      <span className="font-bold">{channel.label} Wallet</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="opacity-80">Reference</span>
+                      <span className="font-mono font-bold">{invoiceDisplay}</span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleConfirmChannelPayment}
+                    disabled={isCompletingPayment}
+                    className={`w-full py-3.5 px-4 rounded-xl text-white text-sm font-extrabold shadow-lg transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${theme.button}`}
+                  >
+                    {isCompletingPayment
+                      ? "Confirming payment..."
+                      : `Pay PHP ${formattedTotalToPay} with ${channel.label}`}
+                  </button>
+
+                  <p className="text-[10px] text-center text-slate-500 dark:text-slate-400 leading-relaxed">
+                    You will be asked to authorize this payment in your{" "}
+                    {channel.label} app. Keep the app open until the receipt
+                    appears.
+                  </p>
+                </>
+              )}
+
+              {/* Online banking flow: BPI, UnionBank */}
+              {isBank && (
+                <>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Transfer the exact amount to the RentTrack account below,
+                    then confirm once your bank shows a successful transaction.
+                  </p>
+
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 text-xs overflow-hidden">
+                    <div className="flex justify-between items-center gap-3 p-3">
+                      <span className="text-slate-500 dark:text-slate-400">
+                        Account name
+                      </span>
+                      <span className="font-bold text-slate-900 dark:text-slate-100">
+                        RentTrack Boarding House
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center gap-3 p-3">
+                      <span className="text-slate-500 dark:text-slate-400">
+                        Account number
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                          {bankAccount}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            copyValue(bankAccount, "Account number")
+                          }
+                          className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer"
+                          title="Copy account number"
+                        >
+                          <Copy className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="flex justify-between items-center gap-3 p-3">
+                      <span className="text-slate-500 dark:text-slate-400">
+                        Payment reference
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                          {invoiceDisplay}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            copyValue(invoiceDisplay, "Reference number")
+                          }
+                          className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer"
+                          title="Copy reference number"
+                        >
+                          <Copy className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="flex justify-between items-center gap-3 p-3">
+                      <span className="text-slate-500 dark:text-slate-400">
+                        Amount
+                      </span>
+                      <span className="font-mono font-black text-slate-900 dark:text-slate-100">
+                        PHP {formattedTotalToPay}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div
+                    className={`p-3 rounded-xl border text-[11px] leading-relaxed ${theme.soft}`}
+                  >
+                    Include <strong>{invoiceDisplay}</strong> in the transfer
+                    remarks so the administrator can match your payment.
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleConfirmChannelPayment}
+                    disabled={isCompletingPayment}
+                    className={`w-full py-3.5 px-4 rounded-xl text-white text-sm font-extrabold shadow-lg transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${theme.button}`}
+                  >
+                    {isCompletingPayment
+                      ? "Confirming transfer..."
+                      : "I have completed the bank transfer"}
+                  </button>
+                </>
+              )}
+
+              {/* Card flow */}
+              {channelId === "card" && (
+                <>
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                      Card number
+                    </label>
+                    <div className="relative">
+                      <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="cc-number"
+                        value={cardNumber}
+                        onChange={(event) =>
+                          setCardNumber(
+                            event.target.value
+                              .replace(/[^\d]/g, "")
+                              .slice(0, 16)
+                              .replace(/(.{4})/g, "$1 ")
+                              .trim(),
+                          )
+                        }
+                        placeholder="1234 5678 9012 3456"
+                        className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700 text-sm font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                      Name on card
+                    </label>
+                    <input
+                      type="text"
+                      autoComplete="cc-name"
+                      value={cardName}
+                      onChange={(event) => setCardName(event.target.value)}
+                      placeholder="JUAN DELA CRUZ"
+                      className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-colors"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                        Expiry
+                      </label>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="cc-exp"
+                        value={cardExpiry}
+                        onChange={(event) => {
+                          const digits = event.target.value
+                            .replace(/[^\d]/g, "")
+                            .slice(0, 4);
+                          setCardExpiry(
+                            digits.length > 2
+                              ? `${digits.slice(0, 2)}/${digits.slice(2)}`
+                              : digits,
+                          );
+                        }}
+                        placeholder="MM/YY"
+                        className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700 text-sm font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                        CVV
+                      </label>
+                      <input
+                        type="password"
+                        inputMode="numeric"
+                        autoComplete="cc-csc"
+                        value={cardCvv}
+                        onChange={(event) =>
+                          setCardCvv(
+                            event.target.value.replace(/[^\d]/g, "").slice(0, 4),
+                          )
+                        }
+                        placeholder="123"
+                        className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700 text-sm font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleSubmitCardPayment}
+                    disabled={isCompletingPayment}
+                    className={`w-full py-3.5 px-4 rounded-xl text-white text-sm font-extrabold shadow-lg transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${theme.button}`}
+                  >
+                    {isCompletingPayment
+                      ? "Authorizing card..."
+                      : `Pay PHP ${formattedTotalToPay} with card`}
+                  </button>
+
+                  <p className="flex items-center justify-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    Your card details are encrypted and never stored by
+                    RentTrack.
+                  </p>
+                </>
+              )}
+
+              {/* QR Ph flow */}
+              {channelId === "qrph" && (
+                <>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 text-center leading-relaxed">
+                    Scan this QR Ph code with GCash, Maya, or any Philippine
+                    bank app, then confirm below.
+                  </p>
+
+                  <div className="flex justify-center">
+                    <div className="p-3 rounded-2xl bg-white border-2 border-slate-200 shadow-xs relative inline-flex items-center justify-center">
+                      {generatedQrDataUrl ? (
+                        <>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={generatedQrDataUrl}
+                            alt="Official QRPh Payment QR Code"
+                            className="w-56 h-56 sm:w-64 sm:h-64 object-contain select-none rounded-lg"
+                          />
+                          {(!adminQrCode ||
+                            adminQrCode.trim().startsWith("000201") ||
+                            generatedQrDataUrl !==
+                              (resolveReceiptUrl(adminQrCode) ||
+                                adminQrCode)) && (
+                            <div className="absolute bg-white px-2.5 py-1 rounded-md border border-slate-300 shadow-xs flex items-center justify-center pointer-events-none">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src="/images/logo/qrph-logo.svg"
+                                alt="QRPh Logo"
+                                className="h-4 sm:h-5 w-auto max-w-[64px] object-contain select-none"
+                              />
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <div className="w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center text-slate-400">
+                          <QrCode className="w-16 h-16 animate-pulse" />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-xs">
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Merchant
+                      </p>
+                      <p className="font-black text-[#0057E7]">RentTrack</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Amount
+                      </p>
+                      <p className="font-mono font-black text-slate-900 dark:text-slate-100">
+                        PHP {formattedTotalToPay}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={handleDownloadQrPhScreenshot}
+                      className="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      Download QR
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleConfirmChannelPayment}
+                      disabled={isCompletingPayment}
+                      className={`py-2.5 px-3 rounded-xl text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5 ${theme.button}`}
+                    >
+                      <Check className="w-3.5 h-3.5" />
+                      {isCompletingPayment
+                        ? "Confirming..."
+                        : "I have paid"}
+                    </button>
+                  </div>
+
+                  <p className="text-[10px] text-center text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Only confirm after your bank or wallet app shows a
+                    successful transaction.
+                  </p>
+                </>
+              )}
+            </div>
           </div>
 
-          {/* Return to Overview Action */}
           <button
             type="button"
             onClick={() => setCheckoutStep("overview")}
-            className="w-full max-w-md py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-bold shadow-xs transition-colors cursor-pointer text-center"
+            className="w-full py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-bold shadow-xs transition-colors cursor-pointer text-center"
           >
             Return to Overview
           </button>
@@ -1067,8 +2099,7 @@ export default function TenantPayments() {
         email,
         invoiceNumber: successModalData.invoiceNumber,
         referenceNumber:
-          successModalData.referenceNumber ||
-          successModalData.referenceNumber,
+          successModalData.referenceNumber || successModalData.referenceNumber,
       });
       setReceiptSent(true);
       toast.success("Receipt sent!", {
@@ -1099,9 +2130,9 @@ export default function TenantPayments() {
             </h1>
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Review active billing statement breakdown, pay online via E-Wallet
-            (QRPh),and view payment history. For cash payments, please visit the
-            office.
+            Review your active billing statement, pay online via e-wallet,
+            online banking, card, or QR Ph, and view your payment history. For
+            cash payments, please visit the office.
           </p>
         </div>
       </div>
@@ -1121,13 +2152,13 @@ export default function TenantPayments() {
               </div>
               <div>
                 <p className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
-                  Syncing E-Wallet (QRPh) Payment · PHP{" "}
+                  Syncing {pendingMethodLabel} Payment · PHP{" "}
                   {formatPhp(pendingSettlement.amount)}
                 </p>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                   {isCompletingPayment
-                    ? "Finalizing settlement: setting balance to ₱0, status to Paid, and payment method to E-Wallet..."
-                    : `Your E-Wallet payment is clearing. Total balance will update to ₱0 and status to Paid in ${secondsUntilSettled}s.`}
+                    ? `Finalizing settlement: setting balance to ₱0, status to Paid, and payment method to ${pendingMethodLabel}...`
+                    : `Your ${pendingMethodLabel} payment is clearing. Total balance will update to ₱0 and status to Paid in ${secondsUntilSettled}s.`}
                 </p>
               </div>
             </div>
@@ -1140,6 +2171,7 @@ export default function TenantPayments() {
                   pendingSettlement.billId,
                   pendingSettlement.amount,
                   pendingSettlement.referenceNumber,
+                  pendingMethodId,
                 )
               }
               className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 disabled:opacity-60 text-white text-xs font-bold shrink-0 cursor-pointer transition-colors"
@@ -1596,8 +2628,11 @@ export default function TenantPayments() {
                     </span>
                     <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
                       {(() => {
-                        const rn = viewingPayment.room_number || currentBill?.roomNumber;
-                        return rn && String(rn).trim() !== "" && String(rn).toLowerCase() !== "null"
+                        const rn =
+                          viewingPayment.room_number || currentBill?.roomNumber;
+                        return rn &&
+                          String(rn).trim() !== "" &&
+                          String(rn).toLowerCase() !== "null"
                           ? `Room ${rn}`
                           : "Not Assigned";
                       })()}
@@ -1798,8 +2833,11 @@ export default function TenantPayments() {
                         currentBill?.tenantName ||
                         "Resident",
                       roomNumber: (() => {
-                        const rn = viewingPayment.room_number || currentBill?.roomNumber;
-                        return rn && String(rn).trim() !== "" && String(rn).toLowerCase() !== "null"
+                        const rn =
+                          viewingPayment.room_number || currentBill?.roomNumber;
+                        return rn &&
+                          String(rn).trim() !== "" &&
+                          String(rn).toLowerCase() !== "null"
                           ? `Room ${rn}`
                           : "Not Assigned";
                       })(),
@@ -1880,21 +2918,24 @@ export default function TenantPayments() {
               {/* Top Celebratory Header */}
               <div className="px-6 pt-7 pb-5 flex flex-col items-center text-center">
                 <div className="relative mb-3 flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-teal-500/15 dark:bg-teal-500/20 text-teal-600 dark:text-teal-400 flex items-center justify-center ring-8 ring-teal-500/10">
+                  <div
+                    className={`w-16 h-16 rounded-full flex items-center justify-center ring-8 ${successMethod.ring}`}
+                  >
                     <CheckCircle2 className="w-9 h-9" />
                   </div>
                 </div>
 
-                <span className="px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-400 border border-teal-200 dark:border-teal-500/30">
-                  Payment Verified
+                <span
+                  className={`px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest border ${successMethod.badge}`}
+                >
+                  {successMethod.label} · Payment Verified
                 </span>
 
                 <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white mt-2">
-                  Payment Successful!
+                  {successMethod.label} Payment Successful!
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs leading-relaxed">
-                  Your payment has been confirmed. Your account balance is now
-                  updated.
+                  {successMethod.description}
                 </p>
               </div>
 
@@ -1967,8 +3008,13 @@ export default function TenantPayments() {
                     Payment Method
                   </span>
                   <div className="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200">
-                    <Wallet className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                    <span>E-Wallet (QRPh)</span>
+                    <SuccessMethodIcon
+                      className={`w-3.5 h-3.5 ${successMethod.accent}`}
+                    />
+                    <span>{successMethod.label}</span>
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                      {successMethod.category}
+                    </span>
                   </div>
                 </div>
                 <div className="flex justify-between items-center">

@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const PORTAL_TABS = [
-  { id: "overview", label: "My Home", icon: Home, path: "/tenant/overview" },
+  { id: "overview", label: "My Home", icon: Home, path: "/tenant/home_page" },
   { id: "room", label: "My Room", icon: DoorOpen, path: "/tenant/my_room" },
   { id: "payments", label: "Bills & Payments", icon: CreditCard, path: "/tenant/bill_and_payment" },
 ] as const;
@@ -136,7 +136,7 @@ export default function TenantLayout({ children }: { children: React.ReactNode }
         if (notif.type === 'billing_due' || notif.type === 'billing_overdue') {
             router.push('/tenant/bill_and_payment');
         } else {
-            router.push('/tenant/overview');
+            router.push('/tenant/home_page');
         }
     };
 
@@ -157,7 +157,7 @@ export default function TenantLayout({ children }: { children: React.ReactNode }
         <div className="tenant-theme flex h-screen w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden selection:bg-indigo-500/30 selection:text-indigo-950 dark:selection:text-white">
             <div className="flex-1 flex flex-col relative w-full h-[100dvh] overflow-hidden bg-slate-50 dark:bg-slate-950">
                 {/* Modern Top Header */}
-                <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl px-5 sm:px-10 md:px-14 lg:px-20 xl:px-28 sticky top-0 z-20 shadow-none">
+                <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl px-4 sm:px-6 lg:px-8 sticky top-0 z-20 shadow-none">
                     <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
                         <div
                             role="tablist"
@@ -175,6 +175,7 @@ export default function TenantLayout({ children }: { children: React.ReactNode }
                                         type="button"
                                         role="tab"
                                         aria-selected={isActive}
+                                        suppressHydrationWarning
                                         onClick={() => router.push(tab.path)}
                                         className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
                                             isActive
@@ -402,7 +403,7 @@ export default function TenantLayout({ children }: { children: React.ReactNode }
 
                     {/* Main Content Area */}
                     <div className="flex-1 h-full flex flex-col min-h-0 overflow-y-auto overflow-x-hidden custom-scrollbar bg-slate-50 dark:bg-slate-950">
-                        <div className="px-5 pt-3 pb-2 sm:px-10 md:px-14 md:pt-3.5 md:pb-2 lg:px-20 xl:px-28 relative z-10 flex-1 h-full flex flex-col min-h-0">
+                        <div className="px-4 pt-3 pb-2 sm:px-6 md:pt-3.5 md:pb-2 lg:px-8 relative z-10 flex-1 h-full flex flex-col min-h-0">
                             <AnimatePresence mode="wait">
                                 <div key={`${pathname}-${refreshKey}`} className="w-full flex-1 h-full flex flex-col min-h-0">
                                     {children}

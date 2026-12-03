@@ -197,7 +197,11 @@ export default function TenantDashboard() {
 
   const latestAnnouncement =
     tenantData.announcements && tenantData.announcements.length > 0
-      ? tenantData.announcements[0]
+      ? tenantData.announcements.find((a: any) => {
+          if (!a?.created_at) return false;
+          const ageMs = Date.now() - new Date(a.created_at).getTime();
+          return ageMs >= 0 && ageMs < 24 * 60 * 60 * 1000;
+        }) || null
       : null;
 
   const formatDueDateDisplay = (dateValue: any) => {
@@ -357,13 +361,13 @@ export default function TenantDashboard() {
       )}
 
       {latestAnnouncement && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex items-start gap-3 shadow-2xs">
-          <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center shrink-0 mt-0.5">
+        <div className="bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/60 rounded-xl p-4 flex items-start gap-3 shadow-2xs">
+          <div className="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
             <Bell className="w-4 h-4" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-indigo-100 dark:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
                 Notice
               </span>
               <h2 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
