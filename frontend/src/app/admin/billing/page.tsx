@@ -162,7 +162,7 @@ const CustomChartTooltip = ({ active, payload, label }: any) => {
                     {entry.name}
                   </span>
                 </div>
-                <span className="font-mono font-bold text-slate-900 dark:text-white">
+                <span className="tabular-nums font-medium text-slate-900 dark:text-white">
                   ₱
                   {Number(entry.value).toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -1723,12 +1723,12 @@ function BillingContent() {
 
         {/* Middle 3 Cards Skeleton */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-          <div className="lg:col-span-6 bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-5 h-80 flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 h-80 flex flex-col justify-between">
             <div className="h-6 w-48 bg-slate-200 dark:bg-zinc-800 rounded" />
             <div className="h-44 w-full bg-slate-100 dark:bg-zinc-800/60 rounded" />
             <div className="h-10 w-full bg-slate-200 dark:bg-zinc-800 rounded-lg" />
           </div>
-          <div className="lg:col-span-3 bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-5 h-80 flex flex-col justify-between">
+          <div className="lg:col-span-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 h-80 flex flex-col justify-between">
             <div className="h-6 w-40 bg-slate-200 dark:bg-zinc-800 rounded" />
             <div className="space-y-3 flex-1 pt-3">
               {[...Array(5)].map((_, i) => (
@@ -1739,7 +1739,7 @@ function BillingContent() {
               ))}
             </div>
           </div>
-          <div className="lg:col-span-3 bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-5 h-80 flex flex-col justify-between">
+          <div className="lg:col-span-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 h-80 flex flex-col justify-between">
             <div className="h-6 w-36 bg-slate-200 dark:bg-zinc-800 rounded" />
             <div className="space-y-2 flex-1 pt-3">
               {[...Array(5)].map((_, i) => (
@@ -1768,10 +1768,10 @@ function BillingContent() {
       {/* 1. TOP SECTION HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0 pb-0.5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-950 dark:text-white tracking-tight leading-none">
+          <h1 className="text-xl font-semibold text-slate-900 dark:text-white tracking-tight leading-tight">
             Bills and Payments
           </h1>
-          <p className="text-sm sm:text-base text-slate-500 dark:text-zinc-400 font-medium mt-1">
+          <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
             Real-time billing overview, invoice management, and collection
             tracking.
           </p>
@@ -1781,7 +1781,7 @@ function BillingContent() {
       {/* 3 KPI CARDS                 */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
         {/* Card 1: Total Collected */}
-        <div className="relative overflow-hidden bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-3.5 sm:p-4 shadow-xs flex flex-col justify-between hover:border-slate-300 dark:hover:border-zinc-700 transition-colors">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
           {/* Treasury Voucher Diagonal Facet & Perforated Ledger Rule */}
           <div
             className="pointer-events-none select-none absolute inset-0 overflow-hidden"
@@ -1808,14 +1808,14 @@ function BillingContent() {
             <div className="absolute inset-0 rounded-xl ring-1 ring-inset ring-emerald-500/[0.06] dark:ring-emerald-400/[0.07]" />
           </div>
           <div className="relative z-10 flex items-start gap-3">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-100 dark:border-emerald-800/40">
+            <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
               <Wallet className="w-4.5 h-4.5 sm:w-5 sm:h-5 stroke-[2]" />
             </div>
             <div>
-              <span className="text-sm font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em]">
                 Total Collected (This Month)
               </span>
-              <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-0.5 tracking-tight font-sans">
+              <div className="text-2xl font-medium text-slate-900 dark:text-white mt-1 tracking-tight">
                 ₱{" "}
                 {displayMetrics.totalCollected.toLocaleString("en-US", {
                   minimumFractionDigits: 2,
@@ -1826,10 +1826,10 @@ function BillingContent() {
           </div>
 
           <div className="relative z-10 mt-3.5 pt-1">
-            <div className="flex items-center justify-between text-sm mb-1.5">
-              <span className="font-semibold text-slate-600 dark:text-zinc-300">
+            <div className="flex items-center justify-between text-xs mb-1.5">
+              <span className="font-medium text-slate-600 dark:text-zinc-300">
                 Collection Rate{" "}
-                <span className="font-bold text-slate-900 dark:text-white">
+                <span className="font-medium text-slate-900 dark:text-white">
                   {displayMetrics.collectionRate}%
                 </span>
               </span>
@@ -1851,7 +1851,7 @@ function BillingContent() {
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="flex-1 bg-slate-100 dark:bg-zinc-800 h-2.5 rounded-full overflow-hidden">
+              <div className="flex-1 bg-slate-100 dark:bg-zinc-800 h-1 rounded-full overflow-hidden">
                 <div
                   className="bg-emerald-500 h-full rounded-full transition-all duration-500"
                   style={{
@@ -1859,7 +1859,7 @@ function BillingContent() {
                   }}
                 />
               </div>
-              <span className="text-xs sm:text-sm text-slate-400 dark:text-zinc-500 shrink-0 font-medium">
+              <span className="text-[11px] text-slate-400 dark:text-zinc-500 shrink-0">
                 vs. last month
               </span>
             </div>
@@ -1872,7 +1872,7 @@ function BillingContent() {
                 .getElementById("bills-table-section")
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="relative z-10 text-sm font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 flex items-center gap-1 cursor-pointer mt-3.5 pt-1 group"
+            className="relative z-10 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white flex items-center gap-1 cursor-pointer mt-3 pt-1 group"
           >
             <span>View Billing Ledger</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -1880,7 +1880,7 @@ function BillingContent() {
         </div>
 
         {/* Card 2: Total Invoiced */}
-        <div className="relative overflow-hidden bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-3.5 sm:p-4 shadow-xs flex flex-col justify-between hover:border-slate-300 dark:hover:border-zinc-700 transition-colors">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
           {/* Treasury Voucher Diagonal Facet & Perforated Ledger Rule */}
           <div
             className="pointer-events-none select-none absolute inset-0 overflow-hidden"
@@ -1907,14 +1907,14 @@ function BillingContent() {
             <div className="absolute inset-0 rounded-xl ring-1 ring-inset ring-blue-500/[0.06] dark:ring-blue-400/[0.07]" />
           </div>
           <div className="relative z-10 flex items-start gap-3">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-800/40">
+            <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
               <FileText className="w-4.5 h-4.5 sm:w-5 sm:h-5 stroke-[2]" />
             </div>
             <div>
-              <span className="text-sm font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em]">
                 Total Invoiced (This Month)
               </span>
-              <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-0.5 tracking-tight font-sans">
+              <div className="text-2xl font-medium text-slate-900 dark:text-white mt-1 tracking-tight">
                 ₱{" "}
                 {displayMetrics.totalInvoiced.toLocaleString("en-US", {
                   minimumFractionDigits: 2,
@@ -1926,10 +1926,10 @@ function BillingContent() {
 
           <div className="relative z-10 mt-3.5 pt-1 flex items-baseline justify-between">
             <div>
-              <div className="text-xs sm:text-sm uppercase font-bold text-slate-400 dark:text-zinc-500 tracking-wider">
+              <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-400 dark:text-zinc-500">
                 Outstanding
               </div>
-              <div className="text-base sm:text-lg font-black text-slate-800 dark:text-zinc-200 font-sans mt-0.5">
+              <div className="text-base font-semibold tabular-nums text-slate-800 dark:text-zinc-200 mt-0.5">
                 ₱{" "}
                 {displayMetrics.outstanding.toLocaleString("en-US", {
                   minimumFractionDigits: 2,
@@ -1937,7 +1937,7 @@ function BillingContent() {
                 })}
               </div>
             </div>
-            <span className="text-sm font-bold text-slate-600 dark:text-zinc-300">
+            <span className="text-xs font-medium text-slate-500 dark:text-zinc-400">
               {displayMetrics.outstandingRate}%
             </span>
           </div>
@@ -1949,7 +1949,7 @@ function BillingContent() {
                 .getElementById("bills-table-section")
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="relative z-10 text-sm font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 flex items-center gap-1 cursor-pointer mt-3.5 pt-1 group"
+            className="relative z-10 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white flex items-center gap-1 cursor-pointer mt-3 pt-1 group"
           >
             <span>View Bills & Invoices</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -1957,7 +1957,7 @@ function BillingContent() {
         </div>
 
         {/* Card 3: Overdue Accounts */}
-        <div className="relative overflow-hidden bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-3.5 sm:p-4 shadow-xs flex flex-col justify-between hover:border-slate-300 dark:hover:border-zinc-700 transition-colors">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
           {/* Treasury Voucher Diagonal Facet & Perforated Ledger Rule */}
           <div
             className="pointer-events-none select-none absolute inset-0 overflow-hidden"
@@ -1984,14 +1984,14 @@ function BillingContent() {
             <div className="absolute inset-0 rounded-xl ring-1 ring-inset ring-amber-500/[0.06] dark:ring-amber-400/[0.07]" />
           </div>
           <div className="relative z-10 flex items-start gap-3">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-500 dark:text-amber-400 flex items-center justify-center shrink-0 border border-amber-100 dark:border-amber-800/40">
+            <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
               <AlertTriangle className="w-4.5 h-4.5 sm:w-5 sm:h-5 stroke-[2]" />
             </div>
             <div>
-              <span className="text-sm font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em]">
                 Overdue Accounts
               </span>
-              <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-0.5 tracking-tight font-sans">
+              <div className="text-2xl font-medium text-slate-900 dark:text-white mt-1 tracking-tight">
                 ₱{" "}
                 {displayMetrics.overdueAmount.toLocaleString("en-US", {
                   minimumFractionDigits: 2,
@@ -2002,10 +2002,10 @@ function BillingContent() {
           </div>
 
           <div className="relative z-10 mt-3.5 pt-1">
-            <div className="text-xs sm:text-sm uppercase font-bold text-slate-400 dark:text-zinc-500 tracking-wider">
+            <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-400 dark:text-zinc-500">
               Overdue Invoices
             </div>
-            <div className="text-base sm:text-lg font-black text-slate-800 dark:text-zinc-200 mt-0.5">
+            <div className="text-base font-semibold tabular-nums text-slate-800 dark:text-zinc-200 mt-0.5">
               {displayMetrics.overdueCount}
             </div>
           </div>
@@ -2017,7 +2017,7 @@ function BillingContent() {
                 .getElementById("bills-table-section")
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="relative z-10 text-sm font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 flex items-center gap-1 cursor-pointer mt-3.5 pt-1 group"
+            className="relative z-10 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white flex items-center gap-1 cursor-pointer mt-3 pt-1 group"
           >
             <span>View Payments</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -2030,15 +2030,15 @@ function BillingContent() {
       {/* ========================================================= */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
         {/* Card 1: Billing & Payment Overview (lg:col-span-6) */}
-        <div className="lg:col-span-6 bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-4 sm:p-5 shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between min-h-[440px]">
           <div>
             {/* Title & 4 Pill Filters */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
               <div>
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">
+                <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
                   Billing & Payment Overview
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-0.5 font-medium">
+                <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
                   Invoiced vs. collected vs. outstanding
                 </p>
               </div>
@@ -2051,7 +2051,7 @@ function BillingContent() {
                     setChartPeriod(val as "This Year" | "Last Year")
                   }
                   options={["This Year", "Last Year"]}
-                  className="w-full bg-white dark:bg-zinc-900 pl-3.5 pr-8 py-2 border border-slate-200 dark:border-zinc-700 rounded-xl text-sm font-semibold text-slate-700 dark:text-zinc-300 shadow-xs"
+                  className="w-full h-9 bg-white dark:bg-zinc-900 pl-3 pr-8 border border-slate-200 dark:border-zinc-700 rounded-lg text-sm font-medium text-slate-700 dark:text-zinc-300"
                 />
               </div>
             </div>
@@ -2119,7 +2119,7 @@ function BillingContent() {
                     content={() => (
                       <div
                         style={{ paddingLeft: 68, paddingRight: 12 }}
-                        className="w-full flex items-center justify-center pt-3 text-xs sm:text-sm font-semibold text-slate-700 dark:text-zinc-200"
+                        className="w-full flex items-center justify-center pt-3 text-xs font-medium text-slate-600 dark:text-zinc-300"
                       >
                         <div className="flex items-center justify-center gap-6">
                           <span className="flex items-center justify-center gap-2">
@@ -2166,17 +2166,17 @@ function BillingContent() {
           </div>
 
           {/* Bottom Stats Ribbon */}
-          <div className="bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/60 dark:border-zinc-800 rounded-xl p-2.5 sm:p-3 mt-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs sm:text-sm">
+          <div className="bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/60 dark:border-zinc-800 rounded-lg px-3 py-2.5 mt-3 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             {/* Stat 1 */}
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-600 flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                 <FileText className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 font-semibold">
+                <div className="text-[11px] text-slate-500 dark:text-zinc-400">
                   Total Invoiced
                 </div>
-                <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white font-mono">
+                <div className="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">
                   ₱{" "}
                   {chartSummary.totalInvoiced.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -2188,14 +2188,14 @@ function BillingContent() {
 
             {/* Stat 2 */}
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                 <Wallet className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 font-semibold">
+                <div className="text-[11px] text-slate-500 dark:text-zinc-400">
                   Total Collected
                 </div>
-                <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white font-mono">
+                <div className="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">
                   ₱{" "}
                   {chartSummary.totalCollected.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -2207,14 +2207,14 @@ function BillingContent() {
 
             {/* Stat 3 */}
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-rose-100 dark:bg-rose-900/40 text-rose-500 flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 font-semibold">
+                <div className="text-[11px] text-slate-500 dark:text-zinc-400">
                   Outstanding Balance
                 </div>
-                <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white font-mono">
+                <div className="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">
                   ₱{" "}
                   {chartSummary.totalOutstanding.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -2226,14 +2226,14 @@ function BillingContent() {
 
             {/* Stat 4 */}
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-teal-100 dark:bg-teal-900/40 text-teal-600 flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                 <TrendingUp className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 font-semibold">
+                <div className="text-[11px] text-slate-500 dark:text-zinc-400">
                   Collection Rate
                 </div>
-                <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white font-mono">
+                <div className="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">
                   {chartSummary.collectionRate}%
                 </div>
               </div>
@@ -2242,10 +2242,10 @@ function BillingContent() {
         </div>
 
         {/* Card 2: Recent Payment Activity (lg:col-span-3) */}
-        <div className="lg:col-span-3 bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-3.5 sm:p-4 shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between min-h-[440px]">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">
+              <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
                 Recent Payment Activity
               </h2>
               <button
@@ -2255,7 +2255,7 @@ function BillingContent() {
                     .getElementById("bills-table-section")
                     ?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="text-sm font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 flex items-center gap-1 cursor-pointer"
+                className="text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white flex items-center gap-1 cursor-pointer"
               >
                 <span>View All</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -2289,13 +2289,13 @@ function BillingContent() {
 
                     {/* Info */}
                     <div className="flex-1 min-w-0">
-                      <div className="text-sm sm:text-base font-bold text-slate-800 dark:text-zinc-200 truncate">
+                      <div className="text-sm font-medium text-slate-800 dark:text-zinc-200 truncate">
                         {act.title}
                       </div>
-                      <div className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 truncate font-medium">
+                      <div className="text-xs text-slate-500 dark:text-zinc-400 truncate">
                         {act.tenant} · {act.room}
                       </div>
-                      <div className="text-xs sm:text-sm font-bold text-slate-700 dark:text-zinc-300 mt-0.5 font-mono">
+                      <div className="text-xs font-medium text-slate-600 dark:text-zinc-300 mt-0.5 tabular-nums">
                         {act.amount}{" "}
                         <span className="font-normal text-slate-400 font-sans">
                           · {act.method}
@@ -2305,7 +2305,7 @@ function BillingContent() {
 
                     {/* Badge & timestamp */}
                     <div className="shrink-0 text-right">
-                      <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                         <Check className="w-3.5 h-3.5 stroke-[2.5]" /> Verified
                       </span>
                       <div className="text-xs text-slate-400 dark:text-zinc-500 mt-1">
@@ -2320,24 +2320,24 @@ function BillingContent() {
         </div>
 
         {/* Card 3: Billing Summary (lg:col-span-3) */}
-        <div className="lg:col-span-3 bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-3.5 sm:p-4 shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-3 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between min-h-[440px]">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">
+              <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
                 Billing Summary
               </h2>
-              <span className="text-sm font-bold text-slate-500 dark:text-zinc-400">
+              <span className="text-xs font-medium text-slate-500 dark:text-zinc-400">
                 This Month
               </span>
             </div>
 
             {/* Key-Value Breakdown */}
-            <div className="space-y-2 text-xs sm:text-sm">
+            <div className="space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 dark:text-zinc-400 font-semibold">
+                <span className="text-slate-500 dark:text-zinc-400">
                   Total Invoices
                 </span>
-                <span className="font-bold text-slate-900 dark:text-white font-mono text-sm sm:text-base">
+                <span className="font-medium tabular-nums text-slate-900 dark:text-white text-sm">
                   ₱{" "}
                   {billingSummary.totalInvoices.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -2346,10 +2346,10 @@ function BillingContent() {
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 dark:text-zinc-400 font-semibold">
+                <span className="text-slate-500 dark:text-zinc-400">
                   Total Collected (Verified)
                 </span>
-                <span className="font-bold text-slate-900 dark:text-white font-mono text-sm sm:text-base">
+                <span className="font-medium tabular-nums text-slate-900 dark:text-white text-sm">
                   ₱{" "}
                   {billingSummary.totalCollected.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -2358,10 +2358,10 @@ function BillingContent() {
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 dark:text-zinc-400 font-semibold">
+                <span className="text-slate-500 dark:text-zinc-400">
                   Outstanding Balance
                 </span>
-                <span className="font-bold text-slate-900 dark:text-white font-mono text-sm sm:text-base">
+                <span className="font-medium tabular-nums text-slate-900 dark:text-white text-sm">
                   ₱{" "}
                   {billingSummary.outstandingBalance.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -2370,10 +2370,10 @@ function BillingContent() {
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 dark:text-zinc-400 font-semibold">
+                <span className="text-slate-500 dark:text-zinc-400">
                   Overdue Balance
                 </span>
-                <span className="font-bold text-slate-900 dark:text-white font-mono text-sm sm:text-base">
+                <span className="font-medium tabular-nums text-slate-900 dark:text-white text-sm">
                   ₱{" "}
                   {billingSummary.overdueBalance.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -2390,7 +2390,7 @@ function BillingContent() {
             <div className="group/donut relative w-22 h-22 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center cursor-pointer">
               {/* Floating window at the top on hover */}
               <div className="absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 opacity-0 invisible group-hover/donut:opacity-100 group-hover/donut:visible group-hover/donut:-translate-y-0.5 transition-all duration-150 pointer-events-none z-30">
-                <div className="relative px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200/90 dark:border-zinc-700 shadow-lg text-xs font-semibold text-slate-800 dark:text-zinc-200 whitespace-nowrap flex items-center gap-1.5">
+                <div className="relative px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200/90 dark:border-zinc-700 shadow-sm text-xs font-semibold text-slate-800 dark:text-zinc-200 whitespace-nowrap flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   <span>Collection Rate</span>
                 </div>
@@ -2422,7 +2422,7 @@ function BillingContent() {
                 />
               </svg>
               <div className="absolute inset-0 flex items-center justify-center text-center">
-                <span className="text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-none font-mono">
+                <span className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-none tabular-nums">
                   {billingSummary.collectionRate}%
                 </span>
               </div>
@@ -2431,11 +2431,11 @@ function BillingContent() {
             {/* Legend values */}
             <div className="space-y-1.5 text-xs sm:text-sm flex-1">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-400 font-semibold">
+                <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-400">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />{" "}
                   Collected
                 </span>
-                <span className="font-bold text-slate-900 dark:text-white font-mono">
+                <span className="font-medium text-slate-900 dark:text-white tabular-nums">
                   ₱{" "}
                   {billingSummary.totalCollected.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -2444,11 +2444,11 @@ function BillingContent() {
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-400 font-semibold">
+                <span className="flex items-center gap-1.5 text-slate-600 dark:text-zinc-400">
                   <span className="w-2 h-2 rounded-full bg-rose-400" />{" "}
                   Outstanding
                 </span>
-                <span className="font-bold text-slate-900 dark:text-white font-mono">
+                <span className="font-medium text-slate-900 dark:text-white tabular-nums">
                   ₱{" "}
                   {billingSummary.outstandingBalance.toLocaleString("en-US", {
                     minimumFractionDigits: 2,
@@ -2466,13 +2466,13 @@ function BillingContent() {
       {/* ========================================================= */}
       <div
         id="bills-table-section"
-        className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl shadow-xs overflow-hidden"
+        className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl shadow-2xs overflow-hidden"
       >
         {/* Header & Controls */}
-        <div className="p-3.5 sm:p-4 border-b border-slate-200/80 dark:border-zinc-800 flex flex-col gap-3 relative z-20">
+        <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-zinc-800 flex flex-col gap-3 relative z-20">
           {/* Top: Title */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white whitespace-nowrap">
+            <h3 className="text-base font-semibold text-slate-900 dark:text-white whitespace-nowrap">
               Bills and Payments
             </h3>
           </div>
@@ -2490,7 +2490,7 @@ function BillingContent() {
                   setTableSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full pl-9 pr-8 py-2 text-sm sm:text-base rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50/50 dark:bg-zinc-800/50 text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="w-full h-9 pl-9 pr-8 text-sm rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
               {tableSearchQuery && (
                 <button
@@ -2526,7 +2526,7 @@ function BillingContent() {
                   },
                   { value: "paid", label: "Paid", dotColor: "bg-emerald-500" },
                 ]}
-                className="w-full bg-slate-50/50 dark:bg-zinc-800/50 pl-3.5 pr-8 py-2 border border-slate-200 dark:border-zinc-700 rounded-xl text-sm font-semibold text-slate-700 dark:text-zinc-300 shadow-2xs"
+                className="w-full h-9 bg-white dark:bg-zinc-900 pl-3 pr-8 border border-slate-200 dark:border-zinc-700 rounded-lg text-sm font-medium text-slate-700 dark:text-zinc-300"
               />
             </div>
           </div>
@@ -2534,9 +2534,9 @@ function BillingContent() {
 
         {/* Table */}
         <div className="overflow-x-auto min-h-[285px]">
-          <table className="w-full text-sm sm:text-base border-collapse">
+          <table className="w-full text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-900/80 text-slate-700 dark:text-zinc-300 text-xs sm:text-sm font-black uppercase tracking-wider select-none">
+              <tr className="border-b border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-900/80 text-slate-500 dark:text-zinc-400 text-[11px] font-medium uppercase tracking-[0.06em] select-none">
                 <th className="py-3 pl-4 pr-3 text-left whitespace-nowrap">
                   Invoice #
                 </th>
@@ -2576,7 +2576,7 @@ function BillingContent() {
                     colSpan={10}
                     className="h-[245px] text-center align-middle p-0"
                   >
-                    <div className="flex items-center justify-center h-[245px] text-slate-400 dark:text-zinc-500 font-semibold text-sm sm:text-base">
+                    <div className="flex items-center justify-center h-[245px] text-slate-400 dark:text-zinc-500 font-semibold text-xs">
                       No invoices found matching criteria.
                     </div>
                   </td>
@@ -2611,7 +2611,7 @@ function BillingContent() {
                         id={`bill-row-${bill.id}`}
                         key={bill.id}
                         onClick={() => handleSelectTenantRow(bill, true)}
-                        className={`h-[52px] sm:h-[56px] transition-colors cursor-pointer ${
+                        className={`transition-colors cursor-pointer ${
                           isRowSelected
                             ? "bg-blue-50/80 dark:bg-blue-950/30 shadow-[inset_3px_0_0_0_#0062cc]"
                             : "hover:bg-slate-50/80 dark:hover:bg-zinc-800/40"
@@ -2620,34 +2620,34 @@ function BillingContent() {
                         {/* Invoice # */}
                         <td
                           onClick={(e) => e.stopPropagation()}
-                          className="py-2.5 sm:py-3.5 pl-4 pr-3 text-left whitespace-nowrap font-mono font-bold text-sm sm:text-base text-slate-800 dark:text-zinc-200 cursor-default select-text"
+                          className="py-3 pl-4 pr-3 text-left whitespace-nowrap tabular-nums font-medium text-xs text-slate-800 dark:text-zinc-200 cursor-default select-text"
                         >
                           <span>{formattedInv}</span>
                         </td>
 
                         {/* Tenant */}
                         <td
-                          className={`py-2.5 sm:py-3.5 px-3 text-center whitespace-nowrap text-sm sm:text-base ${
+                          className={`py-3 px-3 text-center whitespace-nowrap text-xs ${
                             isRowSelected
-                              ? "font-extrabold text-[#0062cc] dark:text-blue-400"
-                              : "font-bold text-slate-900 dark:text-white"
+                              ? "font-medium text-[#0055a5] dark:text-blue-400"
+                              : "font-medium text-slate-900 dark:text-white"
                           }`}
                         >
                           {bill.tenant_name}
                         </td>
 
                         {/* Room */}
-                        <td className="py-2.5 sm:py-3.5 px-3 text-center whitespace-nowrap text-sm sm:text-base font-medium text-slate-600 dark:text-zinc-300">
+                        <td className="py-3 px-3 text-center whitespace-nowrap text-xs font-medium text-slate-600 dark:text-zinc-300">
                           {roomDisplay}
                         </td>
 
                         {/* Bill Period */}
-                        <td className="py-2.5 sm:py-3.5 px-3 text-center whitespace-nowrap text-sm sm:text-base font-medium text-slate-600 dark:text-zinc-400">
+                        <td className="py-3 px-3 text-center whitespace-nowrap text-xs font-medium text-slate-600 dark:text-zinc-400">
                           {bill.billing_month}
                         </td>
 
                         {/* Amount */}
-                        <td className="py-2.5 sm:py-3.5 px-3 text-center whitespace-nowrap font-bold text-sm sm:text-base font-mono text-slate-900 dark:text-white">
+                        <td className="py-3 px-3 text-center whitespace-nowrap font-medium text-xs tabular-nums text-slate-900 dark:text-white">
                           ₱{" "}
                           {Number(bill.total_amount).toLocaleString("en-US", {
                             minimumFractionDigits: 2,
@@ -2655,20 +2655,20 @@ function BillingContent() {
                         </td>
 
                         {/* Status Badge */}
-                        <td className="py-2.5 sm:py-3.5 px-3 text-center whitespace-nowrap">
+                        <td className="py-3 px-3 text-center whitespace-nowrap">
                           {bill.status === "Paid" && (
-                            <span className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                            <span className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
                               <Check className="w-4 h-4 stroke-[2.5]" /> Paid
                             </span>
                           )}
                           {bill.status === "Partially Paid" && (
-                            <span className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-amber-600 dark:text-amber-400">
+                            <span className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-amber-600 dark:text-amber-400">
                               <Clock className="w-4 h-4 stroke-[2]" /> Partially
                               Paid
                             </span>
                           )}
                           {bill.status === "Overdue" && (
-                            <span className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400">
+                            <span className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                               <AlertTriangle className="w-4 h-4 stroke-[2]" />{" "}
                               Overdue
                             </span>
@@ -2676,14 +2676,14 @@ function BillingContent() {
                           {bill.status !== "Paid" &&
                             bill.status !== "Partially Paid" &&
                             bill.status !== "Overdue" && (
-                              <span className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 dark:text-zinc-400">
+                              <span className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-slate-600 dark:text-zinc-400">
                                 {bill.status}
                               </span>
                             )}
                         </td>
 
                         {/* Due Date */}
-                        <td className="py-2.5 sm:py-3.5 px-3 text-center whitespace-nowrap text-sm sm:text-base font-medium text-slate-600 dark:text-zinc-400">
+                        <td className="py-3 px-3 text-center whitespace-nowrap text-xs font-medium text-slate-600 dark:text-zinc-400">
                           {bill.due_date
                             ? new Date(bill.due_date).toLocaleDateString(
                                 "en-US",
@@ -2697,7 +2697,7 @@ function BillingContent() {
                         </td>
 
                         {/* Paid Amount */}
-                        <td className="py-2.5 sm:py-3.5 px-3 text-center whitespace-nowrap text-sm sm:text-base font-medium font-mono text-slate-600 dark:text-zinc-300">
+                        <td className="py-3 px-3 text-center whitespace-nowrap text-xs font-medium tabular-nums text-slate-600 dark:text-zinc-300">
                           ₱{" "}
                           {Number(bill.amount_paid || 0).toLocaleString(
                             "en-US",
@@ -2707,7 +2707,7 @@ function BillingContent() {
 
                         {/* Balance */}
                         <td
-                          className={`py-2.5 sm:py-3.5 px-3 text-center whitespace-nowrap font-mono text-sm sm:text-base ${Number(bill.balance) > 0 ? "font-bold text-rose-600 dark:text-rose-400" : "font-medium text-slate-600 dark:text-zinc-300"}`}
+                          className={`py-3 px-3 text-center whitespace-nowrap tabular-nums text-xs ${Number(bill.balance) > 0 ? "font-bold text-rose-600 dark:text-rose-400" : "font-medium text-slate-600 dark:text-zinc-300"}`}
                         >
                           ₱{" "}
                           {Number(bill.balance).toLocaleString("en-US", {
@@ -2717,7 +2717,7 @@ function BillingContent() {
 
                         {/* Actions */}
                         <td
-                          className={`py-2.5 sm:py-3.5 px-4 text-center whitespace-nowrap relative ${
+                          className={`py-3 px-4 text-center whitespace-nowrap relative ${
                             activeMenuBillId === bill.id ? "z-30" : ""
                           }`}
                           onClick={(e) => e.stopPropagation()}
@@ -2746,7 +2746,7 @@ function BillingContent() {
                                     isDropup
                                       ? "bottom-full mb-1"
                                       : "top-full mt-1"
-                                  } w-52 bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-xl shadow-lg z-30 py-1.5 text-left text-sm`}
+                                  } w-52 bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-xl shadow-sm z-30 py-1.5 text-left text-sm`}
                                   onClick={(e) => e.stopPropagation()}
                                 >
                                   <button
@@ -2832,7 +2832,7 @@ function BillingContent() {
 
         {/* Pagination Footer */}
         <div className="px-4 py-2.5 border-t border-slate-200/80 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-          <div className="text-sm sm:text-base text-slate-500 dark:text-zinc-400">
+          <div className="text-xs text-slate-500 dark:text-zinc-400">
             Showing{" "}
             <span className="font-bold text-slate-700 dark:text-zinc-300">
               {filteredTableBills.length === 0
@@ -2909,7 +2909,7 @@ function BillingContent() {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
+                      <h4 className="text-base sm:text-lg font-medium text-slate-900 dark:text-white truncate">
                         Payment History — {selectedHistoryTenant.name}
                       </h4>
                       <span className="text-sm font-bold text-[#0062cc] dark:text-blue-400">
@@ -2932,7 +2932,7 @@ function BillingContent() {
                       <span className="text-xs uppercase tracking-wider font-bold text-slate-400 dark:text-zinc-500 block">
                         Total Paid
                       </span>
-                      <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400 text-sm sm:text-base">
+                      <span className="tabular-nums font-medium text-emerald-600 dark:text-emerald-400 text-xs">
                         ₱{" "}
                         {selectedTenantSummary.totalPaid.toLocaleString(
                           "en-US",
@@ -2949,7 +2949,7 @@ function BillingContent() {
                         Balance
                       </span>
                       <span
-                        className={`font-mono font-bold text-sm sm:text-base ${
+                        className={`tabular-nums font-medium text-xs ${
                           selectedTenantSummary.totalBalance > 0
                             ? "text-rose-600 dark:text-rose-400"
                             : "text-slate-700 dark:text-zinc-300"
@@ -2986,7 +2986,7 @@ function BillingContent() {
                 {selectedTenantPayments.length === 0 ? (
                   <div className="py-8 px-4 text-center text-slate-400 dark:text-zinc-500">
                     <Receipt className="w-8 h-8 mx-auto mb-1.5 opacity-40" />
-                    <p className="text-sm sm:text-base font-semibold text-slate-600 dark:text-zinc-300">
+                    <p className="text-xs text-slate-600 dark:text-zinc-300">
                       No payment history recorded yet for{" "}
                       {selectedHistoryTenant.name}
                     </p>
@@ -2996,7 +2996,7 @@ function BillingContent() {
                     </p>
                   </div>
                 ) : (
-                  <table className="w-full text-sm sm:text-base border-collapse">
+                  <table className="w-full text-xs border-collapse">
                     <thead className="sticky top-0 bg-slate-50 dark:bg-zinc-900 z-10 border-b border-slate-200/80 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 text-xs sm:text-sm font-bold uppercase tracking-wider">
                       <tr>
                         <th className="py-2.5 pl-4 pr-3 text-left whitespace-nowrap">
@@ -3045,7 +3045,7 @@ function BillingContent() {
                             </td>
 
                             {/* Reference # */}
-                            <td className="py-2.5 px-3 text-left whitespace-nowrap font-mono font-bold text-slate-700 dark:text-zinc-300">
+                            <td className="py-2.5 px-3 text-left whitespace-nowrap tabular-nums font-medium text-slate-700 dark:text-zinc-300">
                               {payment.referenceNumber}
                             </td>
 
@@ -3054,7 +3054,7 @@ function BillingContent() {
                               onClick={(e) => e.stopPropagation()}
                               className="py-2.5 px-3 text-center whitespace-nowrap cursor-default select-text"
                             >
-                              <span className="font-mono font-bold text-slate-800 dark:text-zinc-200">
+                              <span className="tabular-nums font-medium text-slate-800 dark:text-zinc-200">
                                 {payment.invoiceNumber}
                               </span>
                               <span className="text-slate-400 dark:text-zinc-500 ml-1.5 font-medium">
@@ -3071,7 +3071,7 @@ function BillingContent() {
                             </td>
 
                             {/* Amount Paid */}
-                            <td className="py-2.5 px-3 text-right whitespace-nowrap font-mono font-bold text-slate-900 dark:text-white">
+                            <td className="py-2.5 px-3 text-right whitespace-nowrap tabular-nums font-medium text-slate-900 dark:text-white">
                               ₱{" "}
                               {Number(payment.amount_paid || 0).toLocaleString(
                                 "en-US",
@@ -3155,10 +3155,10 @@ function BillingContent() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-3 max-w-lg w-full shadow-2xl"
+              className="relative bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-3 max-w-lg w-full shadow-2xl"
             >
               <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100 dark:border-zinc-800">
-                <span className="text-xs font-bold text-slate-900 dark:text-white">
+                <span className="text-xs font-medium text-slate-900 dark:text-white">
                   Payment Receipt Proof
                 </span>
                 <button
@@ -3197,21 +3197,21 @@ function BillingContent() {
               exit={{ scale: 0.97, opacity: 0 }}
               transition={{ duration: 0.18, ease: "easeOut" }}
               id="statement-modal-printable"
-              className="bg-white dark:bg-[#111215] border border-slate-200/90 dark:border-zinc-800/90 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
+              className="bg-white dark:bg-[#111215] border border-slate-200/90 dark:border-zinc-800/90 rounded-xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
             >
               {/* Document Masthead / Header */}
               <div className="px-6 py-4 border-b border-slate-100 dark:border-zinc-800/80 flex justify-between items-start bg-slate-50/60 dark:bg-zinc-900/40 shrink-0">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-xs font-mono uppercase tracking-widest text-slate-400 dark:text-zinc-500 font-semibold">
+                    <span className="text-xs tabular-nums uppercase tracking-widest text-slate-400 dark:text-zinc-500 font-semibold">
                       Official Statement
                     </span>
                     <span className="text-slate-300 dark:text-zinc-700">·</span>
-                    <span className="font-mono text-sm font-bold text-slate-700 dark:text-zinc-300">
+                    <span className="tabular-nums text-sm font-bold text-slate-700 dark:text-zinc-300">
                       {formatInvoiceNumber(selectedBill)}
                     </span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+                  <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tracking-tight">
                     Statement of Account
                   </h2>
                 </div>
@@ -3260,7 +3260,7 @@ function BillingContent() {
                 {!billDetails ? (
                   <div className="py-16 flex flex-col items-center justify-center gap-3">
                     <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
-                    <span className="text-xs text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 tabular-nums">
                       Loading statement data...
                     </span>
                   </div>
@@ -3270,7 +3270,7 @@ function BillingContent() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-5 border-b border-slate-100 dark:border-zinc-800/80 text-xs">
                       {/* Billed To */}
                       <div className="space-y-1">
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 dark:text-zinc-500 font-semibold">
+                        <span className="text-[10px] tabular-nums uppercase tracking-widest text-slate-400 dark:text-zinc-500 font-semibold">
                           Billed To
                         </span>
                         <div className="text-sm font-bold text-slate-900 dark:text-zinc-100">
@@ -3288,7 +3288,7 @@ function BillingContent() {
                               <span className="text-slate-300 dark:text-zinc-700">
                                 ·
                               </span>
-                              <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400">
+                              <span className="tabular-nums text-[11px] text-slate-500 dark:text-zinc-400">
                                 {billDetails.tenant_email ||
                                   billDetails.tenant_phone}
                               </span>
@@ -3299,13 +3299,13 @@ function BillingContent() {
 
                       {/* Statement Metadata */}
                       <div className="sm:text-right space-y-1 sm:justify-self-end">
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 dark:text-zinc-500 font-semibold">
+                        <span className="text-[10px] tabular-nums uppercase tracking-widest text-slate-400 dark:text-zinc-500 font-semibold">
                           Statement Period
                         </span>
                         <div className="text-sm font-bold text-slate-900 dark:text-zinc-100">
                           {billDetails.billing_month}
                         </div>
-                        <div className="text-xs text-slate-500 dark:text-zinc-400 font-mono">
+                        <div className="text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
                           Due:{" "}
                           {billDetails.due_date
                             ? new Date(billDetails.due_date).toLocaleDateString(
@@ -3323,7 +3323,7 @@ function BillingContent() {
 
                     {/* Itemized Charges Ledger Table */}
                     <div className="space-y-2">
-                      <div className="text-[10px] font-mono uppercase tracking-widest text-slate-400 dark:text-zinc-500 font-semibold">
+                      <div className="text-[10px] tabular-nums uppercase tracking-widest text-slate-400 dark:text-zinc-500 font-semibold">
                         Itemized Charges
                       </div>
                       <div className="border border-slate-200/80 dark:border-zinc-800/80 rounded-xl overflow-hidden">
@@ -3358,7 +3358,7 @@ function BillingContent() {
                               <td className="py-2.5 px-3.5 text-center text-[11px] text-slate-500 dark:text-zinc-400 hidden sm:table-cell">
                                 Base Rent
                               </td>
-                              <td className="py-2.5 px-3.5 text-right font-mono font-bold text-slate-800 dark:text-zinc-200">
+                              <td className="py-2.5 px-3.5 text-right tabular-nums font-medium text-slate-800 dark:text-zinc-200">
                                 ₱
                                 {(
                                   Number(billDetails.rent_amount) || 0
@@ -3379,7 +3379,7 @@ function BillingContent() {
                               <td className="py-2.5 px-3.5 text-center text-[11px] text-slate-500 dark:text-zinc-400 hidden sm:table-cell">
                                 Fixed Utility
                               </td>
-                              <td className="py-2.5 px-3.5 text-right font-mono font-bold text-slate-800 dark:text-zinc-200">
+                              <td className="py-2.5 px-3.5 text-right tabular-nums font-medium text-slate-800 dark:text-zinc-200">
                                 ₱
                                 {(
                                   Number(billDetails.water_charges) || 0
@@ -3400,7 +3400,7 @@ function BillingContent() {
                               <td className="py-2.5 px-3.5 text-center text-[11px] text-slate-500 dark:text-zinc-400 hidden sm:table-cell">
                                 Fixed Utility
                               </td>
-                              <td className="py-2.5 px-3.5 text-right font-mono font-bold text-slate-800 dark:text-zinc-200">
+                              <td className="py-2.5 px-3.5 text-right tabular-nums font-medium text-slate-800 dark:text-zinc-200">
                                 ₱
                                 {(
                                   Number(billDetails.electricity_charges) || 0
@@ -3434,7 +3434,7 @@ function BillingContent() {
                                 <td className="py-2.5 px-3.5 text-center text-[11px] text-slate-500 dark:text-zinc-400 hidden sm:table-cell">
                                   Added Charge
                                 </td>
-                                <td className="py-2.5 px-3.5 text-right font-mono font-bold text-slate-800 dark:text-zinc-200">
+                                <td className="py-2.5 px-3.5 text-right tabular-nums font-medium text-slate-800 dark:text-zinc-200">
                                   ₱
                                   {(
                                     Number(charge.amount) || 0
@@ -3452,7 +3452,7 @@ function BillingContent() {
                       <div className="w-full sm:w-72 space-y-2 text-xs">
                         <div className="flex justify-between text-slate-500 dark:text-zinc-400">
                           <span>Gross Invoiced Total</span>
-                          <span className="font-mono font-bold text-slate-800 dark:text-zinc-200">
+                          <span className="tabular-nums font-medium text-slate-800 dark:text-zinc-200">
                             ₱
                             {(
                               Number(billDetails.total_amount) || 0
@@ -3463,7 +3463,7 @@ function BillingContent() {
                         {(Number(billDetails.amount_paid) || 0) > 0 && (
                           <div className="flex justify-between text-slate-600 dark:text-zinc-400">
                             <span>Less: Payments Applied</span>
-                            <span className="font-mono font-bold text-slate-800 dark:text-zinc-200">
+                            <span className="tabular-nums font-medium text-slate-800 dark:text-zinc-200">
                               -₱
                               {(
                                 Number(billDetails.amount_paid) || 0
@@ -3473,11 +3473,11 @@ function BillingContent() {
                         )}
 
                         <div className="pt-2 border-t border-slate-200 dark:border-zinc-800 flex justify-between items-baseline">
-                          <span className="font-bold text-slate-900 dark:text-white">
+                          <span className="font-medium text-slate-900 dark:text-white">
                             Total Ammount
                           </span>
                           <span
-                            className={`font-mono text-base font-bold ${
+                            className={`tabular-nums text-base font-bold ${
                               Number(billDetails.balance) === 0
                                 ? "text-slate-900 dark:text-zinc-100"
                                 : "text-rose-600 dark:text-rose-400/80"
@@ -3545,7 +3545,7 @@ function BillingContent() {
               initial={{ scale: 0.96, y: 8, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
-              className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
+              className="bg-card border border-slate-200 dark:border-zinc-800 rounded-xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
             >
               {/* Modal Header */}
               <div className="p-4 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center bg-slate-50/80 dark:bg-zinc-900/60 shrink-0">
@@ -3554,7 +3554,7 @@ function BillingContent() {
                     <CheckCircle2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                    <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
                       Confirm Payment
                     </h2>
                     <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5 font-medium">
@@ -3584,7 +3584,7 @@ function BillingContent() {
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                         Billing Statement Overview
                       </span>
-                      <h3 className="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5">
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">
                         {selectedBill.billing_month}
                       </h3>
                     </div>
@@ -3597,7 +3597,7 @@ function BillingContent() {
                   <div className="space-y-1.5 text-xs">
                     <div className="flex justify-between items-center text-slate-600 dark:text-zinc-400">
                       <span>Room Rent</span>
-                      <span className="font-mono font-bold text-slate-900 dark:text-zinc-100">
+                      <span className="tabular-nums font-medium text-slate-900 dark:text-zinc-100">
                         ₱
                         {(
                           Number(selectedBill.rent_amount) || 0
@@ -3606,7 +3606,7 @@ function BillingContent() {
                     </div>
                     <div className="flex justify-between items-center text-slate-600 dark:text-zinc-400">
                       <span>Water Charges</span>
-                      <span className="font-mono font-bold text-slate-900 dark:text-zinc-100">
+                      <span className="tabular-nums font-medium text-slate-900 dark:text-zinc-100">
                         ₱
                         {(
                           Number(selectedBill.water_charges) || 0
@@ -3615,7 +3615,7 @@ function BillingContent() {
                     </div>
                     <div className="flex justify-between items-center text-slate-600 dark:text-zinc-400">
                       <span>Electricity Charges</span>
-                      <span className="font-mono font-bold text-slate-900 dark:text-zinc-100">
+                      <span className="tabular-nums font-medium text-slate-900 dark:text-zinc-100">
                         ₱
                         {(
                           Number(selectedBill.electricity_charges) || 0
@@ -3639,7 +3639,7 @@ function BillingContent() {
                         className="flex justify-between items-center text-rose-600 dark:text-rose-400 font-semibold"
                       >
                         <span>{charge.label}</span>
-                        <span className="font-mono font-bold">
+                        <span className="tabular-nums font-medium">
                           +₱{(Number(charge.amount) || 0).toLocaleString()}
                         </span>
                       </div>
@@ -3650,7 +3650,7 @@ function BillingContent() {
                   <div className="pt-2.5 border-t border-slate-200/80 dark:border-zinc-800 space-y-1.5">
                     <div className="flex justify-between items-center text-xs text-slate-500 dark:text-zinc-400">
                       <span>Total Statement Amount</span>
-                      <span className="font-mono font-bold text-slate-700 dark:text-zinc-300">
+                      <span className="tabular-nums font-medium text-slate-700 dark:text-zinc-300">
                         ₱
                         {(
                           Number(selectedBill.total_amount) || 0
@@ -3660,7 +3660,7 @@ function BillingContent() {
                     {(Number(selectedBill.amount_paid) || 0) > 0 && (
                       <div className="flex justify-between items-center text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
                         <span>Previously Paid</span>
-                        <span className="font-mono font-bold">
+                        <span className="tabular-nums font-medium">
                           -₱
                           {(
                             Number(selectedBill.amount_paid) || 0
@@ -3672,7 +3672,7 @@ function BillingContent() {
                       <span className="text-xs font-bold text-slate-800 dark:text-zinc-200">
                         Outstanding Balance
                       </span>
-                      <span className="text-xl font-black font-mono text-emerald-600 dark:text-emerald-400">
+                      <span className="text-xl font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
                         ₱{Number(selectedBill.balance).toLocaleString()}
                       </span>
                     </div>
@@ -3696,7 +3696,7 @@ function BillingContent() {
                               amount_paid: Number(selectedBill.balance),
                             })
                           }
-                          className="text-[11px] font-semibold text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:underline cursor-pointer"
+                          className="text-[11px] font-medium text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:underline cursor-pointer"
                         >
                           Pay Full (₱
                           {Number(selectedBill.balance).toLocaleString()})
@@ -3718,7 +3718,7 @@ function BillingContent() {
                               : parseFloat(e.target.value),
                         })
                       }
-                      className="w-full px-3 py-2 text-sm font-mono font-bold rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white focus:outline-none focus:border-slate-400 dark:focus:border-zinc-500 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      className="w-full px-3 py-2 text-sm tabular-nums font-medium rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white focus:outline-none focus:border-slate-400 dark:focus:border-zinc-500 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                   </div>
 
@@ -3796,11 +3796,11 @@ function BillingContent() {
               initial={{ scale: 0.96, y: 8, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
-              className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl flex flex-col"
+              className="bg-card border border-slate-200 dark:border-zinc-800 rounded-xl w-full max-w-xl overflow-hidden shadow-2xl flex flex-col"
             >
               <div className="p-4 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center bg-slate-50/80 dark:bg-zinc-900/60">
                 <div>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                  <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
                     Issue Single payment
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5 font-medium">
@@ -3894,7 +3894,7 @@ function BillingContent() {
                             rent_amount: parseFloat(e.target.value) || 0,
                           })
                         }
-                        className="w-full py-1.5 px-2 text-xs font-mono font-bold rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
+                        className="w-full py-1.5 px-2 text-xs tabular-nums font-medium rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
                       />
                     </div>
                     <div className="space-y-1">
@@ -3912,7 +3912,7 @@ function BillingContent() {
                             water_charges: parseFloat(e.target.value) || 0,
                           })
                         }
-                        className="w-full py-1.5 px-2 text-xs font-mono font-bold rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
+                        className="w-full py-1.5 px-2 text-xs tabular-nums font-medium rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
                       />
                     </div>
                     <div className="space-y-1">
@@ -3931,7 +3931,7 @@ function BillingContent() {
                               parseFloat(e.target.value) || 0,
                           })
                         }
-                        className="w-full py-1.5 px-2 text-xs font-mono font-bold rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
+                        className="w-full py-1.5 px-2 text-xs tabular-nums font-medium rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
                       />
                     </div>
                   </div>
@@ -4008,7 +4008,7 @@ function BillingContent() {
                                   other_fees: totalOther,
                                 });
                               }}
-                              className="w-28 py-1.5 px-2 text-xs font-mono font-bold rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
+                              className="w-28 py-1.5 px-2 text-xs tabular-nums font-medium rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
                             />
                             <button
                               type="button"
@@ -4048,7 +4048,7 @@ function BillingContent() {
                     <span className="font-bold text-slate-700 dark:text-zinc-300">
                       Calculated Invoice Total:
                     </span>
-                    <span className="text-base font-mono font-bold text-slate-900 dark:text-zinc-100">
+                    <span className="text-base tabular-nums font-medium text-slate-900 dark:text-zinc-100">
                       ₱
                       {(
                         (Number(billForm.rent_amount) || 0) +
@@ -4098,11 +4098,11 @@ function BillingContent() {
               initial={{ scale: 0.96, y: 8, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
-              className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl flex flex-col"
+              className="bg-card border border-slate-200 dark:border-zinc-800 rounded-xl w-full max-w-xl overflow-hidden shadow-2xl flex flex-col"
             >
               <div className="p-4 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center bg-slate-50/80 dark:bg-zinc-900/60">
                 <div>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                  <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
                     Edit Invoice Charges
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5 font-medium">
@@ -4173,7 +4173,7 @@ function BillingContent() {
                             rent_amount: parseFloat(e.target.value) || 0,
                           })
                         }
-                        className="w-full py-1.5 px-2 text-xs font-mono font-bold rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
+                        className="w-full py-1.5 px-2 text-xs tabular-nums font-medium rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
                       />
                     </div>
                     <div className="space-y-1">
@@ -4191,7 +4191,7 @@ function BillingContent() {
                             water_charges: parseFloat(e.target.value) || 0,
                           })
                         }
-                        className="w-full py-1.5 px-2 text-xs font-mono font-bold rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
+                        className="w-full py-1.5 px-2 text-xs tabular-nums font-medium rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
                       />
                     </div>
                     <div className="space-y-1">
@@ -4210,7 +4210,7 @@ function BillingContent() {
                               parseFloat(e.target.value) || 0,
                           })
                         }
-                        className="w-full py-1.5 px-2 text-xs font-mono font-bold rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
+                        className="w-full py-1.5 px-2 text-xs tabular-nums font-medium rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
                       />
                     </div>
                   </div>
@@ -4287,7 +4287,7 @@ function BillingContent() {
                                   other_fees: totalOther,
                                 });
                               }}
-                              className="w-28 py-1.5 px-2 text-xs font-mono font-bold rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
+                              className="w-28 py-1.5 px-2 text-xs tabular-nums font-medium rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-right"
                             />
                             <button
                               type="button"
@@ -4327,7 +4327,7 @@ function BillingContent() {
                     <span className="font-bold text-slate-700 dark:text-zinc-300">
                       Updated Invoice Total:
                     </span>
-                    <span className="text-base font-mono font-bold text-slate-900 dark:text-zinc-100">
+                    <span className="text-base tabular-nums font-medium text-slate-900 dark:text-zinc-100">
                       ₱
                       {(
                         (Number(billForm.rent_amount) || 0) +
@@ -4381,7 +4381,7 @@ function BillingContent() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden"
+              className="w-full max-w-md bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden"
             >
               <div className="px-5 py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
@@ -4389,7 +4389,7 @@ function BillingContent() {
                     <QrCode className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                    <h3 className="text-base sm:text-lg font-medium text-slate-900 dark:text-white">
                       QR Ph National QR Code
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400">

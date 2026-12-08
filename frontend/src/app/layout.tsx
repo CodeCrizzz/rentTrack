@@ -32,6 +32,7 @@ export const viewport: import("next").Viewport = {
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import ServiceWorkerCleanup from "@/components/service-worker-cleanup";
 
 // --- Root Layout Component ---    
 export default function RootLayout({
@@ -46,6 +47,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        <ServiceWorkerCleanup />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <TooltipProvider>
             {children}

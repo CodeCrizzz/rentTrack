@@ -53,7 +53,6 @@ import {
   LogOut,
   MessageSquare,
   TrendingUp,
-  Percent,
   MapPin,
   BarChart3,
   Key,
@@ -366,6 +365,12 @@ export default function AdminDashboard() {
     "all" | "payments" | "applicants" | "overdue" | "maintenance"
   >("all");
 
+  // Which secondary detail panel is visible. Only one is shown at a time so
+  // the dashboard keeps a single clear focus.
+  const [detailTab, setDetailTab] = useState<
+    "financials" | "activity" | "property"
+  >("financials");
+
   // Report Modal State
   const [showReportModal, setShowReportModal] = useState(false);
 
@@ -512,11 +517,11 @@ export default function AdminDashboard() {
       <div
         key={room.id}
         onClick={() => setActiveRoomModal(room)}
-        className={`bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between shadow-2xs hover:shadow-md hover:border-blue-400 dark:hover:border-blue-600 transition-all cursor-pointer ${cardMinHeight}`}
+        className={`bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-lg p-3.5 sm:p-4 flex flex-col justify-between hover:border-slate-300 dark:hover:border-zinc-700 transition-colors cursor-pointer ${cardMinHeight}`}
       >
         <div>
           <div className="flex items-center justify-between gap-1.5 mb-2">
-            <span className="font-black text-base sm:text-lg font-mono text-slate-900 dark:text-white">
+            <span className="font-semibold text-base tabular-nums text-slate-900 dark:text-white">
               {room.room_number}
             </span>
             <div
@@ -558,7 +563,7 @@ export default function AdminDashboard() {
           </div>
 
           <p
-            className={`text-xs sm:text-sm font-bold truncate my-1 ${
+            className={`text-xs font-medium leading-snug my-1 ${
               effectiveStatus === "Full"
                 ? "text-emerald-600 dark:text-emerald-400"
                 : effectiveStatus === "OccupiedWithBeds"
@@ -587,9 +592,9 @@ export default function AdminDashboard() {
           </p>
         </div>
 
-        <div className="pt-2 mt-2 border-t border-slate-100 dark:border-zinc-800 text-sm sm:text-base font-mono font-bold text-slate-700 dark:text-zinc-200">
+        <div className="pt-2 mt-2 border-t border-slate-100 dark:border-zinc-800 text-sm font-semibold tabular-nums text-slate-700 dark:text-zinc-200">
           ₱{Number(room.price).toLocaleString()}
-          <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400 ml-0.5">
+          <span className="text-xs font-normal text-slate-500 dark:text-zinc-400 ml-0.5">
             /mo
           </span>
         </div>
@@ -954,8 +959,25 @@ export default function AdminDashboard() {
       });
     }
 
-    return list;
+    const priority: Record<string, number> = {
+      overdue: 0,
+      payments: 1,
+      applicants: 2,
+      maintenance: 3,
+    };
+
+    return list.sort(
+      (x, y) => (priority[x.type] ?? 9) - (priority[y.type] ?? 9),
+    );
   }, [stats]);
+
+  const filteredUrgentActions = useMemo(
+    () =>
+      urgentActions.filter(
+        (action) => urgentFilter === "all" || action.type === urgentFilter,
+      ),
+    [urgentActions, urgentFilter],
+  );
 
   // Recent Activity Items
   const recentActivitiesList = useMemo(() => {
@@ -1073,13 +1095,19 @@ export default function AdminDashboard() {
       {/* TOP HEADER & QUICK ACTIONS */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 py-1 border-b border-slate-200/80 dark:border-zinc-800/80 pb-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
             <span>
               {getGreeting()}, {adminName}
             </span>
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-300 mt-1 font-medium">
-            Here's what's happening with your property today.
+          <p className="text-sm text-slate-500 dark:text-zinc-400 mt-1">
+            {new Date().toLocaleDateString("en-US", {
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+            })}
+            <span className="mx-2 text-slate-300 dark:text-zinc-700">·</span>
+            Start with what needs your attention today.
           </p>
         </div>
 
@@ -1092,9 +1120,9 @@ export default function AdminDashboard() {
               setShowAnnouncementModal(true);
               fetchCurrentAnnouncement();
             }}
-            className="h-10 px-4 rounded-xl bg-[#0055a5] hover:bg-[#00478f] text-white transition-colors flex items-center gap-2 text-sm sm:text-base font-bold shadow-xs cursor-pointer"
+            className="h-9 px-3.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 transition-colors flex items-center gap-2 text-sm font-semibold cursor-pointer"
           >
-            <Megaphone className="w-4.5 h-4.5 text-white stroke-[2.2]" />
+            <Megaphone className="w-4 h-4 stroke-[2.2]" />
             <span>Add Announcement</span>
           </button>
 
@@ -1227,940 +1255,732 @@ export default function AdminDashboard() {
           <button
             type="button"
             onClick={() => setShowReportModal(true)}
-            className="h-10 px-4 rounded-xl bg-[#0055a5] hover:bg-[#00478f] text-white transition-colors flex items-center gap-2 text-sm sm:text-base font-bold shadow-xs cursor-pointer"
+            className="h-9 px-3.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 transition-colors flex items-center gap-2 text-sm font-semibold cursor-pointer"
           >
-            <BarChart3 className="w-4.5 h-4.5 text-white stroke-[2.2]" />
+            <BarChart3 className="w-4 h-4 stroke-[2.2]" />
             <span>Generate Report</span>
           </button>
         </div>
       </div>
 
-      {/* KPI(Key Performance Indicators) CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        {/* Card 1: Monthly Collections */}
-        <motion.div
-          variants={cardVariants}
-          initial="hidden"
-          animate="show"
-          className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between relative overflow-hidden"
-        >
-          {/* Executive Precision Rim & Split Dual-Plane Elevation */}
-          <div
-            className="pointer-events-none select-none absolute inset-0 overflow-hidden"
-            aria-hidden="true"
-          >
-            <div className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-emerald-500 via-emerald-400/75 to-transparent dark:from-emerald-400 dark:via-emerald-500/40 dark:to-transparent" />
-            <div className="absolute inset-y-0 right-0 w-[38%] border-l border-emerald-500/[0.08] dark:border-emerald-400/[0.08] bg-gradient-to-b from-emerald-50/65 via-emerald-50/20 to-transparent dark:from-emerald-500/[0.07] dark:via-emerald-500/[0.02] dark:to-transparent" />
-            <div className="absolute bottom-3 right-4 flex flex-col items-end gap-1 opacity-45 dark:opacity-35">
-              <span className="w-5 h-px bg-emerald-500 dark:bg-emerald-400" />
-              <span className="w-8 h-px bg-emerald-500 dark:bg-emerald-400" />
-              <span className="w-3.5 h-px bg-emerald-500 dark:bg-emerald-400" />
-            </div>
+      {/* TODAY'S FOCUS */}
+      <section className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-2xs">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="min-w-0">
+            <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-zinc-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0055a5] dark:bg-blue-400" />
+              Today&apos;s focus
+            </span>
+            <h2 className="mt-1.5 text-lg sm:text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
+              {computedMetrics.totalActionCount === 0
+                ? "You're all caught up"
+                : computedMetrics.totalActionCount + " items need your attention"}
+            </h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">
+              {computedMetrics.verificationsCount} payments to verify
+              <span className="mx-2 text-slate-300 dark:text-zinc-700">·</span>
+              {computedMetrics.overdueCount} overdue accounts
+              <span className="mx-2 text-slate-300 dark:text-zinc-700">·</span>
+              {computedMetrics.applicationsCount} applications
+              <span className="mx-2 text-slate-300 dark:text-zinc-700">·</span>
+              {computedMetrics.maintenanceActionCount} open requests
+            </p>
           </div>
-          <div className="relative z-10 flex justify-between items-start mb-2">
-            <div>
-              <span className="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
-                Monthly Collections
-              </span>
-              <div className="text-2xl sm:text-3xl font-black tracking-tight font-mono text-slate-900 dark:text-white mt-1">
-                ₱
-                {computedMetrics.monthlyIncome.toLocaleString("en-US", {
-                  minimumFractionDigits: 2,
-                })}
-              </div>
-            </div>
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200/50 dark:border-emerald-500/20">
-              <Wallet className="w-4.5 h-4.5" />
-            </div>
-          </div>
-
-          <div className="relative z-10 pt-2.5 border-t border-slate-100 dark:border-zinc-800/80 space-y-1.5">
-            <div className="flex items-center justify-between text-xs sm:text-sm">
-              <span className="text-emerald-600 dark:text-emerald-400 font-bold">
-                Collection rate: {computedMetrics.collectionRate}%
-              </span>
-              <span
-                className={`inline-flex items-center gap-0.5 text-xs sm:text-sm font-bold ${
-                  computedMetrics.revenueIncrease >= 0
-                    ? "text-emerald-600 dark:text-emerald-400"
-                    : "text-rose-600 dark:text-rose-400"
-                }`}
-              >
-                {computedMetrics.revenueIncrease >= 0 ? (
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                ) : (
-                  <ArrowDownRight className="w-3.5 h-3.5" />
-                )}
-                {computedMetrics.revenueIncrease >= 0 ? "+" : "-"}
-                {Math.abs(computedMetrics.revenueIncrease).toFixed(0)}% vs. last
-                month
-              </span>
-            </div>
-            {/* Progress Bar */}
-            <div className="w-full bg-slate-100 dark:bg-zinc-800 rounded-full h-1.5 overflow-hidden">
-              <div
-                className="bg-emerald-500 h-full rounded-full transition-all duration-500"
-                style={{
-                  width: `${Math.min(100, Math.max(0, computedMetrics.collectionRate))}%`,
-                }}
-              />
-            </div>
-            <div className="pt-0.5">
-              <Link
-                href="/admin/billing"
-                className="text-sm text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 font-bold"
-              >
-                View All Billing →
-              </Link>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Card 2: Occupancy & Bed Capacity */}
-        <motion.div
-          variants={cardVariants}
-          initial="hidden"
-          animate="show"
-          className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between relative overflow-hidden"
-        >
-          {/* Executive Precision Rim & Split Dual-Plane Elevation */}
-          <div
-            className="pointer-events-none select-none absolute inset-0 overflow-hidden"
-            aria-hidden="true"
-          >
-            <div className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-blue-500 via-blue-400/75 to-transparent dark:from-blue-400 dark:via-blue-500/40 dark:to-transparent" />
-            <div className="absolute inset-y-0 right-0 w-[38%] border-l border-blue-500/[0.08] dark:border-blue-400/[0.08] bg-gradient-to-b from-blue-50/65 via-blue-50/20 to-transparent dark:from-blue-500/[0.07] dark:via-blue-500/[0.02] dark:to-transparent" />
-            <div className="absolute bottom-3 right-4 flex flex-col items-end gap-1 opacity-45 dark:opacity-35">
-              <span className="w-5 h-px bg-blue-500 dark:bg-blue-400" />
-              <span className="w-8 h-px bg-blue-500 dark:bg-blue-400" />
-              <span className="w-3.5 h-px bg-blue-500 dark:bg-blue-400" />
-            </div>
-          </div>
-          <div className="relative z-10 flex justify-between items-start mb-2">
-            <div>
-              <span className="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
-                Occupancy & Bed Capacity
-              </span>
-              <div className="text-2xl sm:text-3xl font-black tracking-tight font-mono text-slate-900 dark:text-white mt-1 flex items-baseline gap-1.5">
-                {computedMetrics.bedOccupancyRate}%
-                <span className="text-sm font-sans font-semibold text-slate-500 dark:text-zinc-400">
-                  ({computedMetrics.occupiedBeds}/{computedMetrics.totalBeds}{" "}
-                  beds)
-                </span>
-              </div>
-            </div>
-            <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-200/50 dark:border-blue-500/20">
-              <Building2 className="w-4.5 h-4.5" />
-            </div>
-          </div>
-
-          <div className="relative z-10 pt-2.5 border-t border-slate-100 dark:border-zinc-800/80 space-y-1.5">
-            {/* Segmented Capacity Bar: Green, Cyan, Rose */}
-            <div className="w-full bg-slate-100 dark:bg-zinc-800 rounded-full h-1.5 flex overflow-hidden">
-              <div
-                style={{
-                  width: `${(computedMetrics.occupiedBeds / (computedMetrics.totalBeds || 1)) * 100}%`,
-                }}
-                className="bg-emerald-500"
-                title={`Occupied: ${computedMetrics.occupiedBeds}`}
-              />
-              <div
-                style={{
-                  width: `${(computedMetrics.availableBeds / (computedMetrics.totalBeds || 1)) * 100}%`,
-                }}
-                className="bg-cyan-500"
-                title={`Available: ${computedMetrics.availableBeds}`}
-              />
-              <div
-                style={{
-                  width: `${(computedMetrics.maintenanceBeds / (computedMetrics.totalBeds || 1)) * 100}%`,
-                }}
-                className="bg-rose-500"
-                title={`Maintenance: ${computedMetrics.maintenanceBeds}`}
-              />
-            </div>
-
-            <div className="flex items-center justify-between text-xs sm:text-sm text-slate-700 dark:text-zinc-200 font-bold pt-0.5">
-              <span className="flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                Occupied {computedMetrics.occupiedBeds}
-              </span>
-              <span className="flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>
-                Available {computedMetrics.availableBeds}
-              </span>
-              <span className="flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                Maintenance {computedMetrics.maintenanceBeds}
-              </span>
-            </div>
-
-            <div className="pt-0.5">
-              <Link
-                href="/admin/rooms"
-                className="text-sm text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 font-bold"
-              >
-                View Room Manager →
-              </Link>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Card 3: Outstanding Bills */}
-        <motion.div
-          variants={cardVariants}
-          initial="hidden"
-          animate="show"
-          className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between relative overflow-hidden"
-        >
-          {/* Executive Precision Rim & Split Dual-Plane Elevation */}
-          <div
-            className="pointer-events-none select-none absolute inset-0 overflow-hidden"
-            aria-hidden="true"
-          >
-            <div className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-rose-500 via-rose-400/75 to-transparent dark:from-rose-400 dark:via-rose-500/40 dark:to-transparent" />
-            <div className="absolute inset-y-0 right-0 w-[38%] border-l border-rose-500/[0.08] dark:border-rose-400/[0.08] bg-gradient-to-b from-rose-50/65 via-rose-50/20 to-transparent dark:from-rose-500/[0.07] dark:via-rose-500/[0.02] dark:to-transparent" />
-            <div className="absolute bottom-3 right-4 flex flex-col items-end gap-1 opacity-45 dark:opacity-35">
-              <span className="w-5 h-px bg-rose-500 dark:bg-rose-400" />
-              <span className="w-8 h-px bg-rose-500 dark:bg-rose-400" />
-              <span className="w-3.5 h-px bg-rose-500 dark:bg-rose-400" />
-            </div>
-          </div>
-          <div className="relative z-10 flex justify-between items-start mb-2">
-            <div>
-              <span className="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
-                Total Outstanding Bills
-              </span>
-              <div className="text-2xl sm:text-3xl font-black tracking-tight font-mono text-slate-900 dark:text-white mt-1">
-                ₱
-                {computedMetrics.pendingDues.toLocaleString("en-US", {
-                  minimumFractionDigits: 2,
-                })}
-              </div>
-            </div>
-            <div className="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 border border-rose-200/50 dark:border-rose-500/20">
-              <Clock className="w-4.5 h-4.5" />
-            </div>
-          </div>
-
-          <div className="relative z-10 pt-2.5 border-t border-slate-100 dark:border-zinc-800/80 space-y-1.5">
-            <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
-              <span className="text-slate-700 dark:text-zinc-200">
-                Unpaid Invoices: {computedMetrics.unpaidBillsCount}
-              </span>
-            </div>
-            <div className="pt-1.5">
-              <Link
-                href="/admin/billing?filter=unpaid"
-                className="text-sm text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 font-bold"
-              >
-                View Bills and Payments →
-              </Link>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Card 4: Maintenance Requests */}
-        <motion.div
-          variants={cardVariants}
-          initial="hidden"
-          animate="show"
-          className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between relative overflow-hidden"
-        >
-          {/* Executive Precision Rim & Split Dual-Plane Elevation */}
-          <div
-            className="pointer-events-none select-none absolute inset-0 overflow-hidden"
-            aria-hidden="true"
-          >
-            <div className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-amber-500 via-amber-400/75 to-transparent dark:from-amber-400 dark:via-amber-500/40 dark:to-transparent" />
-            <div className="absolute inset-y-0 right-0 w-[38%] border-l border-amber-500/[0.08] dark:border-amber-400/[0.08] bg-gradient-to-b from-amber-50/65 via-amber-50/20 to-transparent dark:from-amber-500/[0.07] dark:via-amber-500/[0.02] dark:to-transparent" />
-            <div className="absolute bottom-3 right-4 flex flex-col items-end gap-1 opacity-45 dark:opacity-35">
-              <span className="w-5 h-px bg-amber-500 dark:bg-amber-400" />
-              <span className="w-8 h-px bg-amber-500 dark:bg-amber-400" />
-              <span className="w-3.5 h-px bg-amber-500 dark:bg-amber-400" />
-            </div>
-          </div>
-          <div className="relative z-10 flex justify-between items-start mb-2">
-            <div>
-              <span className="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
-                Maintenance Requests
-              </span>
-              <div className="text-2xl sm:text-3xl font-black tracking-tight font-mono text-slate-900 dark:text-white mt-1">
-                {computedMetrics.openWorkOrders}{" "}
-                <span className="text-sm font-sans font-semibold text-slate-500 dark:text-zinc-400">
-                  requests
-                </span>
-              </div>
-            </div>
-            <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 border border-amber-200/50 dark:border-amber-500/20">
-              <Wrench className="w-4.5 h-4.5" />
-            </div>
-          </div>
-
-          <div className="relative z-10 pt-2.5 border-t border-slate-100 dark:border-zinc-800/80 space-y-1.5">
-            <div className="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600 dark:text-zinc-200">
-              <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                Needs Review {computedMetrics.pendingRequests}
-              </span>
-              <span className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                In Progress {computedMetrics.inProgressRequests}
-              </span>
-              <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                Resolved {computedMetrics.resolvedRequests}
-              </span>
-            </div>
-            <div className="pt-1.5">
-              <Link
-                href="/admin/requests"
-                className="text-sm text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 font-bold"
-              >
-                View All Request →
-              </Link>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* CORE ANALYTICS, ACTION QUEUE & ACTIVITY */}
-      <div
-        className="grid grid-cols-1 xl:grid-cols-[var(--cashflow-col)_minmax(0,1.35fr)_minmax(0,1fr)] gap-4"
-        style={{ ["--cashflow-col" as any]: "minmax(0, calc(50% + 40px))" }}
-      >
-        {/* Left Column: Cash Flow Overview */}
-        <div className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between min-h-[560px] xl:h-[560px]">
-          <div className="flex flex-col justify-between h-full">
-            {/* Title & Period Dropdown */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2 shrink-0">
-              <div>
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-                  Cash Flow Overview
-                </h2>
-                <p className="text-sm text-slate-500 dark:text-zinc-400 mt-1 font-medium">
-                  Billed vs. collected vs. outstanding
-                </p>
-              </div>
-
-              {/* Dropdown Menu */}
-              <div className="w-36 sm:w-40">
-                <DropdownSelect
-                  value={dateRange}
-                  onChange={(val) =>
-                    setDateRange(val as "this_year" | "last_year")
-                  }
-                  options={[
-                    { value: "this_year", label: "This Year" },
-                    { value: "last_year", label: "Last Year" },
-                  ]}
-                  className="h-9 px-3.5 text-sm font-bold rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 shadow-2xs"
-                />
-              </div>
-            </div>
-
-            {/* Chart Subpanel  */}
-            <div className="w-full h-[290px] sm:h-[310px] min-h-[260px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart
-                  data={cashflowDataToRender}
-                  margin={{
-                    top: 8,
-                    right: 12,
-                    left: 0,
-                    bottom: 0,
-                  }}
-                  barGap={2}
-                  barSize={cashflowDataToRender.length <= 3 ? 28 : 7}
-                >
-                  {/* dashed line across each amount on graph */}
-                  <CartesianGrid
-                    strokeDasharray="4 4"
-                    vertical={false}
-                    stroke="currentColor"
-                    className="text-slate-300 dark:text-zinc-700"
-                    strokeOpacity={0.7}
-                  />
-                  <XAxis
-                    dataKey="month"
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fill: "#94a3b8", fontSize: 12, fontWeight: 700 }}
-                    dy={5}
-                  />
-                  <YAxis
-                    domain={[0, cashflowMaxVal]}
-                    ticks={cashflowTicks}
-                    axisLine={false}
-                    tickLine={false}
-                    width={72}
-                    tick={({ y, payload }: any) => {
-                      const val = payload.value;
-                      const formatted =
-                        val === 0 ? "₱0" : `₱${Number(val).toLocaleString()}`;
-                      return (
-                        <text
-                          x={0}
-                          y={y}
-                          dy={3.5}
-                          fill="#94a3b8"
-                          fontSize={11.5}
-                          fontWeight={700}
-                          textAnchor="start"
-                        >
-                          {formatted}
-                        </text>
-                      );
-                    }}
-                  />
-                  <Tooltip
-                    cursor={{ fill: "rgba(148, 163, 184, 0.08)" }}
-                    content={<CustomChartTooltip />}
-                  />
-                  <Legend
-                    verticalAlign="top"
-                    height={30}
-                    content={() => (
-                      <div
-                        style={{ paddingLeft: 72, paddingRight: 12 }}
-                        className="w-full flex items-center justify-center pb-2 text-xs sm:text-sm font-bold text-slate-700 dark:text-zinc-200"
-                      >
-                        <div className="flex items-center justify-center gap-5">
-                          <span className="flex items-center justify-center gap-1.5">
-                            <span className="w-2.5 h-2.5 rounded-xs bg-[#10b981] shrink-0" />
-                            <span>Collected</span>
-                          </span>
-                          <span className="flex items-center justify-center gap-1.5">
-                            <span className="w-2.5 h-2.5 rounded-xs bg-[#0284c7] shrink-0" />
-                            <span>Invoiced</span>
-                          </span>
-                          <span className="flex items-center justify-center gap-1.5">
-                            <span className="w-2.5 h-2.5 rounded-xs bg-[#f43f5e] shrink-0" />
-                            <span>Outstanding</span>
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                  />
-                  {/* Graph bars with minPointSize so 0 amounts also show a visible bar */}
-                  <Bar
-                    dataKey="collected"
-                    name="Collected"
-                    fill="#10b981"
-                    radius={[2.5, 2.5, 0, 0]}
-                    minPointSize={4}
-                  />
-                  <Bar
-                    dataKey="billed"
-                    name="Invoiced"
-                    fill="#0284c7"
-                    radius={[2.5, 2.5, 0, 0]}
-                    minPointSize={4}
-                  />
-                  <Bar
-                    dataKey="outstanding"
-                    name="Outstanding"
-                    fill="#f43f5e"
-                    radius={[2.5, 2.5, 0, 0]}
-                    minPointSize={4}
-                  />
-                </ComposedChart>
-              </ResponsiveContainer>
-            </div>
-
-            {/* 4 KPI Cards Below Chart */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 shrink-0 pt-2">
-              {/* Total Billed */}
-              <div className="p-2 sm:p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex flex-col justify-between hover:border-blue-300 dark:hover:border-blue-800/60 transition-colors shadow-2xs">
-                <div className="flex items-center justify-between gap-1 mb-1">
-                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 leading-tight block">
-                    Total Due Amount
-                  </span>
-                  <div className="w-6 h-6 rounded-md bg-blue-50 dark:bg-blue-500/10 text-blue-600 flex items-center justify-center shrink-0 border border-blue-200/50 dark:border-blue-500/20">
-                    <FileText className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-                <p className="font-mono font-extrabold text-xs sm:text-sm lg:text-base text-slate-900 dark:text-white leading-tight mt-0.5">
-                  ₱{cashflowTotals.billed.toLocaleString()}
-                </p>
-              </div>
-
-              {/* Collected Amount */}
-              <div className="p-2 sm:p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex flex-col justify-between hover:border-emerald-300 dark:hover:border-emerald-800/60 transition-colors shadow-2xs">
-                <div className="flex items-center justify-between gap-1 mb-1">
-                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 leading-tight block">
-                    Collected Amount
-                  </span>
-                  <div className="w-6 h-6 rounded-md bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-200/50 dark:border-emerald-500/20">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-                <p className="font-mono font-extrabold text-xs sm:text-sm lg:text-base text-emerald-600 dark:text-emerald-400 leading-tight mt-0.5">
-                  ₱{cashflowTotals.collected.toLocaleString()}
-                </p>
-              </div>
-
-              {/* Overdue Amount */}
-              <div className="p-2 sm:p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex flex-col justify-between hover:border-rose-300 dark:hover:border-rose-800/60 transition-colors shadow-2xs">
-                <div className="flex items-center justify-between gap-1 mb-1">
-                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 leading-tight block">
-                    Overdue Amount
-                  </span>
-                  <div className="w-6 h-6 rounded-md bg-rose-50 dark:bg-rose-500/10 text-rose-600 flex items-center justify-center shrink-0 border border-rose-200/50 dark:border-rose-500/20">
-                    <AlertTriangle className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-                <p className="font-mono font-extrabold text-xs sm:text-sm lg:text-base text-rose-600 dark:text-rose-400 leading-tight mt-0.5">
-                  ₱{cashflowTotals.outstanding.toLocaleString()}
-                </p>
-              </div>
-
-              {/* Collection Rate */}
-              <div className="p-2 sm:p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex flex-col justify-between hover:border-teal-300 dark:hover:border-teal-800/60 transition-colors shadow-2xs">
-                <div className="flex items-center justify-between gap-1 mb-1">
-                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 leading-tight block">
-                    Collection Rate
-                  </span>
-                  <div className="w-6 h-6 rounded-md bg-teal-50 dark:bg-teal-500/10 text-teal-600 flex items-center justify-center shrink-0 border border-teal-200/50 dark:border-teal-500/20">
-                    <Percent className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-                <div>
-                  <p className="font-mono font-extrabold text-xs sm:text-sm lg:text-base text-teal-600 dark:text-teal-400 leading-tight">
-                    {cashflowTotals.rate}%
-                  </p>
-                  <div className="w-full bg-slate-200 dark:bg-zinc-700 h-1.5 rounded-full mt-1 overflow-hidden">
-                    <div
-                      className="bg-emerald-500 h-full rounded-full transition-all duration-300"
-                      style={{
-                        width: `${Math.min(100, Math.max(0, cashflowTotals.rate))}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Link
+              href="/admin/billing?tab=payments"
+              className="h-9 px-3.5 rounded-lg bg-[#0055a5] hover:bg-[#00478f] text-white transition-colors inline-flex items-center gap-2 text-sm font-semibold shadow-xs"
+            >
+              <Receipt className="w-4 h-4" />
+              Review payments
+            </Link>
+            <a
+              href="#needs-attention"
+              className="h-9 px-3.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 transition-colors inline-flex items-center gap-1.5 text-sm font-semibold"
+            >
+              See all tasks
+              <ChevronRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
+      </section>
 
-        {/* Urgent Action Center */}
-        <div className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col h-[560px]">
-          {/* Header */}
-          <div className="flex items-center justify-between mb-2.5 shrink-0">
-            <div className="flex items-center gap-2">
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                Action Center
-              </h2>
+      {/* KPI TILES */}
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+        {[
+          {
+            label: "Monthly collections",
+            value: "₱" + computedMetrics.monthlyIncome.toLocaleString("en-US", { maximumFractionDigits: 0 }),
+            hint:
+              computedMetrics.collectionRate === 0 &&
+              computedMetrics.monthlyIncome === 0
+                ? "No collections recorded this month yet"
+                : computedMetrics.collectionRate +
+                  "% collected · " +
+                  (computedMetrics.revenueIncrease >= 0 ? "+" : "") +
+                  computedMetrics.revenueIncrease.toFixed(0) +
+                  "% vs last month",
+            href: "/admin/billing",
+            Icon: Wallet,
+            tone: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400",
+          },
+          {
+            label: "Occupancy",
+            value: computedMetrics.bedOccupancyRate + "%",
+            hint:
+              computedMetrics.occupiedBeds +
+              " of " +
+              computedMetrics.totalBeds +
+              " beds occupied",
+            href: "/admin/rooms",
+            Icon: Building2,
+            tone: "bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400",
+          },
+          {
+            label: "Outstanding",
+            value: "₱" + computedMetrics.pendingDues.toLocaleString("en-US", { maximumFractionDigits: 0 }),
+            hint: computedMetrics.unpaidBillsCount + " unpaid invoices",
+            href: "/admin/billing?status=Unpaid",
+            Icon: Clock,
+            tone: "bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400",
+          },
+          {
+            label: "Open requests",
+            value: String(computedMetrics.openWorkOrders),
+            hint: computedMetrics.pendingRequests + " waiting for review",
+            href: "/admin/requests",
+            Icon: Wrench,
+            tone: "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
+          },
+        ].map((tile) => (
+          <Link
+            key={tile.label}
+            href={tile.href}
+            className="group rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 shadow-2xs hover:border-slate-300 dark:hover:border-zinc-700 transition-colors"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400">
+                {tile.label}
+              </span>
+              <span className={"w-7 h-7 rounded-md flex items-center justify-center shrink-0 " + tile.tone}>
+                <tile.Icon className="w-3.5 h-3.5" />
+              </span>
             </div>
+            <p className="mt-2.5 text-2xl font-semibold tracking-tight tabular-nums text-slate-900 dark:text-white">
+              {tile.value}
+            </p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400 leading-snug">
+              {tile.hint}
+            </p>
+          </Link>
+        ))}
+      </div>
+
+      {/* NEEDS YOUR ATTENTION */}
+      <section id="needs-attention" className="scroll-mt-20">
+        <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-5 pt-5">
+            <div>
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                Needs attention
+              </h2>
+              <p className="mt-0.5 text-sm text-slate-500 dark:text-zinc-400">
+                Payments, applications, overdue accounts, and requests that need action.
+              </p>
+            </div>
+            <span className="text-xs font-medium text-slate-500 dark:text-zinc-400 tabular-nums shrink-0">
+              {filteredUrgentActions.length} items
+            </span>
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-2.5 text-xs sm:text-sm font-bold shrink-0">
-            <button
-              onClick={() => setUrgentFilter("all")}
-              className={`px-2.5 py-1 rounded-lg transition-all shrink-0 cursor-pointer ${
-                urgentFilter === "all"
-                  ? "bg-[#0284c7] text-white"
-                  : "text-slate-600 dark:text-zinc-200 hover:text-slate-900 dark:hover:text-white font-semibold"
-              }`}
-            >
-              All
-            </button>
-            <button
-              onClick={() => setUrgentFilter("payments")}
-              className={`px-2.5 py-1 rounded-lg transition-all shrink-0 cursor-pointer ${
-                urgentFilter === "payments"
-                  ? "bg-[#0284c7] text-white"
-                  : "text-slate-600 dark:text-zinc-200 hover:text-slate-900 dark:hover:text-white font-semibold"
-              }`}
-            >
-              Payments
-            </button>
-            <button
-              onClick={() => setUrgentFilter("applicants")}
-              className={`px-2.5 py-1 rounded-lg transition-all shrink-0 cursor-pointer ${
-                urgentFilter === "applicants"
-                  ? "bg-[#0284c7] text-white"
-                  : "text-slate-600 dark:text-zinc-200 hover:text-slate-900 dark:hover:text-white font-semibold"
-              }`}
-            >
-              Applicants
-            </button>
-            <button
-              onClick={() => setUrgentFilter("overdue")}
-              className={`px-2.5 py-1 rounded-lg transition-all shrink-0 cursor-pointer ${
-                urgentFilter === "overdue"
-                  ? "bg-[#0284c7] text-white"
-                  : "text-slate-600 dark:text-zinc-200 hover:text-slate-900 dark:hover:text-white font-semibold"
-              }`}
-            >
-              Overdue
-            </button>
-            <button
-              onClick={() => setUrgentFilter("maintenance")}
-              className={`px-2.5 py-1 rounded-lg transition-all shrink-0 cursor-pointer ${
-                urgentFilter === "maintenance"
-                  ? "bg-[#0284c7] text-white"
-                  : "text-slate-600 dark:text-zinc-200 hover:text-slate-900 dark:hover:text-white font-semibold"
-              }`}
-            >
-              Maintenance
-            </button>
+          <div className="mt-3 px-5 flex items-center gap-6 overflow-x-auto no-scrollbar border-b border-slate-200 dark:border-zinc-800">
+            {[
+              { id: "all", label: "All" },
+              { id: "payments", label: "Payments" },
+              { id: "applicants", label: "Applicants" },
+              { id: "overdue", label: "Overdue" },
+              { id: "maintenance", label: "Maintenance" },
+            ].map((filter) => (
+              <button
+                key={filter.id}
+                type="button"
+                onClick={() =>
+                  setUrgentFilter(filter.id as typeof urgentFilter)
+                }
+                className={
+                  "shrink-0 border-b-2 pb-2.5 pt-1 text-sm font-medium transition-colors cursor-pointer " +
+                  (urgentFilter === filter.id
+                    ? "border-[#0055a5] text-slate-900 dark:border-blue-400 dark:text-white"
+                    : "border-transparent text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200")
+                }
+              >
+                {filter.label}
+              </button>
+            ))}
           </div>
 
-          {/* Action List */}
-          <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-2 pr-1 custom-scrollbar">
-            {urgentActions.filter(
-              (a) => urgentFilter === "all" || a.type === urgentFilter,
-            ).length === 0 ? (
-              <div className="h-full flex flex-col items-center justify-center text-center p-6 text-slate-600 dark:text-zinc-300">
-                <CheckCircle2 className="w-8 h-8 text-emerald-500 mb-1.5 stroke-[1.5]" />
-                <p className="text-sm sm:text-base font-bold text-slate-800 dark:text-zinc-100">
-                  All caught up!
+          <div className="max-h-[420px] overflow-y-auto custom-scrollbar">
+            {filteredUrgentActions.length === 0 ? (
+              <div className="flex flex-col items-center justify-center text-center px-6 py-14 text-slate-500 dark:text-zinc-400">
+                <CheckCircle2 className="w-7 h-7 text-emerald-500 mb-2 stroke-[1.5]" />
+                <p className="text-sm font-semibold text-slate-800 dark:text-zinc-100">
+                  All caught up
                 </p>
-                <p className="text-xs sm:text-sm mt-0.5 text-slate-500 dark:text-zinc-400 font-medium">
-                  No urgent actions requiring attention right now.
+                <p className="text-sm mt-0.5">
+                  No actions require attention right now.
                 </p>
               </div>
             ) : (
-              urgentActions
-                .filter(
-                  (a) => urgentFilter === "all" || a.type === urgentFilter,
-                )
-                .map((item) => {
+              <div className="divide-y divide-slate-100 dark:divide-zinc-800">
+                {filteredUrgentActions.map((item) => {
                   const IconComp = item.icon;
                   return (
                     <div
                       key={item.id}
-                      className="h-[calc((100%-40px)/5)] shrink-0 px-2.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-zinc-800/90 bg-white dark:bg-zinc-900/90 flex items-center justify-between gap-2.5 shadow-2xs hover:border-slate-300 dark:hover:border-zinc-700 transition-colors"
+                      className="flex items-center gap-3 px-5 py-3 hover:bg-slate-50/70 dark:hover:bg-zinc-800/40 transition-colors"
                     >
-                      <div className="flex items-center gap-2 min-w-0 flex-1">
-                        <div
-                          className={`w-7.5 h-7.5 rounded-lg flex items-center justify-center shrink-0 ${
-                            item.color === "amber"
-                              ? "bg-amber-100/70 dark:bg-amber-500/20 text-amber-600"
-                              : item.color === "blue"
-                                ? "bg-blue-100/70 dark:bg-blue-500/20 text-blue-600"
-                                : "bg-rose-100/70 dark:bg-rose-500/20 text-rose-600"
-                          }`}
-                        >
-                          <IconComp className="w-3.5 h-3.5" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
-                            {item.title}
+                      <span
+                        className={
+                          "w-8 h-8 rounded-full flex items-center justify-center shrink-0 " +
+                          (item.color === "amber"
+                            ? "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400"
+                            : item.color === "blue"
+                              ? "bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400"
+                              : "bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400")
+                        }
+                      >
+                        <IconComp className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-medium text-slate-900 dark:text-white">
+                          {item.title}
+                        </p>
+                        <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-zinc-400">
+                          {item.subRow1 || item.subtitle}
+                        </p>
+                        {item.subRow2 && (
+                          <p
+                            className={
+                              "mt-0.5 truncate text-xs " +
+                              (item.type === "overdue"
+                                ? "font-medium text-rose-600 dark:text-rose-400"
+                                : "text-slate-400 dark:text-zinc-500")
+                            }
+                          >
+                            {item.subRow2}
                           </p>
-                          {item.subRow1 ? (
-                            <>
-                              <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 truncate mt-0.5 font-medium leading-tight">
-                                {item.subRow1}
-                              </p>
-                              <p
-                                className={`text-xs sm:text-sm truncate leading-tight mt-0.5 font-semibold ${
-                                  item.type === "overdue"
-                                    ? "text-rose-600 dark:text-rose-400"
-                                    : "text-slate-500 dark:text-zinc-400"
-                                }`}
-                              >
-                                {item.subRow2}
-                              </p>
-                            </>
+                        )}
+                      </div>
+                      <Link
+                        href={item.link}
+                        className="shrink-0 inline-flex items-center gap-0.5 text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:text-[#0055a5] dark:hover:text-blue-400 transition-colors"
+                      >
+                        {item.btnText}
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* SECONDARY DETAILS */}
+      <div className="space-y-4">
+        <div
+          role="tablist"
+          aria-label="Dashboard details"
+          className="flex items-center gap-6 overflow-x-auto no-scrollbar border-b border-slate-200 dark:border-zinc-800"
+        >
+          {[
+            { id: "financials", label: "Financial performance" },
+            { id: "activity", label: "Recent activity" },
+            { id: "property", label: "Property map" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={detailTab === tab.id}
+              onClick={() =>
+                setDetailTab(
+                  tab.id as "financials" | "activity" | "property",
+                )
+              }
+              className={
+                "shrink-0 border-b-2 pb-2.5 pt-1 text-sm font-medium transition-colors cursor-pointer " +
+                (detailTab === tab.id
+                  ? "border-[#0055a5] text-slate-900 dark:border-blue-400 dark:text-white"
+                  : "border-transparent text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200")
+              }
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div>
+          {detailTab === "financials" && (
+            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs flex flex-col justify-between min-h-[440px] xl:h-[460px]">
+              <div className="flex flex-col justify-between h-full">
+                {/* Title & Period Dropdown */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2 shrink-0">
+                  <div>
+                    <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                      Cash flow overview
+                    </h2>
+                    <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
+                      Billed vs. collected vs. outstanding
+                    </p>
+                  </div>
+
+                  {/* Dropdown Menu */}
+                  <div className="w-36 sm:w-40">
+                    <DropdownSelect
+                      value={dateRange}
+                      onChange={(val) =>
+                        setDateRange(val as "this_year" | "last_year")
+                      }
+                      options={[
+                        { value: "this_year", label: "This Year" },
+                        { value: "last_year", label: "Last Year" },
+                      ]}
+                      className="h-9 px-3.5 text-sm font-medium rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200"
+                    />
+                  </div>
+                </div>
+
+                {/* Chart Subpanel  */}
+                <div className="w-full h-[290px] sm:h-[310px] min-h-[260px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <ComposedChart
+                      data={cashflowDataToRender}
+                      margin={{
+                        top: 8,
+                        right: 12,
+                        left: 0,
+                        bottom: 0,
+                      }}
+                      barGap={2}
+                      barSize={cashflowDataToRender.length <= 3 ? 28 : 7}
+                    >
+                      {/* dashed line across each amount on graph */}
+                      <CartesianGrid
+                        strokeDasharray="4 4"
+                        vertical={false}
+                        stroke="currentColor"
+                        className="text-slate-300 dark:text-zinc-700"
+                        strokeOpacity={0.7}
+                      />
+                      <XAxis
+                        dataKey="month"
+                        axisLine={false}
+                        tickLine={false}
+                        tick={{ fill: "#94a3b8", fontSize: 12, fontWeight: 700 }}
+                        dy={5}
+                      />
+                      <YAxis
+                        domain={[0, cashflowMaxVal]}
+                        ticks={cashflowTicks}
+                        axisLine={false}
+                        tickLine={false}
+                        width={72}
+                        tick={({ y, payload }: any) => {
+                          const val = payload.value;
+                          const formatted =
+                            val === 0 ? "₱0" : `₱${Number(val).toLocaleString()}`;
+                          return (
+                            <text
+                              x={0}
+                              y={y}
+                              dy={3.5}
+                              fill="#94a3b8"
+                              fontSize={11.5}
+                              fontWeight={700}
+                              textAnchor="start"
+                            >
+                              {formatted}
+                            </text>
+                          );
+                        }}
+                      />
+                      <Tooltip
+                        cursor={{ fill: "rgba(148, 163, 184, 0.08)" }}
+                        content={<CustomChartTooltip />}
+                      />
+                      <Legend
+                        verticalAlign="top"
+                        height={30}
+                        content={() => (
+                          <div
+                            style={{ paddingLeft: 72, paddingRight: 12 }}
+                            className="w-full flex items-center justify-center pb-2 text-xs sm:text-sm font-bold text-slate-700 dark:text-zinc-200"
+                          >
+                            <div className="flex items-center justify-center gap-5">
+                              <span className="flex items-center justify-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-xs bg-[#10b981] shrink-0" />
+                                <span>Collected</span>
+                              </span>
+                              <span className="flex items-center justify-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-xs bg-[#0284c7] shrink-0" />
+                                <span>Invoiced</span>
+                              </span>
+                              <span className="flex items-center justify-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-xs bg-[#f43f5e] shrink-0" />
+                                <span>Outstanding</span>
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                      />
+                      {/* Graph bars with minPointSize so 0 amounts also show a visible bar */}
+                      <Bar
+                        dataKey="collected"
+                        name="Collected"
+                        fill="#10b981"
+                        radius={[2.5, 2.5, 0, 0]}
+                        minPointSize={4}
+                      />
+                      <Bar
+                        dataKey="billed"
+                        name="Invoiced"
+                        fill="#0284c7"
+                        radius={[2.5, 2.5, 0, 0]}
+                        minPointSize={4}
+                      />
+                      <Bar
+                        dataKey="outstanding"
+                        name="Outstanding"
+                        fill="#f43f5e"
+                        radius={[2.5, 2.5, 0, 0]}
+                        minPointSize={4}
+                      />
+                    </ComposedChart>
+                  </ResponsiveContainer>
+                </div>
+
+                {/* Summary stats */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0 pt-3 mt-1 border-t border-slate-100 dark:border-zinc-800">
+                  <div>
+                    <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400">
+                      Total due
+                    </p>
+                    <p className="mt-1 text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
+                      ₱{cashflowTotals.billed.toLocaleString()}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400">
+                      Collected
+                    </p>
+                    <p className="mt-1 text-sm font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
+                      ₱{cashflowTotals.collected.toLocaleString()}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400">
+                      Overdue
+                    </p>
+                    <p className="mt-1 text-sm font-semibold tabular-nums text-rose-600 dark:text-rose-400">
+                      ₱{cashflowTotals.outstanding.toLocaleString()}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400">
+                      Collection rate
+                    </p>
+                    <p className="mt-1 text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
+                      {cashflowTotals.rate}%
+                    </p>
+                    <div className="mt-1.5 w-full bg-slate-200 dark:bg-zinc-700 h-1 rounded-full overflow-hidden">
+                      <div
+                        className="bg-emerald-500 h-full rounded-full transition-all duration-300"
+                        style={{
+                          width: `${Math.min(100, Math.max(0, cashflowTotals.rate))}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+          {detailTab === "activity" && (
+            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs flex flex-col h-[460px]">
+              {/* Header */}
+              <div className="flex items-center justify-between mb-2 shrink-0">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                  Recent activity
+                </h2>
+                <Link
+                  href="/admin/activity-logs"
+                  className="inline-flex items-center gap-0.5 text-xs font-medium text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+                >
+                  View all
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              {/* Activity stream - scrollable */}
+              <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar divide-y divide-slate-100 dark:divide-zinc-800/80">
+                {recentActivitiesList.length === 0 ? (
+                  <div className="h-full flex flex-col items-center justify-center text-center p-6 text-slate-600 dark:text-zinc-300">
+                    <Clock className="w-8 h-8 text-slate-400 dark:text-zinc-600 mb-1.5 stroke-[1.5]" />
+                    <p className="text-sm sm:text-base font-bold text-slate-800 dark:text-zinc-100">
+                      No recent activity
+                    </p>
+                    <p className="text-xs sm:text-sm mt-0.5 text-slate-500 dark:text-zinc-400 font-medium">
+                      Events will appear here as payments, tenants, and requests
+                      update.
+                    </p>
+                  </div>
+                ) : (
+                  recentActivitiesList.map((act) => {
+                    const isPayment = act.type === "payment";
+                    const isTenant =
+                      act.type === "tenant" || act.type === "applicant";
+                    const isMaintenance = act.type === "maintenance";
+                    const isAnnouncement = act.type === "announcement";
+                    const isMoveOut = act.type === "moveout";
+
+                    return (
+                      <Link
+                        key={act.id}
+                        href={act.link || "/admin/dashboard"}
+                        className="flex items-start gap-3 group cursor-pointer py-2.5 hover:bg-slate-50/70 dark:hover:bg-zinc-800/40 transition-colors"
+                      >
+                        <div
+                          className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300"
+                        >
+                          {isPayment ? (
+                            <FileCheck className="w-4 h-4" />
+                          ) : isTenant ? (
+                            <FileText className="w-4 h-4" />
+                          ) : isMaintenance ? (
+                            <Wrench className="w-4 h-4" />
+                          ) : isMoveOut ? (
+                            <LogOut className="w-4 h-4" />
+                          ) : isAnnouncement ? (
+                            <Megaphone className="w-4 h-4" />
                           ) : (
-                            <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 truncate mt-0.5 font-medium">
-                              {item.subtitle}
+                            <MessageSquare className="w-4 h-4" />
+                          )}
+                        </div>
+
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-1">
+                            <p className="text-sm font-medium text-slate-800 dark:text-zinc-200 truncate">
+                              {act.title}
                             </p>
+                            <span className="text-xs text-slate-400 dark:text-zinc-500 shrink-0">
+                              {act.timeAgo}
+                            </span>
+                          </div>
+                          <div className="mt-0.5 leading-tight">
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 truncate">
+                              {act.subRow1 || act.description}
+                            </p>
+                            {act.subRow2 ? (
+                              <p className="text-xs text-slate-400 dark:text-zinc-500 truncate mt-0.5">
+                                {act.subRow2}
+                              </p>
+                            ) : null}
+                          </div>
+                        </div>
+                      </Link>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+          )}
+          {detailTab === "property" && (
+            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs font-sans">
+              {/* Header */}
+              <div className="mb-4 space-y-3">
+                <div>
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                    Property map
+                  </h2>
+                  <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
+                    Occupancy and tenant status by room.
+                  </p>
+                </div>
+
+                {/* Row: 1st Searchbar, 2nd Status Dropdown, 3rd 4 Room Status Text directly beside dropdown */}
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                  {/* 1st: Searchbar */}
+                  <div className="relative w-56 sm:w-64">
+                    <Search className="w-4 h-4 text-slate-500 dark:text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={matrixSearchQuery}
+                      onChange={(e) => setMatrixSearchQuery(e.target.value)}
+                      placeholder="Search room, tenant or gender..."
+                      className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700/80 rounded-lg pl-9 pr-3 py-2 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    />
+                  </div>
+
+                  {/* 2nd: Status Dropdown Menu */}
+                  <div className="w-40 sm:w-48">
+                    <DropdownSelect
+                      value={matrixStatusFilter}
+                      onChange={setMatrixStatusFilter}
+                      options={[
+                        {
+                          value: "all",
+                          label: "All Status",
+                          dotColor: "bg-slate-400",
+                        },
+                        { value: "full", label: "Full", dotColor: "bg-emerald-500" },
+                        {
+                          value: "occupied_with_beds",
+                          label: "Occupied w/ Beds",
+                          dotColor: "bg-amber-500",
+                        },
+                        {
+                          value: "available",
+                          label: "Vacant",
+                          dotColor: "bg-blue-500",
+                        },
+                        {
+                          value: "maintenance",
+                          label: "Maintenance",
+                          dotColor: "bg-rose-500",
+                        },
+                      ]}
+                      className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700/80 text-sm font-medium text-slate-700 dark:text-zinc-200 rounded-lg px-3 py-2 hover:border-slate-300 dark:hover:border-zinc-600 focus:outline-none focus:ring-1 focus:ring-blue-500 transition-colors"
+                    />
+                  </div>
+
+                  {/* 3rd: The 4 Room Status Text directly beside the dropdown menu */}
+                  <div className="flex items-center gap-3 sm:gap-4 text-xs font-medium text-slate-600 dark:text-zinc-300 flex-wrap">
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                      Full{" "}
+                      <span className="font-semibold tabular-nums text-slate-900 dark:text-white">
+                        {matrixMetrics.full}
+                      </span>
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-amber-500" />
+                      Occupied w/ Beds{" "}
+                      <span className="font-semibold tabular-nums text-slate-900 dark:text-white">
+                        {matrixMetrics.occupiedWithBeds}
+                      </span>
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-blue-500" />
+                      Vacant{" "}
+                      <span className="font-semibold tabular-nums text-slate-900 dark:text-white">
+                        {matrixMetrics.vacant}
+                      </span>
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-rose-500" />
+                      Maintenance{" "}
+                      <span className="font-semibold tabular-nums text-slate-900 dark:text-white">
+                        {matrixMetrics.maintenance}
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Architectural Multi-Column Layout (All Floors Displayed) */}
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                {distinctMatrixFloors.map((fl) => {
+                  const floorRooms = matrixRoomsByFloor[fl] || [];
+                  const countLabel = `${floorRooms.length} ${floorRooms.length === 1 ? "room" : "rooms"}`;
+
+                  return (
+                    <div
+                      key={fl}
+                      className="bg-slate-50/60 dark:bg-zinc-900/40 rounded-xl p-3 border border-slate-100 dark:border-zinc-800/60 flex flex-col"
+                    >
+                      {/* Floor Header Bar */}
+                      <div className="flex flex-wrap items-center justify-between mb-2 px-0.5 gap-2 shrink-0">
+                        <div className="flex items-center gap-1.5">
+                          <h3 className="font-semibold text-sm text-slate-800 dark:text-zinc-200">
+                            {fl}
+                          </h3>
+                          <span className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                            {countLabel}
+                          </span>
+                        </div>
+
+                        {/* Floor Status Summary Badges */}
+                        {(() => {
+                          let fFull = 0;
+                          let fWithBeds = 0;
+                          let fVacant = 0;
+                          let fMaint = 0;
+                          floorRooms.forEach((r) => {
+                            const st = getRoomEffectiveStatus(r);
+                            if (st === "Full") fFull++;
+                            else if (st === "OccupiedWithBeds") fWithBeds++;
+                            else if (st === "Available") fVacant++;
+                            else if (st === "Maintenance") fMaint++;
+                          });
+
+                          return (
+                            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-bold">
+                              {fFull > 0 && (
+                                <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                  Full: {fFull}
+                                </span>
+                              )}
+                              {fWithBeds > 0 && (
+                                <span className="text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                                  Occupied w/ Beds: {fWithBeds}
+                                </span>
+                              )}
+                              {fVacant > 0 && (
+                                <span className="text-blue-600 dark:text-blue-400 flex items-center gap-1">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                                  Vacant: {fVacant}
+                                </span>
+                              )}
+                              {fMaint > 0 && (
+                                <span className="text-rose-600 dark:text-rose-400 flex items-center gap-1">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                                  Maint: {fMaint}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })()}
+                      </div>
+
+                      {/* Scrollable Cards Container */}
+                      <div className="h-[370px] overflow-y-auto p-0.5 pr-1.5 custom-scrollbar">
+                        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-start">
+                          {floorRooms.length > 0 ? (
+                            floorRooms.map((room) => renderMatrixRoomCard(room))
+                          ) : (
+                            <div className="col-span-full h-[340px] flex items-center justify-center text-sm text-slate-600 dark:text-zinc-300 font-medium">
+                              No units on this floor.
+                            </div>
                           )}
                         </div>
                       </div>
-                      <div className="flex items-center shrink-0 pl-1">
-                        <Link
-                          href={item.link}
-                          className="px-2.5 py-1 text-xs sm:text-sm font-bold rounded-lg border border-blue-500 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors"
-                        >
-                          {item.btnText}
-                        </Link>
-                      </div>
                     </div>
                   );
-                })
-            )}
-          </div>
-        </div>
-
-        {/* Recent Activity */}
-        <div className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col h-[560px]">
-          {/* Header */}
-          <div className="flex items-center justify-between mb-2.5 shrink-0">
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-              Activity
-            </h2>
-            <Link
-              href="/admin/activity-logs"
-              className="text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 hover:underline"
-            >
-              View All →
-            </Link>
-          </div>
-
-          {/* Activity Stream (Scrollable - exactly 7 items visible, scroll for remaining) */}
-          <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-1 pr-1 custom-scrollbar">
-            {recentActivitiesList.length === 0 ? (
-              <div className="h-full flex flex-col items-center justify-center text-center p-6 text-slate-600 dark:text-zinc-300">
-                <Clock className="w-8 h-8 text-slate-400 dark:text-zinc-600 mb-1.5 stroke-[1.5]" />
-                <p className="text-sm sm:text-base font-bold text-slate-800 dark:text-zinc-100">
-                  No recent activity
-                </p>
-                <p className="text-xs sm:text-sm mt-0.5 text-slate-500 dark:text-zinc-400 font-medium">
-                  Events will appear here as payments, tenants, and requests
-                  update.
-                </p>
+                })}
               </div>
-            ) : (
-              recentActivitiesList.map((act) => {
-                const isPayment = act.type === "payment";
-                const isTenant =
-                  act.type === "tenant" || act.type === "applicant";
-                const isMaintenance = act.type === "maintenance";
-                const isAnnouncement = act.type === "announcement";
-                const isMoveOut = act.type === "moveout";
-
-                return (
-                  <Link
-                    key={act.id}
-                    href={act.link || "/admin/dashboard"}
-                    className="h-[calc((100%-36px)/7)] shrink-0 flex items-center gap-2 group cursor-pointer pb-1 border-b border-slate-100 dark:border-zinc-800/80 last:border-b-0 hover:bg-slate-50/50 dark:hover:bg-zinc-800/30 px-1 rounded-lg transition-colors"
-                  >
-                    <div
-                      className={`w-7.5 h-7.5 rounded-full flex items-center justify-center shrink-0 ${
-                        isPayment
-                          ? "bg-emerald-100 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400"
-                          : isTenant
-                            ? "bg-blue-100 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400"
-                            : isMaintenance
-                              ? "bg-orange-100 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400"
-                              : isMoveOut
-                                ? "bg-purple-100 text-purple-600 dark:bg-purple-950/60 dark:text-purple-400"
-                                : isAnnouncement
-                                  ? "bg-cyan-100 text-cyan-600 dark:bg-cyan-950/60 dark:text-cyan-400"
-                                  : "bg-blue-100 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400"
-                      }`}
-                    >
-                      {isPayment ? (
-                        <FileCheck className="w-3.5 h-3.5" />
-                      ) : isTenant ? (
-                        <FileText className="w-3.5 h-3.5" />
-                      ) : isMaintenance ? (
-                        <Wrench className="w-3.5 h-3.5" />
-                      ) : isMoveOut ? (
-                        <LogOut className="w-3.5 h-3.5" />
-                      ) : isAnnouncement ? (
-                        <Megaphone className="w-3.5 h-3.5" />
-                      ) : (
-                        <MessageSquare className="w-3.5 h-3.5" />
-                      )}
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-1">
-                        <p className="text-sm sm:text-base font-bold text-slate-800 dark:text-zinc-200 truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                          {act.title}
-                        </p>
-                        <span className="text-xs sm:text-sm text-slate-400 dark:text-zinc-500 shrink-0 font-semibold">
-                          {act.timeAgo}
-                        </span>
-                      </div>
-                      <div className="mt-0.5 leading-tight">
-                        <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 truncate font-medium">
-                          {act.subRow1 || act.description}
-                        </p>
-                        {act.subRow2 ? (
-                          <p className="text-xs sm:text-sm text-slate-400 dark:text-zinc-500 truncate font-medium mt-0.5">
-                            {act.subRow2}
-                          </p>
-                        ) : null}
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* FLOOR & ROOM MATRIX */}
-      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xs font-sans">
-        {/* Header */}
-        <div className="mb-4 space-y-2.5">
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-            Floor & Room Matrix
-          </h2>
-
-          {/* Row: 1st Searchbar, 2nd Status Dropdown, 3rd 4 Room Status Text directly beside dropdown */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            {/* 1st: Searchbar */}
-            <div className="relative w-56 sm:w-64">
-              <Search className="w-4 h-4 text-slate-500 dark:text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={matrixSearchQuery}
-                onChange={(e) => setMatrixSearchQuery(e.target.value)}
-                placeholder="Search room, tenant or gender..."
-                className="w-full bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700/80 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500"
-              />
-            </div>
-
-            {/* 2nd: Status Dropdown Menu */}
-            <div className="w-40 sm:w-48">
-              <DropdownSelect
-                value={matrixStatusFilter}
-                onChange={setMatrixStatusFilter}
-                options={[
-                  {
-                    value: "all",
-                    label: "All Status",
-                    dotColor: "bg-slate-400",
-                  },
-                  { value: "full", label: "Full", dotColor: "bg-emerald-500" },
-                  {
-                    value: "occupied_with_beds",
-                    label: "Occupied w/ Beds",
-                    dotColor: "bg-amber-500",
-                  },
-                  {
-                    value: "available",
-                    label: "Vacant",
-                    dotColor: "bg-blue-500",
-                  },
-                  {
-                    value: "maintenance",
-                    label: "Maintenance",
-                    dotColor: "bg-rose-500",
-                  },
-                ]}
-                className="w-full bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700/80 text-sm font-bold text-slate-700 dark:text-zinc-200 rounded-xl px-3 py-2 hover:border-slate-300 dark:hover:border-zinc-600 focus:outline-none focus:ring-1 focus:ring-blue-500 transition-colors shadow-2xs"
-              />
-            </div>
-
-            {/* 3rd: The 4 Room Status Text directly beside the dropdown menu */}
-            <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm font-bold text-slate-700 dark:text-zinc-200 flex-wrap">
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                Full{" "}
-                <span className="font-mono font-extrabold text-slate-900 dark:text-white">
-                  {matrixMetrics.full}
-                </span>
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-amber-500" />
-                Occupied w/ Beds{" "}
-                <span className="font-mono font-extrabold text-slate-900 dark:text-white">
-                  {matrixMetrics.occupiedWithBeds}
-                </span>
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-blue-500" />
-                Vacant{" "}
-                <span className="font-mono font-extrabold text-slate-900 dark:text-white">
-                  {matrixMetrics.vacant}
-                </span>
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-rose-500" />
-                Maintenance{" "}
-                <span className="font-mono font-extrabold text-slate-900 dark:text-white">
-                  {matrixMetrics.maintenance}
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Architectural Multi-Column Layout (All Floors Displayed) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {distinctMatrixFloors.map((fl) => {
-            const floorRooms = matrixRoomsByFloor[fl] || [];
-            const countLabel = `${floorRooms.length} ${floorRooms.length === 1 ? "room" : "rooms"}`;
-
-            return (
-              <div
-                key={fl}
-                className="bg-slate-50/60 dark:bg-zinc-900/40 rounded-xl p-3 border border-slate-100 dark:border-zinc-800/60 flex flex-col"
-              >
-                {/* Floor Header Bar */}
-                <div className="flex flex-wrap items-center justify-between mb-2 px-0.5 gap-2 shrink-0">
-                  <div className="flex items-center gap-1.5">
-                    <h3 className="font-extrabold text-base sm:text-lg text-slate-800 dark:text-zinc-200">
-                      {fl}
-                    </h3>
-                    <span className="text-sm font-bold text-blue-600 dark:text-blue-400">
-                      {countLabel}
-                    </span>
-                  </div>
-
-                  {/* Floor Status Summary Badges */}
-                  {(() => {
-                    let fFull = 0;
-                    let fWithBeds = 0;
-                    let fVacant = 0;
-                    let fMaint = 0;
-                    floorRooms.forEach((r) => {
-                      const st = getRoomEffectiveStatus(r);
-                      if (st === "Full") fFull++;
-                      else if (st === "OccupiedWithBeds") fWithBeds++;
-                      else if (st === "Available") fVacant++;
-                      else if (st === "Maintenance") fMaint++;
-                    });
-
-                    return (
-                      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-bold">
-                        {fFull > 0 && (
-                          <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                            Full: {fFull}
-                          </span>
-                        )}
-                        {fWithBeds > 0 && (
-                          <span className="text-amber-600 dark:text-amber-400 flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                            Occupied w/ Beds: {fWithBeds}
-                          </span>
-                        )}
-                        {fVacant > 0 && (
-                          <span className="text-blue-600 dark:text-blue-400 flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                            Vacant: {fVacant}
-                          </span>
-                        )}
-                        {fMaint > 0 && (
-                          <span className="text-rose-600 dark:text-rose-400 flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                            Maint: {fMaint}
-                          </span>
-                        )}
-                      </div>
-                    );
-                  })()}
-                </div>
-
-                {/* Scrollable Cards Container */}
-                <div className="h-[370px] overflow-y-auto p-0.5 pr-1.5 custom-scrollbar">
-                  <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-start">
-                    {floorRooms.length > 0 ? (
-                      floorRooms.map((room) => renderMatrixRoomCard(room))
-                    ) : (
-                      <div className="col-span-full h-[340px] flex items-center justify-center text-sm text-slate-600 dark:text-zinc-300 font-medium">
-                        No units on this floor.
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* QUICK VIEW POP-UP MODAL */}
+      {/* QUICK VIEW POP-UP MODAL */}
         <AnimatePresence>
           {activeRoomModal && (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs">
@@ -2322,7 +2142,6 @@ export default function AdminDashboard() {
             </div>
           )}
         </AnimatePresence>
-      </div>
 
       {/* Operational & Financial Report Modal */}
       <AdminReportModal

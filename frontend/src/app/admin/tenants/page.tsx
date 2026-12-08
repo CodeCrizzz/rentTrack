@@ -615,10 +615,10 @@ function TenantsContent() {
       {/* 1. TOP SECTION HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0 pb-0.5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-950 dark:text-white tracking-tight leading-none">
+          <h1 className="text-xl font-semibold text-slate-900 dark:text-white tracking-tight leading-tight">
             Manage Tenants
           </h1>
-          <p className="text-sm sm:text-base text-slate-500 dark:text-zinc-400 font-medium mt-1">
+          <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
             Real-time directory overview of active residents, pending
             applications, and lease statuses.
           </p>
@@ -629,7 +629,7 @@ function TenantsContent() {
           {/* Generate Report Button */}
           <button
             onClick={() => router.push("/admin/reports")}
-            className="px-4 py-2 rounded-xl bg-[#0055a5] hover:bg-[#00478f] text-white text-sm font-bold shadow-xs flex items-center gap-2 transition-colors cursor-pointer"
+            className="h-9 px-3.5 rounded-lg bg-[#0055a5] hover:bg-[#00478f] text-white text-sm font-semibold flex items-center gap-2 transition-colors cursor-pointer"
           >
             <BarChart3 className="w-4 h-4 text-white stroke-[2.2]" />
             <span>Generate Report</span>
@@ -640,7 +640,7 @@ function TenantsContent() {
       {/* 2. THREE KPI CARDS RIBBON (Exact match to Mockup UI) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 shrink-0">
         {/* Card 1: Total Active Tenants */}
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl pl-4 pr-3 py-3 shadow-2xs flex items-start justify-between relative overflow-hidden">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs flex items-start justify-between relative overflow-hidden">
           {/* Editorial Dossier Spine & Swiss Registry Tab */}
           <div
             className="pointer-events-none select-none absolute inset-0 overflow-hidden"
@@ -657,16 +657,16 @@ function TenantsContent() {
             </div>
           </div>
           <div className="relative z-10">
-            <span className="text-sm font-bold text-slate-500 dark:text-zinc-400 block uppercase tracking-wider">
+            <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 block uppercase tracking-[0.08em]">
               Total Active Tenants
             </span>
-            <div className="text-2xl sm:text-3xl font-black text-slate-950 dark:text-white mt-0.5">
+            <div className="text-2xl font-semibold tabular-nums text-slate-900 dark:text-white mt-1">
               {metrics.activeCount}{" "}
-              <span className="text-sm font-semibold text-slate-400">
+              <span className="text-sm font-normal text-slate-400">
                 / {metrics.totalBeds}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 mt-1.5 text-sm font-bold">
+            <div className="flex items-center gap-1.5 mt-1.5 text-xs font-medium">
               <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 {metrics.activeCount}
@@ -679,13 +679,13 @@ function TenantsContent() {
               </span>
             </div>
           </div>
-          <div className="relative z-10 w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-800/40">
+          <div className="relative z-10 w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
             <Users className="w-5 h-5 stroke-[2.2]" />
           </div>
         </div>
 
         {/* Card 2: Pending Applications */}
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl pl-4 pr-3 py-3 shadow-2xs flex items-start justify-between relative overflow-hidden">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs flex items-start justify-between relative overflow-hidden">
           {/* Editorial Dossier Spine & Swiss Registry Tab */}
           <div
             className="pointer-events-none select-none absolute inset-0 overflow-hidden"
@@ -702,24 +702,24 @@ function TenantsContent() {
             </div>
           </div>
           <div className="relative z-10">
-            <span className="text-sm font-bold text-slate-500 dark:text-zinc-400 block uppercase tracking-wider">
+            <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 block uppercase tracking-[0.08em]">
               Pending Applications
             </span>
-            <div className="text-2xl sm:text-3xl font-black text-slate-950 dark:text-white mt-0.5">
+            <div className="text-2xl font-semibold tabular-nums text-slate-900 dark:text-white mt-1">
               {metrics.pendingCount}
             </div>
-            <div className="flex items-center gap-1.5 mt-1.5 text-sm font-bold text-amber-600 dark:text-amber-400">
-              <span>🔶</span>
+            <div className="flex items-center gap-1.5 mt-1.5 text-xs font-medium text-amber-600 dark:text-amber-400">
+              <span className="w-2 h-2 rounded-full bg-amber-500" />
               <span>{metrics.pendingCount} new this week</span>
             </div>
           </div>
-          <div className="relative z-10 w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-800/40">
+          <div className="relative z-10 w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
             <FileText className="w-5 h-5 stroke-[2.2]" />
           </div>
         </div>
 
         {/* Card 4: Moved Out (This Month) */}
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl pl-4 pr-3 py-3 shadow-2xs flex items-start justify-between relative overflow-hidden">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs flex items-start justify-between relative overflow-hidden">
           {/* Editorial Dossier Spine & Swiss Registry Tab */}
           <div
             className="pointer-events-none select-none absolute inset-0 overflow-hidden"
@@ -736,18 +736,18 @@ function TenantsContent() {
             </div>
           </div>
           <div className="relative z-10">
-            <span className="text-sm font-bold text-slate-500 dark:text-zinc-400 block uppercase tracking-wider">
+            <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 block uppercase tracking-[0.08em]">
               Moved Out (This Month)
             </span>
-            <div className="text-2xl sm:text-3xl font-black text-slate-950 dark:text-white mt-0.5">
+            <div className="text-2xl font-semibold tabular-nums text-slate-900 dark:text-white mt-1">
               {metrics.movedOutCount}
             </div>
-            <div className="flex items-center gap-1.5 mt-1.5 text-sm font-bold text-purple-600 dark:text-purple-400">
-              <span>🟣</span>
+            <div className="flex items-center gap-1.5 mt-1.5 text-xs font-medium text-purple-600 dark:text-purple-400">
+              <span className="w-2 h-2 rounded-full bg-slate-400" />
               <span>0 vs. last month</span>
             </div>
           </div>
-          <div className="relative z-10 w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 border border-purple-100 dark:border-purple-800/40">
+          <div className="relative z-10 w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
             <UserMinus className="w-5 h-5 stroke-[2.2]" />
           </div>
         </div>
@@ -756,10 +756,10 @@ function TenantsContent() {
       {/* 3. MAIN SPLIT VIEW (Left: Tenant Management Table | Right: Tenant Profile Dossier) */}
       <div className="flex-1 min-h-0 flex flex-col xl:flex-row items-stretch gap-3 overflow-hidden">
         {/* LEFT COLUMN: TENANT MANAGEMENT CARD */}
-        <div className="flex-1 min-w-0 w-full h-full bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-2xl p-3.5 sm:p-4 shadow-2xs flex flex-col min-h-0 overflow-hidden">
+        <div className="flex-1 min-w-0 w-full h-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col min-h-0 overflow-hidden gap-3">
           {/* Header */}
           <div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white tracking-tight">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white tracking-tight">
               Tenant Management
             </h2>
             <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
@@ -776,7 +776,7 @@ function TenantsContent() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search tenants..."
-                className="w-full pl-4 pr-9 py-2.5 text-sm sm:text-base font-medium rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:ring-1 focus:ring-blue-500"
+                className="w-full h-9 pl-3 pr-9 text-sm rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:ring-1 focus:ring-blue-500"
               />
               {searchQuery ? (
                 <button
@@ -803,7 +803,7 @@ function TenantsContent() {
                   else setActiveTab("all");
                 }}
                 options={["All Statuses", "Active", "Pending", "Moved Out"]}
-                className="w-full px-3 py-2 text-sm sm:text-base font-semibold rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 outline-none"
+                className="w-full h-9 px-3 text-sm font-medium rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 outline-none"
               />
             </div>
 
@@ -813,7 +813,7 @@ function TenantsContent() {
                 value={genderFilter}
                 onChange={(val) => setGenderFilter(val)}
                 options={["All Genders", "Male", "Female"]}
-                className="w-full px-3 py-2 text-sm sm:text-base font-semibold rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 outline-none"
+                className="w-full h-9 px-3 text-sm font-medium rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 outline-none"
               />
             </div>
 
@@ -824,14 +824,14 @@ function TenantsContent() {
                 onChange={(val) => setFloorFilter(val)}
                 options={["All Floors", ...uniqueFloors]}
                 maxListHeight="175px"
-                className="w-full px-3 py-2 text-sm sm:text-base font-semibold rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 outline-none"
+                className="w-full h-9 px-3 text-sm font-medium rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 outline-none"
               />
             </div>
 
             {/* + Add Tenant Button */}
             <button
               onClick={handleOpenAddModal}
-              className="px-4 py-2.5 rounded-xl bg-[#0055a5] hover:bg-[#00478f] text-white text-sm sm:text-base font-bold flex items-center gap-2 shadow-xs transition-colors shrink-0 cursor-pointer"
+              className="h-9 px-3.5 rounded-lg bg-[#0055a5] hover:bg-[#00478f] text-white text-sm font-semibold flex items-center gap-2 transition-colors shrink-0 cursor-pointer"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
               <span>Add Tenant</span>
@@ -839,10 +839,10 @@ function TenantsContent() {
           </div>
 
           {/* Filter Tabs Bar (Exact match to Mockup) */}
-          <div className="flex items-center gap-6 border-b border-slate-200/80 dark:border-zinc-800 pt-1">
+          <div className="flex items-center gap-6 overflow-x-auto no-scrollbar border-b border-slate-200 dark:border-zinc-800">
             <button
               onClick={() => handleTabChange("all")}
-              className={`flex items-center gap-2 pb-2.5 text-sm sm:text-base font-bold transition-all relative cursor-pointer ${
+              className={`flex items-center gap-2 pb-2.5 text-sm font-medium transition-colors relative cursor-pointer shrink-0 ${
                 activeTab === "all"
                   ? "text-blue-600 dark:text-blue-400"
                   : "text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200"
@@ -850,9 +850,9 @@ function TenantsContent() {
             >
               <span>All Tenants</span>
               <span
-                className={`px-2 py-0.5 rounded-full text-xs sm:text-sm font-bold ${
+                className={`px-1.5 py-0.5 rounded-md text-[11px] font-medium tabular-nums ${
                   activeTab === "all"
-                    ? "bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/60"
+                    ? "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300"
                     : "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400"
                 }`}
               >
@@ -865,7 +865,7 @@ function TenantsContent() {
 
             <button
               onClick={() => handleTabChange("active")}
-              className={`flex items-center gap-2 pb-2.5 text-sm sm:text-base font-bold transition-all relative cursor-pointer ${
+              className={`flex items-center gap-2 pb-2.5 text-sm font-medium transition-colors relative cursor-pointer shrink-0 ${
                 activeTab === "active"
                   ? "text-blue-600 dark:text-blue-400"
                   : "text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200"
@@ -873,9 +873,9 @@ function TenantsContent() {
             >
               <span>Active</span>
               <span
-                className={`px-2 py-0.5 rounded-full text-xs sm:text-sm font-bold ${
+                className={`px-1.5 py-0.5 rounded-md text-[11px] font-medium tabular-nums ${
                   activeTab === "active"
-                    ? "bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/60"
+                    ? "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300"
                     : "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400"
                 }`}
               >
@@ -888,7 +888,7 @@ function TenantsContent() {
 
             <button
               onClick={() => handleTabChange("pending")}
-              className={`flex items-center gap-2 pb-2.5 text-sm sm:text-base font-bold transition-all relative cursor-pointer ${
+              className={`flex items-center gap-2 pb-2.5 text-sm font-medium transition-colors relative cursor-pointer shrink-0 ${
                 activeTab === "pending"
                   ? "text-blue-600 dark:text-blue-400"
                   : "text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200"
@@ -896,9 +896,9 @@ function TenantsContent() {
             >
               <span>Pending</span>
               <span
-                className={`px-2 py-0.5 rounded-full text-xs sm:text-sm font-bold ${
+                className={`px-1.5 py-0.5 rounded-md text-[11px] font-medium tabular-nums ${
                   activeTab === "pending"
-                    ? "bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/60"
+                    ? "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300"
                     : "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400"
                 }`}
               >
@@ -911,7 +911,7 @@ function TenantsContent() {
 
             <button
               onClick={() => handleTabChange("moved_out")}
-              className={`flex items-center gap-2 pb-2.5 text-sm sm:text-base font-bold transition-all relative cursor-pointer ${
+              className={`flex items-center gap-2 pb-2.5 text-sm font-medium transition-colors relative cursor-pointer shrink-0 ${
                 activeTab === "moved_out"
                   ? "text-blue-600 dark:text-blue-400"
                   : "text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200"
@@ -919,9 +919,9 @@ function TenantsContent() {
             >
               <span>Moved Out</span>
               <span
-                className={`px-2 py-0.5 rounded-full text-xs sm:text-sm font-bold ${
+                className={`px-1.5 py-0.5 rounded-md text-[11px] font-medium tabular-nums ${
                   activeTab === "moved_out"
-                    ? "bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/60"
+                    ? "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300"
                     : "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400"
                 }`}
               >
@@ -934,18 +934,17 @@ function TenantsContent() {
           </div>
 
           {/* Table Container: minimum 8 tenants visible in view, remaining scrollable with scrollbar */}
-          <div className="flex-1 min-h-[384px] overflow-x-auto overflow-y-auto custom-scrollbar border border-slate-100 dark:border-zinc-800/80 rounded-xl mt-2">
-            <table className="w-full text-left text-sm sm:text-base border-collapse">
-              <thead className="sticky top-0 bg-white dark:bg-zinc-900 z-10 border-b border-slate-200/80 dark:border-zinc-800 shadow-2xs">
-                <tr className="text-sm font-bold text-slate-800 dark:text-zinc-200">
-                  <th className="py-3 px-3.5 pl-4">Tenant</th>
-                  <th className="py-3 px-3.5">Room</th>
-                  <th className="py-3 px-3.5">Gender</th>
-                  <th className="py-3 px-3.5">Rental Model</th>
-                  <th className="py-3 px-3.5">Status</th>
-                  <th className="py-3 px-3.5">Monthly Rent</th>
-                  <th className="py-3 px-3.5">Contact</th>
-                  <th className="py-3 px-3.5 text-right pr-4">Actions</th>
+          <div className="flex-1 min-h-[384px] overflow-y-auto custom-scrollbar border border-slate-200 dark:border-zinc-800 rounded-lg">
+            <table className="w-full text-left text-sm border-collapse">
+              <thead className="sticky top-0 bg-white dark:bg-zinc-900 z-10 border-b border-slate-200 dark:border-zinc-800">
+                <tr className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate-500 dark:text-zinc-400">
+                  <th className="py-3 px-3 pl-4">Tenant</th>
+                  <th className="py-3 px-3">Room</th>
+                  <th className="py-3 px-3">Gender</th>
+                  <th className="py-3 px-3">Rental Model</th>
+                  <th className="py-3 px-3">Status</th>
+                  <th className="py-3 px-3">Monthly Rent</th>
+                  <th className="py-3 px-3 text-right pr-4">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-zinc-800/60">
@@ -961,7 +960,7 @@ function TenantsContent() {
                   <tr>
                     <td
                       colSpan={8}
-                      className="py-12 text-center text-sm sm:text-base font-medium text-slate-400"
+                      className="py-12 text-center text-sm text-slate-400"
                     >
                       No tenants found matching your filter criteria.
                     </td>
@@ -981,7 +980,7 @@ function TenantsContent() {
                         }`}
                       >
                         {/* Tenant Identity */}
-                        <td className="py-3 px-3.5 pl-4">
+                        <td className="py-3 px-3 pl-4">
                           <div className="flex items-center gap-3">
                             {(() => {
                               const photo = getTenantPhoto(tenant);
@@ -1016,22 +1015,22 @@ function TenantsContent() {
                         </td>
 
                         {/* Room */}
-                        <td className="py-3 px-3.5 text-sm sm:text-base font-bold text-slate-900 dark:text-zinc-100">
+                        <td className="py-3 px-3 text-sm font-medium text-slate-900 dark:text-zinc-100">
                           {tenant.room_number ? tenant.room_number : "—"}
                         </td>
 
                         {/* Gender */}
-                        <td className="py-3 px-3.5 text-sm sm:text-[15px] font-medium text-slate-700 dark:text-zinc-300">
+                        <td className="py-3 px-3 text-sm text-slate-700 dark:text-zinc-300">
                           {tenant.gender || "Not Specified"}
                         </td>
 
                         {/* Rental Model */}
-                        <td className="py-3 px-3.5 text-sm sm:text-[15px] font-medium text-slate-700 dark:text-zinc-300">
+                        <td className="py-3 px-3 text-sm text-slate-700 dark:text-zinc-300">
                           {getTenantRentalModel(tenant)}
                         </td>
 
                         {/* Status Badge */}
-                        <td className="py-3 px-3.5">
+                        <td className="py-3 px-3">
                           {tenant.status === "Active" && (
                             <span className="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">
                               Active
@@ -1056,17 +1055,17 @@ function TenantsContent() {
                         </td>
 
                         {/* Monthly Rent */}
-                        <td className="py-3 px-3.5 font-mono text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                        <td className="py-3 px-3 tabular-nums text-sm font-medium text-slate-900 dark:text-white">
                           ₱ {Number(tenant.monthly_rent || 0).toLocaleString()}
                         </td>
 
                         {/* Contact */}
-                        <td className="py-3 px-3.5 font-mono text-sm sm:text-base font-medium text-slate-700 dark:text-zinc-300">
+                        <td className="py-3 px-3 tabular-nums text-sm text-slate-700 dark:text-zinc-300">
                           {formatPhoneNumber(tenant.phone)}
                         </td>
 
                         {/* Actions */}
-                        <td className="py-3 px-3.5 text-right relative pr-4">
+                        <td className="py-3 px-3 text-right relative pr-4">
                           <DropdownMenu>
                             <DropdownMenuTrigger
                               type="button"
@@ -1170,10 +1169,10 @@ function TenantsContent() {
 
         {/* RIGHT COLUMN: TENANT PROFILE DOSSIER (Exact match to Mockup UI) */}
         {selectedTenant && (
-          <div className="w-full xl:w-[320px] 2xl:w-[360px] shrink-0 h-full bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-2xl p-3.5 sm:p-4 shadow-2xs flex flex-col min-h-0 overflow-hidden">
+          <div className="w-full xl:w-[320px] 2xl:w-[360px] shrink-0 h-full bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-3.5 sm:p-4 shadow-2xs flex flex-col min-h-0 overflow-hidden">
             {/* Header */}
             <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-zinc-800/80 shrink-0">
-              <h3 className="text-sm sm:text-base font-black text-slate-950 dark:text-white">
+              <h3 className="text-sm sm:text-base font-semibold text-slate-950 dark:text-white">
                 Tenant Profile
               </h3>
               <button
@@ -1196,13 +1195,13 @@ function TenantsContent() {
                       <img
                         src={photo}
                         alt={selectedTenant.name}
-                        className="w-14 h-14 rounded-full object-cover shrink-0 border-2 border-white dark:border-zinc-700 shadow-md"
+                        className="w-14 h-14 rounded-full object-cover shrink-0 border-2 border-white dark:border-zinc-700 shadow-2xs"
                       />
                     );
                   }
                   return (
                     <div
-                      className={`w-14 h-14 rounded-full font-extrabold text-lg flex items-center justify-center shrink-0 border-2 border-white dark:border-zinc-700 shadow-md ${getAvatarBgClass(
+                      className={`w-14 h-14 rounded-full font-semibold text-lg flex items-center justify-center shrink-0 border-2 border-white dark:border-zinc-700 shadow-2xs ${getAvatarBgClass(
                         selectedTenant.name,
                       )}`}
                     >
@@ -1212,7 +1211,7 @@ function TenantsContent() {
                 })()}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <h4 className="font-extrabold text-base sm:text-lg text-slate-950 dark:text-white truncate">
+                    <h4 className="font-semibold text-base sm:text-lg text-slate-950 dark:text-white truncate">
                       {selectedTenant.name}
                     </h4>
                     {selectedTenant.status === "Active" && (
@@ -1235,7 +1234,7 @@ function TenantsContent() {
                   <p className="text-sm text-slate-500 dark:text-zinc-400 truncate mt-0.5">
                     {selectedTenant.email}
                   </p>
-                  <p className="text-sm font-mono font-medium text-slate-600 dark:text-zinc-300 truncate mt-0.5">
+                  <p className="text-sm tabular-nums font-medium text-slate-600 dark:text-zinc-300 truncate mt-0.5">
                     📞{" "}
                     {formatPhoneNumber(
                       selectedTenant.phone,
@@ -1265,7 +1264,7 @@ function TenantsContent() {
                     <span className="text-sm font-bold text-slate-900 dark:text-white block truncate leading-tight">
                       Since
                     </span>
-                    <span className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 block truncate mt-0.5 font-mono">
+                    <span className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 block truncate mt-0.5 tabular-nums">
                       {selectedTenant.date_moved_in
                         ? new Date(
                             selectedTenant.date_moved_in,
@@ -1302,7 +1301,7 @@ function TenantsContent() {
                   </div>
                   <div className="flex items-center justify-between text-slate-600 dark:text-zinc-400">
                     <span>Monthly Rent</span>
-                    <span className="font-mono font-black text-slate-900 dark:text-white text-sm sm:text-base">
+                    <span className="tabular-nums font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
                       ₱{" "}
                       {Number(
                         selectedTenant.monthly_rent || 0,
@@ -1311,7 +1310,7 @@ function TenantsContent() {
                   </div>
                   <div className="flex items-center justify-between text-slate-600 dark:text-zinc-400">
                     <span>Next Due Date</span>
-                    <span className="font-medium text-slate-700 dark:text-zinc-300 font-mono">
+                    <span className="font-medium text-slate-700 dark:text-zinc-300 tabular-nums">
                       {selectedTenant.next_due_date
                         ? new Date(
                             selectedTenant.next_due_date,
@@ -1329,7 +1328,7 @@ function TenantsContent() {
                     <span>Current Balance</span>
                     <div className="flex items-center gap-2">
                       <span
-                        className={`font-mono font-black text-sm sm:text-base ${
+                        className={`tabular-nums font-semibold text-sm sm:text-base ${
                           (Number(selectedTenant.balance) || 0) > 0
                             ? "text-rose-600 dark:text-rose-400"
                             : "text-slate-900 dark:text-white"
@@ -1372,7 +1371,7 @@ function TenantsContent() {
                         <span className="font-bold text-slate-900 dark:text-white block">
                           {ec.name}
                         </span>
-                        <span className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 font-mono block mt-0.5">
+                        <span className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 tabular-nums block mt-0.5">
                           {ec.phone}
                         </span>
                       </div>
@@ -1434,7 +1433,7 @@ function TenantsContent() {
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
-              className="bg-white dark:bg-zinc-900 rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl border border-slate-200 dark:border-zinc-800 max-h-[90vh] flex flex-col"
+              className="bg-white dark:bg-zinc-900 rounded-xl w-full max-w-xl overflow-hidden shadow-2xl border border-slate-200 dark:border-zinc-800 max-h-[90vh] flex flex-col"
             >
               <div className="px-5 py-4 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center shrink-0">
                 <div>
@@ -1461,7 +1460,7 @@ function TenantsContent() {
                 className="p-5 overflow-y-auto custom-scrollbar space-y-4"
               >
                 {error && (
-                  <div className="p-3 rounded-xl bg-rose-50 text-rose-600 text-sm sm:text-base font-bold flex items-center gap-2 border border-rose-200">
+                  <div className="p-3 rounded-xl bg-rose-50 text-rose-600 text-sm font-medium flex items-center gap-2 border border-rose-200">
                     <AlertTriangle className="w-5 h-5 shrink-0" />
                     <span>{error}</span>
                   </div>
@@ -1533,7 +1532,7 @@ function TenantsContent() {
                         })
                       }
                       placeholder="+63 999 123 7654"
-                      className="w-full px-3.5 py-2.5 text-sm sm:text-base rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white outline-none focus:ring-1 focus:ring-blue-500 font-mono"
+                      className="w-full px-3.5 py-2.5 text-sm sm:text-base rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white outline-none focus:ring-1 focus:ring-blue-500 tabular-nums"
                     />
                   </div>
                 </div>
@@ -1652,7 +1651,7 @@ function TenantsContent() {
                         })
                       }
                       placeholder="e.g. 4500"
-                      className="w-full px-3.5 py-2.5 text-sm sm:text-base rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white outline-none font-mono"
+                      className="w-full px-3.5 py-2.5 text-sm sm:text-base rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white outline-none tabular-nums"
                     />
                   </div>
                 </div>
@@ -1680,14 +1679,14 @@ function TenantsContent() {
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    className="px-4 py-2.5 text-sm sm:text-base font-bold rounded-xl border border-slate-200 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 cursor-pointer"
+                    className="h-9 px-3.5 text-sm font-medium rounded-lg border border-slate-200 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-5 py-2.5 text-sm sm:text-base font-bold rounded-xl bg-[#0055a5] hover:bg-[#00478f] text-white flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
+                    className="h-9 px-4 text-sm font-semibold rounded-lg bg-[#0055a5] hover:bg-[#00478f] text-white flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1711,18 +1710,18 @@ function TenantsContent() {
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
-              className="bg-white dark:bg-zinc-900 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-zinc-800 max-h-[90vh] flex flex-col"
+              className="bg-white dark:bg-zinc-900 rounded-xl w-full max-w-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-zinc-800 max-h-[90vh] flex flex-col"
             >
               <div className="px-5 py-4 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-full bg-blue-50 dark:bg-blue-900/40 text-blue-600 font-extrabold flex items-center justify-center text-sm sm:text-base">
+                  <div className="w-11 h-11 rounded-full bg-blue-50 dark:bg-blue-900/40 text-blue-600 font-semibold flex items-center justify-center text-sm sm:text-base">
                     {getInitials(selectedTenant.name)}
                   </div>
                   <div>
                     <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
                       {selectedTenant.name}
                     </h3>
-                    <p className="text-sm text-slate-500 font-mono mt-0.5">
+                    <p className="text-sm text-slate-500 tabular-nums mt-0.5">
                       {selectedTenant.room_number
                         ? `Room ${selectedTenant.room_number}`
                         : "No Room Assigned"}
@@ -1744,7 +1743,7 @@ function TenantsContent() {
                     <span className="text-xs sm:text-sm font-bold text-slate-500 uppercase tracking-wider block">
                       Monthly Rent
                     </span>
-                    <span className="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white mt-1 block">
+                    <span className="text-xl sm:text-2xl font-semibold tabular-nums text-slate-900 dark:text-white mt-1 block">
                       ₱{" "}
                       {Number(
                         selectedTenant.monthly_rent || 0,
@@ -1756,7 +1755,7 @@ function TenantsContent() {
                       Current Balance
                     </span>
                     <span
-                      className={`text-xl sm:text-2xl font-black font-mono mt-1 block ${
+                      className={`text-xl sm:text-2xl font-semibold tabular-nums mt-1 block ${
                         (Number(selectedTenant.balance) || 0) > 0
                           ? "text-rose-600"
                           : "text-emerald-600"
@@ -1769,7 +1768,7 @@ function TenantsContent() {
                     <span className="text-xs sm:text-sm font-bold text-slate-500 uppercase tracking-wider block">
                       Last Payment
                     </span>
-                    <span className="text-sm sm:text-base font-bold text-slate-800 dark:text-zinc-200 mt-1 block font-mono">
+                    <span className="text-sm font-medium text-slate-800 dark:text-zinc-200 mt-1 block tabular-nums">
                       {selectedTenant.last_payment_date || "No payment record"}
                     </span>
                   </div>
@@ -1793,7 +1792,7 @@ function TenantsContent() {
                       <span className="text-slate-400 block text-xs sm:text-sm font-semibold">
                         Phone
                       </span>
-                      <span className="font-mono font-bold text-slate-800 dark:text-zinc-200 text-sm sm:text-base mt-0.5 block">
+                      <span className="tabular-nums font-bold text-slate-800 dark:text-zinc-200 text-sm sm:text-base mt-0.5 block">
                         {formatPhoneNumber(selectedTenant.phone)}
                       </span>
                     </div>
@@ -1833,7 +1832,7 @@ function TenantsContent() {
                       <span className="text-slate-400 block text-xs sm:text-sm font-semibold">
                         Move-In Date
                       </span>
-                      <span className="font-mono font-medium text-slate-700 dark:text-zinc-300 text-sm sm:text-base mt-0.5 block">
+                      <span className="tabular-nums font-medium text-slate-700 dark:text-zinc-300 text-sm sm:text-base mt-0.5 block">
                         {selectedTenant.date_moved_in || "Aug 15, 2026"}
                       </span>
                     </div>
@@ -1866,9 +1865,9 @@ function TenantsContent() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white dark:bg-zinc-900 rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl border border-slate-200 dark:border-zinc-800 p-5"
+              className="bg-white dark:bg-zinc-900 rounded-xl w-full max-w-sm overflow-hidden shadow-2xl border border-slate-200 dark:border-zinc-800 p-5"
             >
-              <h3 className="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white">
+              <h3 className="text-base sm:text-lg font-semibold text-slate-950 dark:text-white">
                 {confirmStatus.action === "Approve"
                   ? "Approve Account"
                   : "Reject Account"}

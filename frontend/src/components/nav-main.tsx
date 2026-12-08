@@ -47,7 +47,7 @@ export function NavMain({
           {label}
         </SidebarGroupLabel>
       )}
-      <SidebarMenu className="gap-1.5 px-2">
+      <SidebarMenu className="gap-1 px-2">
         {items.map((item) => {
           const hasSubItems = item.items && item.items.length > 0;
           const hasBadge =
@@ -69,11 +69,11 @@ export function NavMain({
                       className={
                         item.isActive
                           ? isTenant
-                            ? "!bg-indigo-500 !text-white font-bold shadow-xs hover:!bg-indigo-600 rounded-xl h-11 px-3.5"
-                            : "!bg-[#0062cc] !text-white font-bold shadow-xs hover:!bg-[#0052ad] rounded-xl h-11 px-3.5"
+                            ? "!bg-white/10 !text-white font-semibold rounded-lg h-10 px-3"
+                            : "!bg-white/[0.08] !text-white font-semibold rounded-lg h-10 px-3 shadow-[inset_2px_0_0_0_#38bdf8]"
                           : isTenant
-                          ? "text-slate-300 hover:bg-slate-800/80 hover:text-white font-medium rounded-xl h-11 px-3.5 transition-colors"
-                          : "text-slate-200 hover:bg-white/10 hover:text-white font-medium rounded-xl h-11 px-3.5 transition-colors"
+                          ? "text-slate-300 hover:bg-slate-800/80 hover:text-white font-medium rounded-lg h-10 px-3 transition-colors"
+                          : "text-slate-300 hover:bg-white/[0.06] hover:text-white font-medium rounded-lg h-10 px-3 transition-colors"
                       }
                     />
                   }
@@ -81,14 +81,14 @@ export function NavMain({
                   <div className="relative shrink-0 flex items-center justify-center">
                     {item.icon}
                     {hasBadge && (
-                      <span className="hidden group-data-[collapsible=icon]:block absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-[#07152b] dark:ring-[#09090b] animate-pulse" />
+                      <span className="hidden group-data-[collapsible=icon]:block absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-[#07152b] dark:ring-[#09090b]" />
                     )}
                   </div>
-                  <span className="flex-1 text-left text-sm sm:text-base font-semibold group-data-[collapsible=icon]:hidden">
+                  <span className="flex-1 text-left text-sm font-medium group-data-[collapsible=icon]:hidden">
                     {item.title}
                   </span>
                   {hasBadge && (
-                    <span className="px-1.5 py-0.5 text-xs font-bold rounded-full bg-rose-500 text-white leading-none mr-1 shadow-xs group-data-[collapsible=icon]:hidden animate-in fade-in duration-200">
+                    <span className="px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-rose-500 text-white leading-none mr-1 group-data-[collapsible=icon]:hidden">
                       {item.badgeCount}
                     </span>
                   )}
@@ -100,7 +100,7 @@ export function NavMain({
                       <SidebarMenuSubItem key={subItem.title}>
                         <SidebarMenuSubButton
                           render={<Link href={subItem.url} />}
-                          className="text-slate-300 hover:text-white hover:bg-white/10 rounded-lg text-xs sm:text-sm font-semibold py-1.5"
+                          className="text-slate-300 hover:text-white hover:bg-white/10 rounded-lg text-xs sm:text-sm font-medium py-1.5"
                         >
                           <span>{subItem.title}</span>
                         </SidebarMenuSubButton>
@@ -121,24 +121,24 @@ export function NavMain({
                 className={
                   item.isActive
                     ? isTenant
-                      ? "!bg-indigo-500 !text-white font-bold shadow-xs hover:!bg-indigo-600 rounded-xl h-11 px-3.5"
-                      : "!bg-[#0062cc] !text-white font-bold shadow-xs hover:!bg-[#0052ad] rounded-xl h-11 px-3.5"
+                      ? "!bg-white/10 !text-white font-semibold rounded-lg h-10 px-3"
+                      : "!bg-white/[0.08] !text-white font-semibold rounded-lg h-10 px-3 shadow-[inset_2px_0_0_0_#38bdf8]"
                     : isTenant
-                    ? "text-slate-300 hover:bg-slate-800/80 hover:text-white font-medium rounded-xl h-11 px-3.5 transition-colors"
-                    : "text-slate-200 hover:bg-white/10 hover:text-white font-medium rounded-xl h-11 px-3.5 transition-colors"
+                    ? "text-slate-300 hover:bg-slate-800/80 hover:text-white font-medium rounded-lg h-10 px-3 transition-colors"
+                    : "text-slate-300 hover:bg-white/[0.06] hover:text-white font-medium rounded-lg h-10 px-3 transition-colors"
                 }
               >
                 <div className="relative shrink-0 flex items-center justify-center">
                   {item.icon}
                   {hasBadge && (
-                    <span className="hidden group-data-[collapsible=icon]:block absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-[#07152b] dark:ring-[#09090b] animate-pulse" />
+                    <span className="hidden group-data-[collapsible=icon]:block absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-[#07152b] dark:ring-[#09090b]" />
                   )}
                 </div>
-                <span className="flex-1 truncate text-sm sm:text-base font-semibold group-data-[collapsible=icon]:hidden">
+                <span className="flex-1 truncate text-sm font-medium group-data-[collapsible=icon]:hidden">
                   {item.title}
                 </span>
                 {hasBadge && (
-                  <span className="ml-auto px-1.5 py-0.5 text-xs font-bold rounded-full bg-rose-500 text-white leading-none shadow-xs group-data-[collapsible=icon]:hidden animate-in fade-in duration-200">
+                  <span className="ml-auto px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-rose-500 text-white leading-none group-data-[collapsible=icon]:hidden">
                     {item.badgeCount}
                   </span>
                 )}

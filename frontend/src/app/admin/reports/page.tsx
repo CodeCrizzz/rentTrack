@@ -636,11 +636,11 @@ export default function AdminReportsPage() {
         }
       `}</style>
 
-      <div className="p-6 max-w-7xl mx-auto [.report-modal-container_&]:p-5 [.report-modal-container_&]:sm:p-6 [.report-modal-container_&]:max-w-none relative w-full flex flex-col font-sans text-slate-900 dark:text-zinc-100">
+      <div className="w-full [.report-modal-container_&]:p-1 relative flex flex-col font-sans text-slate-900 dark:text-zinc-100">
         {/* Header Bar */}
-        <div className="shrink-0 pb-5 px-0 border-b border-slate-200 dark:border-zinc-800 no-print space-y-1.5">
+        <div className="shrink-0 pb-4 px-0 border-b border-slate-200 dark:border-zinc-800 no-print space-y-1.5">
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-white flex items-center gap-2">
               Operational &amp; Financial Reports
             </h1>
 
@@ -651,7 +651,7 @@ export default function AdminReportsPage() {
                 onClick={() =>
                   handleExportCSV(activeTab === "all" ? "all" : "active")
                 }
-                className="px-3.5 py-2 text-sm font-bold rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
+                className="h-9 px-3.5 text-sm font-medium rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 transition-colors flex items-center gap-2 cursor-pointer"
                 title="Export active view as CSV"
               >
                 <Download className="w-4 h-4 text-teal-600 dark:text-teal-400" />
@@ -661,7 +661,7 @@ export default function AdminReportsPage() {
               <button
                 type="button"
                 onClick={() => handleExportCSV("all")}
-                className="px-3.5 py-2 text-sm font-bold rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 shadow-xs transition-colors hidden sm:flex items-center gap-2 cursor-pointer"
+                className="h-9 px-3.5 text-sm font-medium rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 transition-colors hidden sm:flex items-center gap-2 cursor-pointer"
                 title="Export complete master report with all sections"
               >
                 <Layers className="w-4 h-4 text-indigo-500" />
@@ -671,7 +671,7 @@ export default function AdminReportsPage() {
               <button
                 type="button"
                 onClick={handlePrint}
-                className="px-4 py-2 text-sm font-bold rounded-xl bg-teal-700 hover:bg-teal-800 text-white shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
+                className="h-9 px-3.5 text-sm font-semibold rounded-lg bg-[#0055a5] hover:bg-[#00478f] text-white transition-colors flex items-center gap-2 cursor-pointer"
                 title="Print all report sections as an official master PDF or physical document"
               >
                 <Printer className="w-4 h-4" />
@@ -680,7 +680,7 @@ export default function AdminReportsPage() {
             </div>
           </div>
 
-          <p className="text-sm sm:text-base text-slate-500 dark:text-zinc-400 font-medium">
+          <p className="text-sm text-slate-500 dark:text-zinc-400">
             Generate, filter, print, and export official executive property
             statements and audits.
           </p>
@@ -689,7 +689,7 @@ export default function AdminReportsPage() {
         {/* Controls Bar: Time Filter & Tabs */}
         <div className="shrink-0 px-0 py-3 border-b border-slate-200 dark:border-zinc-800 flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
           {/* Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+          <div className="flex items-center gap-5 overflow-x-auto no-scrollbar">
             {TABS.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -698,16 +698,19 @@ export default function AdminReportsPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-3.5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+                  className={`relative px-1 pb-2 text-sm font-medium transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer shrink-0 ${
                     isActive
-                      ? "bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800"
-                      : "text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-zinc-900"
+                      ? "text-[#0055a5] dark:text-blue-400"
+                      : "text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200"
                   }`}
                 >
                   <Icon
-                    className={`w-4 h-4 ${isActive ? "text-teal-600 dark:text-teal-400" : ""}`}
+                    className={`w-4 h-4 ${isActive ? "text-[#0055a5] dark:text-blue-400" : "text-slate-400 dark:text-zinc-500"}`}
                   />
                   <span>{tab.label}</span>
+                  {isActive && (
+                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#0055a5] dark:bg-blue-400" />
+                  )}
                 </button>
               );
             })}
@@ -725,7 +728,7 @@ export default function AdminReportsPage() {
                   { value: "this_year", label: "Year-to-Date" },
                   { value: "all_time", label: "All-Time History" },
                 ]}
-                className="w-full bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl px-3 py-2 text-sm font-bold text-slate-800 dark:text-zinc-200 focus:outline-none"
+                className="w-full h-9 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg px-3 text-sm font-medium text-slate-700 dark:text-zinc-200 focus:outline-none"
               />
             </div>
 
@@ -738,7 +741,7 @@ export default function AdminReportsPage() {
                   value={searchFilter}
                   onChange={(e) => setSearchFilter(e.target.value)}
                   placeholder="Search records..."
-                  className="w-full bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-500 dark:placeholder:text-zinc-400 focus:outline-none focus:ring-1 focus:ring-teal-500 font-medium"
+                  className="w-full h-9 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg pl-9 pr-3 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-500 dark:placeholder:text-zinc-400 focus:outline-none focus:ring-1 focus:ring-[#0055a5]"
                 />
                 {searchFilter && (
                   <button
@@ -769,13 +772,13 @@ export default function AdminReportsPage() {
         {/* Main Scrollable Report Content Area */}
         <div id="printable-report-area" className="space-y-6 py-5">
           {/* Printable Formal Letterhead (Visible in both PDF and screen) */}
-          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-xs report-avoid-break">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs report-avoid-break">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-zinc-800">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-teal-600 dark:text-teal-400 font-bold">
+                <span className="text-[10px] tabular-nums uppercase tracking-widest text-teal-600 dark:text-teal-400 font-semibold">
                   Official Property Audit Document
                 </span>
-                <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-0.5">
+                <h1 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white mt-0.5">
                   {reportData?.meta?.propertyName ||
                     propertyProfile.propertyName}
                 </h1>
@@ -783,7 +786,7 @@ export default function AdminReportsPage() {
                   {propertyProfile.propertyAddress} •{" "}
                   {propertyProfile.contactPhone}
                 </p>
-                <p className="text-[11px] font-mono text-slate-500 dark:text-zinc-400 font-medium">
+                <p className="text-[11px] tabular-nums text-slate-500 dark:text-zinc-400 font-medium">
                   {propertyProfile.taxId}
                 </p>
               </div>
@@ -810,51 +813,51 @@ export default function AdminReportsPage() {
             {/* Status Ribbon Summary */}
             {reportData && (
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4">
-                <div className="p-3 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-700 dark:text-emerald-400">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800">
+                  <span className="text-[10px] uppercase font-medium tracking-[0.08em] text-slate-500 dark:text-zinc-400">
                     Total Collections
                   </span>
-                  <div className="text-lg sm:text-xl font-extrabold font-mono text-emerald-800 dark:text-emerald-200 mt-0.5">
+                  <div className="text-lg font-semibold tabular-nums text-slate-900 dark:text-white mt-0.5">
                     ₱{reportData.financials.totalCollected.toLocaleString()}
                   </div>
-                  <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+                  <span className="text-[11px] text-slate-500 dark:text-zinc-400">
                     {reportData.financials.collectionRate}% efficiency
                   </span>
                 </div>
 
-                <div className="p-3 rounded-lg bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-800/40">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-blue-700 dark:text-blue-400">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800">
+                  <span className="text-[10px] uppercase font-medium tracking-[0.08em] text-slate-500 dark:text-zinc-400">
                     Occupancy Rate
                   </span>
-                  <div className="text-lg sm:text-xl font-extrabold font-mono text-blue-800 dark:text-blue-200 mt-0.5">
+                  <div className="text-lg font-semibold tabular-nums text-slate-900 dark:text-white mt-0.5">
                     {reportData.occupancy.occupancyRate}%
                   </div>
-                  <span className="text-[11px] text-blue-600 dark:text-blue-400 font-medium">
+                  <span className="text-[11px] text-slate-500 dark:text-zinc-400">
                     {reportData.occupancy.totalOccupants} /{" "}
                     {reportData.occupancy.totalCapacity} tenants
                   </span>
                 </div>
 
-                <div className="p-3 rounded-lg bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-800/40">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-amber-700 dark:text-amber-400">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800">
+                  <span className="text-[10px] uppercase font-medium tracking-[0.08em] text-slate-500 dark:text-zinc-400">
                     Overdue Receivables
                   </span>
-                  <div className="text-lg sm:text-xl font-extrabold font-mono text-amber-800 dark:text-amber-200 mt-0.5">
+                  <div className="text-lg font-semibold tabular-nums text-slate-900 dark:text-white mt-0.5">
                     ₱{reportData.overdue.totalOverdueBalance.toLocaleString()}
                   </div>
-                  <span className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                  <span className="text-[11px] text-slate-500 dark:text-zinc-400">
                     {reportData.overdue.count} delinquent bills
                   </span>
                 </div>
 
-                <div className="p-3 rounded-lg bg-purple-50/70 dark:bg-purple-950/20 border border-purple-200/60 dark:border-purple-800/40">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-purple-700 dark:text-purple-400">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800">
+                  <span className="text-[10px] uppercase font-medium tracking-[0.08em] text-slate-500 dark:text-zinc-400">
                     Maintenance Health
                   </span>
-                  <div className="text-lg sm:text-xl font-extrabold font-mono text-purple-800 dark:text-purple-200 mt-0.5">
+                  <div className="text-lg font-semibold tabular-nums text-slate-900 dark:text-white mt-0.5">
                     {reportData.maintenance.stats.resolved_count || 0} Resolved
                   </div>
-                  <span className="text-[11px] text-purple-600 dark:text-purple-400 font-medium">
+                  <span className="text-[11px] text-slate-500 dark:text-zinc-400">
                     {reportData.maintenance.stats.pending_count || 0} pending
                     tickets
                   </span>
@@ -886,14 +889,14 @@ export default function AdminReportsPage() {
                     : "hidden"
                 }`}
               >
-                <div className="flex items-center justify-between pb-2 border-b-2 border-slate-800 dark:border-zinc-700">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-zinc-800">
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-teal-600 no-print" />
-                    <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-900 dark:text-white">
+                    <h2 className="text-sm font-semibold uppercase tracking-[0.06em] text-slate-500 dark:text-zinc-400">
                       Section 1: Executive Summary & Performance Indicators
                     </h2>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-500 font-medium">
+                  <span className="text-[11px] tabular-nums text-slate-500 font-medium">
                     Part 1 of 5
                   </span>
                 </div>
@@ -901,15 +904,15 @@ export default function AdminReportsPage() {
                 {/* 2-Column Split: Revenue Composition & Occupancy Split */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                   {/* Revenue Composition */}
-                  <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-xs report-avoid-break">
+                  <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs report-avoid-break">
                     <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
                       <div className="flex items-center gap-2">
                         <Wallet className="w-4 h-4 text-emerald-600" />
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                        <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                           Revenue & Billing Breakdown
                         </h3>
                       </div>
-                      <span className="text-xs font-mono font-bold text-slate-700 dark:text-zinc-300">
+                      <span className="text-xs tabular-nums font-semibold text-slate-700 dark:text-zinc-300">
                         Total: ₱
                         {reportData.financials.totalBilled.toLocaleString()}
                       </span>
@@ -952,7 +955,7 @@ export default function AdminReportsPage() {
                               <span className="font-semibold text-slate-700 dark:text-zinc-200">
                                 {item.label}
                               </span>
-                              <span className="font-mono font-bold text-slate-900 dark:text-white">
+                              <span className="tabular-nums font-semibold text-slate-900 dark:text-white">
                                 ₱{item.amount.toLocaleString()} ({pct}%)
                               </span>
                             </div>
@@ -969,22 +972,22 @@ export default function AdminReportsPage() {
 
                     <div className="mt-5 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs text-slate-600 dark:text-zinc-300 font-medium">
                       <span>Total Collections Completed:</span>
-                      <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                      <span className="tabular-nums font-semibold text-emerald-600 dark:text-emerald-400">
                         ₱{reportData.financials.totalCollected.toLocaleString()}
                       </span>
                     </div>
                   </div>
 
                   {/* Occupancy Status Distribution */}
-                  <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-xs report-avoid-break">
+                  <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs report-avoid-break">
                     <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
                       <div className="flex items-center gap-2">
                         <Building2 className="w-4 h-4 text-blue-600" />
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                        <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                           Room Inventory & Capacity
                         </h3>
                       </div>
-                      <span className="text-xs font-mono font-bold text-slate-700 dark:text-zinc-300">
+                      <span className="text-xs tabular-nums font-semibold text-slate-700 dark:text-zinc-300">
                         {reportData.occupancy.totalRooms} Total Rooms
                       </span>
                     </div>
@@ -994,7 +997,7 @@ export default function AdminReportsPage() {
                         <span className="text-xs text-slate-600 dark:text-zinc-300 font-semibold">
                           Total Capacity
                         </span>
-                        <div className="text-lg font-bold font-mono text-slate-900 dark:text-white mt-1">
+                        <div className="text-lg font-semibold tabular-nums text-slate-900 dark:text-white mt-1">
                           {reportData.occupancy.totalCapacity} Beds
                         </div>
                       </div>
@@ -1002,7 +1005,7 @@ export default function AdminReportsPage() {
                         <span className="text-xs text-slate-600 dark:text-zinc-300 font-semibold">
                           Current Occupants
                         </span>
-                        <div className="text-lg font-bold font-mono text-slate-900 dark:text-white mt-1">
+                        <div className="text-lg font-semibold tabular-nums text-slate-900 dark:text-white mt-1">
                           {reportData.occupancy.totalOccupants} Tenants
                         </div>
                       </div>
@@ -1010,7 +1013,7 @@ export default function AdminReportsPage() {
                         <span className="text-xs text-slate-600 dark:text-zinc-300 font-semibold">
                           Fully Occupied Rooms
                         </span>
-                        <div className="text-lg font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1">
+                        <div className="text-lg font-semibold tabular-nums text-emerald-600 dark:text-emerald-400 mt-1">
                           {reportData.occupancy.occupiedRooms} Rooms
                         </div>
                       </div>
@@ -1018,7 +1021,7 @@ export default function AdminReportsPage() {
                         <span className="text-xs text-slate-600 dark:text-zinc-300 font-semibold">
                           Vacant / Available
                         </span>
-                        <div className="text-lg font-bold font-mono text-blue-600 dark:text-blue-400 mt-1">
+                        <div className="text-lg font-semibold tabular-nums text-blue-600 dark:text-blue-400 mt-1">
                           {reportData.occupancy.availableRooms} Rooms
                         </div>
                       </div>
@@ -1026,7 +1029,7 @@ export default function AdminReportsPage() {
 
                     <div className="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs text-slate-600 dark:text-zinc-300 font-medium">
                       <span>Rooms in Maintenance:</span>
-                      <span className="font-mono font-bold text-amber-600">
+                      <span className="tabular-nums font-semibold text-amber-600">
                         {reportData.occupancy.maintenanceRooms} Units
                       </span>
                     </div>
@@ -1034,11 +1037,11 @@ export default function AdminReportsPage() {
                 </div>
 
                 {/* Overdue Delinquency High-Priority Highlight */}
-                <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-xs report-avoid-break">
+                <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs report-avoid-break">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
                     <div className="flex items-center gap-2">
                       <ShieldAlert className="w-4 h-4 text-rose-600" />
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                         Delinquency Attention Summary
                       </h3>
                     </div>
@@ -1089,7 +1092,7 @@ export default function AdminReportsPage() {
                                 <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">
                                   {acc.tenant_name}
                                 </td>
-                                <td className="py-2.5 px-3 font-mono text-slate-800 dark:text-zinc-200 font-medium">
+                                <td className="py-2.5 px-3 tabular-nums text-slate-800 dark:text-zinc-200 font-medium">
                                   {acc.room_number || "-"}
                                 </td>
                                 <td className="py-2.5 px-3 text-slate-600 dark:text-zinc-300 font-medium">
@@ -1103,11 +1106,11 @@ export default function AdminReportsPage() {
                                     : "-"}
                                 </td>
                                 <td className="py-2.5 px-3">
-                                  <span className="inline-block text-[10px] font-bold text-rose-600 dark:text-rose-400">
+                                  <span className="inline-block text-[10px] font-semibold text-rose-600 dark:text-rose-400">
                                     {acc.days_overdue} days late
                                   </span>
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono font-bold text-rose-600 dark:text-rose-400">
+                                <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-rose-600 dark:text-rose-400">
                                   ₱{Number(acc.balance).toLocaleString()}
                                 </td>
                               </tr>
@@ -1129,15 +1132,15 @@ export default function AdminReportsPage() {
                     : "hidden"
                 }`}
               >
-                <div className="flex items-center justify-between pb-2 border-b-2 border-slate-800 dark:border-zinc-700">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-zinc-800">
                   <div className="flex items-center gap-2">
                     <DollarSign className="w-4 h-4 text-emerald-600 no-print" />
-                    <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-900 dark:text-white">
+                    <h2 className="text-sm font-semibold uppercase tracking-[0.06em] text-slate-500 dark:text-zinc-400">
                       Section 2: Financial Statements & Payment Transaction
                       Ledger
                     </h2>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-500 font-medium">
+                  <span className="text-[11px] tabular-nums text-slate-500 font-medium">
                     Part 2 of 5
                   </span>
                 </div>
@@ -1147,12 +1150,12 @@ export default function AdminReportsPage() {
                   {reportData.financials.methodBreakdown.map((m, idx) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-xs"
+                      className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-2xs"
                     >
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-slate-600 dark:text-zinc-300">
+                      <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-600 dark:text-zinc-300">
                         {m.method}
                       </span>
-                      <div className="text-lg font-bold font-mono text-slate-900 dark:text-white mt-1">
+                      <div className="text-lg font-semibold tabular-nums text-slate-900 dark:text-white mt-1">
                         ₱{Number(m.total).toLocaleString()}
                       </div>
                       <span className="text-[11px] text-slate-600 dark:text-zinc-300 font-medium">
@@ -1163,10 +1166,10 @@ export default function AdminReportsPage() {
                 </div>
 
                 {/* Payments Ledger Table */}
-                <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-xs">
+                <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                         Transaction Payment Ledger
                       </h3>
                       <p className="text-xs text-slate-600 dark:text-zinc-300 font-medium">
@@ -1175,10 +1178,10 @@ export default function AdminReportsPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] uppercase font-bold text-emerald-600 block">
+                      <span className="text-[10px] uppercase font-semibold text-emerald-600 block">
                         Total Ledger Revenue
                       </span>
-                      <span className="text-sm font-extrabold font-mono text-emerald-700 dark:text-emerald-400">
+                      <span className="text-sm font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
                         ₱{reportData.financials.totalCollected.toLocaleString()}
                       </span>
                     </div>
@@ -1221,7 +1224,7 @@ export default function AdminReportsPage() {
                               key={p.id}
                               className="hover:bg-slate-50/50 dark:hover:bg-zinc-800/30"
                             >
-                              <td className="py-2.5 px-3 font-mono font-medium text-slate-700 dark:text-zinc-300">
+                              <td className="py-2.5 px-3 tabular-nums font-medium text-slate-700 dark:text-zinc-300">
                                 {p.reference_number || `REF-${p.id}`}
                               </td>
                               <td className="py-2.5 px-3 text-slate-600 dark:text-zinc-300 font-medium">
@@ -1234,7 +1237,7 @@ export default function AdminReportsPage() {
                               <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">
                                 {p.tenant_name}
                               </td>
-                              <td className="py-2.5 px-3 font-mono text-slate-800 dark:text-zinc-200 font-medium">
+                              <td className="py-2.5 px-3 tabular-nums text-slate-800 dark:text-zinc-200 font-medium">
                                 {p.room_number || "-"}
                               </td>
                               <td className="py-2.5 px-3 text-slate-600 dark:text-zinc-300 font-medium">
@@ -1245,11 +1248,11 @@ export default function AdminReportsPage() {
                                   {p.payment_method || "Cash"}
                                 </span>
                               </td>
-                              <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                              <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-emerald-600 dark:text-emerald-400">
                                 ₱{Number(p.amount_paid).toLocaleString()}
                               </td>
                               <td className="py-2.5 px-3">
-                                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
                                   <CheckCircle2 className="w-3 h-3" />
                                   {p.status || "Completed"}
                                 </span>
@@ -1273,22 +1276,22 @@ export default function AdminReportsPage() {
                     : "hidden"
                 }`}
               >
-                <div className="flex items-center justify-between pb-2 border-b-2 border-slate-800 dark:border-zinc-700">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-zinc-800">
                   <div className="flex items-center gap-2">
                     <Building2 className="w-4 h-4 text-blue-600 no-print" />
-                    <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-900 dark:text-white">
+                    <h2 className="text-sm font-semibold uppercase tracking-[0.06em] text-slate-500 dark:text-zinc-400">
                       Section 3: Rent Roll & Room Inventory Directory
                     </h2>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-500 font-medium">
+                  <span className="text-[11px] tabular-nums text-slate-500 font-medium">
                     Part 3 of 5
                   </span>
                 </div>
 
-                <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-xs">
+                <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                         Rent Roll & Census
                       </h3>
                       <p className="text-xs text-slate-600 dark:text-zinc-300 font-medium">
@@ -1297,10 +1300,10 @@ export default function AdminReportsPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] uppercase font-bold text-blue-600 block">
+                      <span className="text-[10px] uppercase font-semibold text-blue-600 block">
                         Occupancy Census
                       </span>
-                      <span className="text-sm font-extrabold font-mono text-blue-700 dark:text-blue-400">
+                      <span className="text-sm font-semibold tabular-nums text-blue-700 dark:text-blue-400">
                         {reportData.occupancy.totalOccupants} /{" "}
                         {reportData.occupancy.totalCapacity} Beds (
                         {reportData.occupancy.occupancyRate}%)
@@ -1345,21 +1348,21 @@ export default function AdminReportsPage() {
                                 key={r.id}
                                 className="hover:bg-slate-50/50 dark:hover:bg-zinc-800/30"
                               >
-                                <td className="py-2.5 px-3 font-mono font-bold text-slate-900 dark:text-white">
+                                <td className="py-2.5 px-3 tabular-nums font-semibold text-slate-900 dark:text-white">
                                   {r.room_number}
                                 </td>
                                 <td className="py-2.5 px-3 text-slate-700 dark:text-zinc-200 font-medium">
                                   {r.rental_type} {r.gender ? `• ${r.gender}` : ""}
                                 </td>
-                                <td className="py-2.5 px-3 font-mono text-slate-600 dark:text-zinc-300 font-medium">
+                                <td className="py-2.5 px-3 tabular-nums text-slate-600 dark:text-zinc-300 font-medium">
                                   Floor {r.floor}
                                 </td>
-                                <td className="py-2.5 px-3 font-mono text-slate-700 dark:text-zinc-200 font-medium">
+                                <td className="py-2.5 px-3 tabular-nums text-slate-700 dark:text-zinc-200 font-medium">
                                   {r.current_occupants} / {r.capacity} beds
                                 </td>
                                 <td className="py-2.5 px-3">
                                   <span
-                                    className={`inline-block text-[10px] font-bold ${
+                                    className={`inline-block text-[10px] font-semibold ${
                                       r.status === "Maintenance"
                                         ? "text-amber-600 dark:text-amber-400"
                                         : isFull
@@ -1381,7 +1384,7 @@ export default function AdminReportsPage() {
                                 <td className="py-2.5 px-3 text-slate-700 dark:text-zinc-300 font-medium">
                                   {r.occupants_list || "Vacant"}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-900 dark:text-white">
+                                <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">
                                   ₱{Number(r.price).toLocaleString()}
                                 </td>
                               </tr>
@@ -1404,22 +1407,22 @@ export default function AdminReportsPage() {
                     : "hidden"
                 }`}
               >
-                <div className="flex items-center justify-between pb-2 border-b-2 border-slate-800 dark:border-zinc-700">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-zinc-800">
                   <div className="flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-rose-600 no-print" />
-                    <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-900 dark:text-white">
+                    <h2 className="text-sm font-semibold uppercase tracking-[0.06em] text-slate-500 dark:text-zinc-400">
                       Section 4: Delinquent & Overdue Accounts Schedule
                     </h2>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-500 font-medium">
+                  <span className="text-[11px] tabular-nums text-slate-500 font-medium">
                     Part 4 of 5
                   </span>
                 </div>
 
-                <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-xs">
+                <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                         Delinquent / Overdue Accounts Schedule
                       </h3>
                       <p className="text-xs text-slate-600 dark:text-zinc-300 font-medium">
@@ -1428,10 +1431,10 @@ export default function AdminReportsPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] uppercase font-bold text-rose-500 block">
+                      <span className="text-[10px] uppercase font-semibold text-rose-500 block">
                         Total Overdue Receivables
                       </span>
-                      <span className="text-base font-extrabold font-mono text-rose-600 dark:text-rose-400">
+                      <span className="text-base font-semibold tabular-nums text-rose-600 dark:text-rose-400">
                         ₱
                         {reportData.overdue.totalOverdueBalance.toLocaleString()}
                       </span>
@@ -1484,10 +1487,10 @@ export default function AdminReportsPage() {
                               <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">
                                 {acc.tenant_name}
                               </td>
-                              <td className="py-2.5 px-3 font-mono text-slate-800 dark:text-zinc-200 font-medium">
+                              <td className="py-2.5 px-3 tabular-nums text-slate-800 dark:text-zinc-200 font-medium">
                                 {acc.room_number || "-"}
                               </td>
-                              <td className="py-2.5 px-3 font-mono text-slate-600 dark:text-zinc-300 font-medium">
+                              <td className="py-2.5 px-3 tabular-nums text-slate-600 dark:text-zinc-300 font-medium">
                                 {formatPhoneNumber(acc.phone, "-")}
                               </td>
                               <td className="py-2.5 px-3 text-slate-700 dark:text-zinc-300 font-medium">
@@ -1499,17 +1502,17 @@ export default function AdminReportsPage() {
                                   : "-"}
                               </td>
                               <td className="py-2.5 px-3">
-                                <span className="inline-block text-[10px] font-bold text-rose-600 dark:text-rose-400">
+                                <span className="inline-block text-[10px] font-semibold text-rose-600 dark:text-rose-400">
                                   {acc.days_overdue} days
                                 </span>
                               </td>
-                              <td className="py-2.5 px-3 text-right font-mono text-slate-700 dark:text-zinc-300 font-medium">
+                              <td className="py-2.5 px-3 text-right tabular-nums text-slate-700 dark:text-zinc-300 font-medium">
                                 ₱{Number(acc.total_amount).toLocaleString()}
                               </td>
-                              <td className="py-2.5 px-3 text-right font-mono text-emerald-600 dark:text-emerald-400">
+                              <td className="py-2.5 px-3 text-right tabular-nums text-emerald-600 dark:text-emerald-400">
                                 ₱{Number(acc.amount_paid).toLocaleString()}
                               </td>
-                              <td className="py-2.5 px-3 text-right font-mono font-bold text-rose-600 dark:text-rose-400">
+                              <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-rose-600 dark:text-rose-400">
                                 ₱{Number(acc.balance).toLocaleString()}
                               </td>
                             </tr>
@@ -1531,59 +1534,59 @@ export default function AdminReportsPage() {
                     : "hidden"
                 }`}
               >
-                <div className="flex items-center justify-between pb-2 border-b-2 border-slate-800 dark:border-zinc-700">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-zinc-800">
                   <div className="flex items-center gap-2">
                     <Wrench className="w-4 h-4 text-purple-600 no-print" />
-                    <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-900 dark:text-white">
+                    <h2 className="text-sm font-semibold uppercase tracking-[0.06em] text-slate-500 dark:text-zinc-400">
                       Section 5: Maintenance Health & Work Orders Audit
                     </h2>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-500 font-medium">
+                  <span className="text-[11px] tabular-nums text-slate-500 font-medium">
                     Part 5 of 5
                   </span>
                 </div>
 
                 {/* Stats row */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 report-avoid-break">
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-xs">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-slate-600 dark:text-zinc-300">
+                  <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-2xs">
+                    <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-600 dark:text-zinc-300">
                       Total Requests
                     </span>
-                    <div className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-1">
+                    <div className="text-xl font-semibold tabular-nums text-slate-900 dark:text-white mt-1">
                       {reportData.maintenance.stats.total || 0}
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-xs">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-600">
+                  <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-2xs">
+                    <span className="text-[10px] uppercase font-semibold tracking-wider text-emerald-600">
                       Resolved
                     </span>
-                    <div className="text-xl font-bold font-mono text-emerald-600 mt-1">
+                    <div className="text-xl font-semibold tabular-nums text-emerald-600 mt-1">
                       {reportData.maintenance.stats.resolved_count || 0}
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-xs">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-blue-600">
+                  <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-2xs">
+                    <span className="text-[10px] uppercase font-semibold tracking-wider text-blue-600">
                       In Progress
                     </span>
-                    <div className="text-xl font-bold font-mono text-blue-600 mt-1">
+                    <div className="text-xl font-semibold tabular-nums text-blue-600 mt-1">
                       {reportData.maintenance.stats.in_progress_count || 0}
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-xs">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-amber-600">
+                  <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-2xs">
+                    <span className="text-[10px] uppercase font-semibold tracking-wider text-amber-600">
                       Pending Action
                     </span>
-                    <div className="text-xl font-bold font-mono text-amber-600 mt-1">
+                    <div className="text-xl font-semibold tabular-nums text-amber-600 mt-1">
                       {reportData.maintenance.stats.pending_count || 0}
                     </div>
                   </div>
                 </div>
 
                 {/* Tickets Table */}
-                <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-xs">
+                <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                         Maintenance Work Order Ledger
                       </h3>
                       <p className="text-xs text-slate-600 dark:text-zinc-300 font-medium">
@@ -1634,7 +1637,7 @@ export default function AdminReportsPage() {
                               key={t.id}
                               className="hover:bg-slate-50/50 dark:hover:bg-zinc-800/30"
                             >
-                              <td className="py-2.5 px-3 font-mono font-medium text-slate-700 dark:text-zinc-300">
+                              <td className="py-2.5 px-3 tabular-nums font-medium text-slate-700 dark:text-zinc-300">
                                 {t.request_number || `REQ-${t.id}`}
                               </td>
                               <td className="py-2.5 px-3 text-slate-600 dark:text-zinc-300 font-medium">
@@ -1645,7 +1648,7 @@ export default function AdminReportsPage() {
                               <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">
                                 {t.tenant_name || "-"}
                               </td>
-                              <td className="py-2.5 px-3 font-mono text-slate-800 dark:text-zinc-200 font-medium">
+                              <td className="py-2.5 px-3 tabular-nums text-slate-800 dark:text-zinc-200 font-medium">
                                 {t.room_number || "-"}
                               </td>
                               <td className="py-2.5 px-3 text-slate-700 dark:text-zinc-200 font-medium">
@@ -1653,7 +1656,7 @@ export default function AdminReportsPage() {
                               </td>
                               <td className="py-2.5 px-3">
                                 <span
-                                  className={`inline-block text-[10px] font-bold ${
+                                  className={`inline-block text-[10px] font-semibold ${
                                     t.priority === "Urgent"
                                       ? "text-rose-600 dark:text-rose-400"
                                       : t.priority === "High"
@@ -1672,7 +1675,7 @@ export default function AdminReportsPage() {
                               </td>
                               <td className="py-2.5 px-3">
                                 <span
-                                  className={`inline-block text-[10px] font-bold ${
+                                  className={`inline-block text-[10px] font-semibold ${
                                     t.status === "Resolved"
                                       ? "text-emerald-600 dark:text-emerald-400"
                                       : t.status === "In Progress"
@@ -1700,7 +1703,7 @@ export default function AdminReportsPage() {
                   <div className="max-w-md">
                     <div className="flex items-center gap-2 mb-1">
                       <FileCheck className="w-4 h-4 text-teal-600 no-print" />
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
                         Certified System Audit Statement
                       </h4>
                     </div>
@@ -1719,7 +1722,7 @@ export default function AdminReportsPage() {
 
                   <div className="flex items-center gap-10 pt-4 sm:pt-0">
                     <div className="text-center min-w-[140px]">
-                      <div className="border-b border-slate-400 dark:border-zinc-600 pb-1 mb-1.5 font-mono text-xs font-bold text-slate-900 dark:text-zinc-100">
+                      <div className="border-b border-slate-400 dark:border-zinc-600 pb-1 mb-1.5 tabular-nums text-xs font-semibold text-slate-900 dark:text-zinc-100">
                         {reportData?.meta?.generatedBy || "Administrator"}
                       </div>
                       <span className="text-[10px] text-slate-500 dark:text-zinc-400 uppercase tracking-wider font-semibold block">
@@ -1728,7 +1731,7 @@ export default function AdminReportsPage() {
                     </div>
 
                     <div className="text-center min-w-[140px]">
-                      <div className="border-b border-slate-400 dark:border-zinc-600 pb-1 mb-1.5 font-mono text-xs font-bold text-slate-900 dark:text-zinc-100">
+                      <div className="border-b border-slate-400 dark:border-zinc-600 pb-1 mb-1.5 tabular-nums text-xs font-semibold text-slate-900 dark:text-zinc-100">
                         {propertyProfile.landlordName || "Property Manager"}
                       </div>
                       <span className="text-[10px] text-slate-500 dark:text-zinc-400 uppercase tracking-wider font-semibold block">
