@@ -460,11 +460,11 @@ export default function AdminProfilePage() {
   if (isLoading) {
     return (
       <div className="max-w-6xl mx-auto space-y-6 pb-16 animate-pulse">
-        <div className="h-20 bg-slate-200 dark:bg-zinc-800 rounded-2xl w-full" />
-        <div className="h-64 bg-slate-200 dark:bg-zinc-800 rounded-3xl w-full" />
+        <div className="h-20 bg-slate-200 dark:bg-zinc-800 rounded-xl w-full" />
+        <div className="h-64 bg-slate-200 dark:bg-zinc-800 rounded-xl w-full" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="h-80 bg-slate-200 dark:bg-zinc-800 rounded-2xl" />
-          <div className="md:col-span-2 h-80 bg-slate-200 dark:bg-zinc-800 rounded-2xl" />
+          <div className="h-80 bg-slate-200 dark:bg-zinc-800 rounded-xl" />
+          <div className="md:col-span-2 h-80 bg-slate-200 dark:bg-zinc-800 rounded-xl" />
         </div>
       </div>
     );
@@ -476,15 +476,15 @@ export default function AdminProfilePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
               My Profile
             </h1>
-            <span className="inline-flex items-center gap-1 text-xs font-black text-blue-600 dark:text-blue-400">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
               <ShieldCheck className="w-3.5 h-3.5" />
               SUPER ADMIN
             </span>
           </div>
-          <p className="text-sm font-medium text-slate-500 dark:text-zinc-400 mt-1">
+          <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
             Executive dossier, master privileges, operational profile, and security credentials.
           </p>
         </div>
@@ -494,7 +494,7 @@ export default function AdminProfilePage() {
             <button
               type="button"
               onClick={handleStartEditing}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl shadow-sm transition-all"
+              className="inline-flex items-center gap-2 h-9 px-3.5 bg-[#0055a5] hover:bg-[#00478f] text-white text-sm font-semibold rounded-lg transition-colors"
             >
               <Pencil className="w-4 h-4" />
               Edit Profile
@@ -505,7 +505,7 @@ export default function AdminProfilePage() {
                 type="button"
                 onClick={handleCancelEditing}
                 disabled={isSaving}
-                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 text-sm font-bold rounded-xl transition-colors"
+                className="inline-flex items-center gap-2 h-9 px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 text-sm font-medium rounded-lg transition-colors"
               >
                 Cancel
               </button>
@@ -513,7 +513,7 @@ export default function AdminProfilePage() {
                 type="button"
                 onClick={handleSaveProfile}
                 disabled={isSaving}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-sm transition-all"
+                className="inline-flex items-center gap-2 h-9 px-3.5 bg-[#0055a5] hover:bg-[#00478f] text-white text-sm font-semibold rounded-lg transition-colors"
               >
                 {isSaving ? (
                   <>
@@ -533,22 +533,15 @@ export default function AdminProfilePage() {
       </div>
 
       {/* 2. THE EXECUTIVE IDENTITY HERO BANNER */}
-      <div className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-3xl shadow-sm overflow-hidden relative">
-        {/* Decorative Modern Mesh Cover Gradient */}
-        <div className="h-36 sm:h-44 w-full relative bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-900 overflow-hidden">
-          <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]" />
-          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none" />
-        </div>
-
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl shadow-2xs overflow-hidden relative">
         {/* Profile Identity Bar */}
-        <div className="px-6 sm:px-8 pb-6 relative z-10">
+        <div className="p-5 sm:p-6 relative z-10">
           <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-6">
             {/* Avatar & Core Metadata */}
             <div className="flex flex-col sm:flex-row items-center sm:items-center gap-6 text-center sm:text-left">
               {/* Protruding Avatar */}
-              <div className="relative group shrink-0 -mt-14 sm:-mt-16">
-                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl border-4 border-white dark:border-zinc-900 bg-slate-100 dark:bg-zinc-800 shadow-xl overflow-hidden flex items-center justify-center relative">
+              <div className="relative group shrink-0">
+                <div className="w-24 h-24 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 overflow-hidden flex items-center justify-center relative">
                   {profile.avatar ? (
                     <img
                       src={profile.avatar}
@@ -570,7 +563,7 @@ export default function AdminProfilePage() {
                 <button
                   type="button"
                   onClick={() => setIsAvatarModalOpen(true)}
-                  className="absolute bottom-1 right-1 p-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-md transition-transform active:scale-95 border-2 border-white dark:border-zinc-900"
+                  className="absolute -bottom-1 -right-1 p-1.5 rounded-lg bg-[#0055a5] hover:bg-[#00478f] text-white transition-colors border-2 border-white dark:border-zinc-900"
                   title="Change Avatar"
                 >
                   <Camera className="w-4 h-4" />
@@ -580,27 +573,27 @@ export default function AdminProfilePage() {
               {/* Title & Metadata - Placed on the white card background for clear contrast and visibility */}
               <div className="pt-2 sm:pt-4 space-y-2 pb-1">
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+                  <h2 className="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
                     {profile.name || "Administrator"}
                   </h2>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80 shadow-2xs">
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     Verified System Admin
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-zinc-400 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                <p className="text-xs text-slate-500 dark:text-zinc-400 flex flex-wrap items-center justify-center sm:justify-start gap-3">
                   <span className="flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                    <Mail className="w-3.5 h-3.5 text-slate-400" />
                     {profile.email}
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                    <Phone className="w-3.5 h-3.5 text-slate-400" />
                     {profile.phone}
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400" />
+                    <MapPin className="w-3.5 h-3.5 text-slate-400" />
                     Dapitan City, Zamboanga Del Norte
                   </span>
                 </p>
@@ -609,27 +602,27 @@ export default function AdminProfilePage() {
 
             {/* Quick KPI Stat Chips */}
             <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full md:w-auto shrink-0 pt-2 md:pt-4 border-t md:border-t-0 border-slate-100 dark:border-zinc-800">
-              <div className="bg-slate-50 dark:bg-zinc-800/70 border border-slate-200/80 dark:border-zinc-700/60 rounded-2xl px-4 py-2.5 text-center min-w-[85px]">
-                <span className="text-[10px] sm:text-xs font-bold text-slate-400 dark:text-zinc-400 uppercase tracking-wider block">
+              <div className="bg-slate-50 dark:bg-zinc-800/70 border border-slate-200/80 dark:border-zinc-700/60 rounded-xl px-4 py-2.5 text-center min-w-[85px]">
+                <span className="text-[10px] sm:text-xs font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] block">
                   Rooms
                 </span>
-                <span className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+                <span className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
                   {profile.stats?.totalRooms ?? 10}
                 </span>
               </div>
-              <div className="bg-slate-50 dark:bg-zinc-800/70 border border-slate-200/80 dark:border-zinc-700/60 rounded-2xl px-4 py-2.5 text-center min-w-[85px]">
-                <span className="text-[10px] sm:text-xs font-bold text-slate-400 dark:text-zinc-400 uppercase tracking-wider block">
+              <div className="bg-slate-50 dark:bg-zinc-800/70 border border-slate-200/80 dark:border-zinc-700/60 rounded-xl px-4 py-2.5 text-center min-w-[85px]">
+                <span className="text-[10px] sm:text-xs font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] block">
                   Tenants
                 </span>
-                <span className="text-lg sm:text-xl font-black text-blue-600 dark:text-blue-400">
+                <span className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
                   {profile.stats?.activeTenants ?? 5}
                 </span>
               </div>
-              <div className="bg-slate-50 dark:bg-zinc-800/70 border border-slate-200/80 dark:border-zinc-700/60 rounded-2xl px-4 py-2.5 text-center min-w-[85px]">
-                <span className="text-[10px] sm:text-xs font-bold text-slate-400 dark:text-zinc-400 uppercase tracking-wider block">
+              <div className="bg-slate-50 dark:bg-zinc-800/70 border border-slate-200/80 dark:border-zinc-700/60 rounded-xl px-4 py-2.5 text-center min-w-[85px]">
+                <span className="text-[10px] sm:text-xs font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] block">
                   Request
                 </span>
-                <span className="text-lg sm:text-xl font-black text-amber-600 dark:text-amber-400">
+                <span className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
                   {profile.stats?.totalRequests ?? profile.stats?.activeMaintenance ?? 0}
                 </span>
               </div>
@@ -639,14 +632,14 @@ export default function AdminProfilePage() {
       </div>
 
       {/* 3. INTERACTIVE SECTION TABS */}
-      <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 rounded-2xl overflow-x-auto">
+      <div className="flex items-center gap-5 overflow-x-auto no-scrollbar border-b border-slate-200 dark:border-zinc-800">
         <button
           type="button"
           onClick={() => setActiveTab("dossier")}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all ${
+          className={`relative flex items-center gap-2 pb-2.5 -mb-px border-b-2 border-transparent text-sm font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
             activeTab === "dossier"
-              ? "bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 shadow-xs"
-              : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+              ? "text-[#0055a5] dark:text-blue-400 border-[#0055a5] dark:border-blue-400"
+              : "text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200"
           }`}
         >
           <User className="w-4 h-4" />
@@ -656,10 +649,10 @@ export default function AdminProfilePage() {
         <button
           type="button"
           onClick={() => setActiveTab("security")}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all ${
+          className={`relative flex items-center gap-2 pb-2.5 -mb-px border-b-2 border-transparent text-sm font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
             activeTab === "security"
-              ? "bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 shadow-xs"
-              : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+              ? "text-[#0055a5] dark:text-blue-400 border-[#0055a5] dark:border-blue-400"
+              : "text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200"
           }`}
         >
           <Lock className="w-4 h-4" />
@@ -669,10 +662,10 @@ export default function AdminProfilePage() {
         <button
           type="button"
           onClick={() => setActiveTab("privileges")}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all ${
+          className={`relative flex items-center gap-2 pb-2.5 -mb-px border-b-2 border-transparent text-sm font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
             activeTab === "privileges"
-              ? "bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 shadow-xs"
-              : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+              ? "text-[#0055a5] dark:text-blue-400 border-[#0055a5] dark:border-blue-400"
+              : "text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200"
           }`}
         >
           <Shield className="w-4 h-4" />
@@ -682,10 +675,10 @@ export default function AdminProfilePage() {
         <button
           type="button"
           onClick={() => setActiveTab("property")}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all ${
+          className={`relative flex items-center gap-2 pb-2.5 -mb-px border-b-2 border-transparent text-sm font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
             activeTab === "property"
-              ? "bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 shadow-xs"
-              : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+              ? "text-[#0055a5] dark:text-blue-400 border-[#0055a5] dark:border-blue-400"
+              : "text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200"
           }`}
         >
           <Building2 className="w-4 h-4" />
@@ -699,25 +692,25 @@ export default function AdminProfilePage() {
       {activeTab === "dossier" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main Dossier Card (Span 2) */}
-          <div className="lg:col-span-2 bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-sm">
-            <div className="flex items-center justify-between pb-5 border-b border-slate-100 dark:border-zinc-800 mb-6">
+          <div className="lg:col-span-2 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 sm:p-6 shadow-2xs">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-zinc-800 mb-5">
               <div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-sm font-medium text-slate-900 dark:text-white tracking-tight">
                   Personal & Professional Details
                 </h3>
-                <p className="text-xs font-semibold text-slate-400 dark:text-zinc-400">
+                <p className="text-xs text-slate-500 dark:text-zinc-400">
                   Master administrative contact and official identification records.
                 </p>
               </div>
               {isEditing ? (
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+                <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200/70 dark:border-amber-900/50">
                   Editing Mode
                 </span>
               ) : (
                 <button
                   type="button"
                   onClick={handleStartEditing}
-                  className="text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 inline-flex items-center gap-1"
+                  className="text-xs font-medium text-[#0055a5] hover:text-[#00478f] dark:text-blue-400 inline-flex items-center gap-1"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                   Modify Details
@@ -729,7 +722,7 @@ export default function AdminProfilePage() {
               <form onSubmit={handleSaveProfile} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider mb-2">
+                    <label className="block text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] mb-1.5">
                       Full Legal Name
                     </label>
                     <div className="relative">
@@ -739,13 +732,13 @@ export default function AdminProfilePage() {
                         value={editForm.name}
                         onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
                         required
-                        className="w-full h-11 pl-10 pr-4 bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 rounded-xl text-sm font-semibold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                        className="w-full h-9 pl-9 pr-3 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 rounded-lg text-sm text-slate-900 dark:text-white focus:ring-1 focus:ring-[#0055a5] focus:border-[#0055a5] outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider mb-2">
+                    <label className="block text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] mb-1.5">
                       Administrative Email
                     </label>
                     <div className="relative">
@@ -755,7 +748,7 @@ export default function AdminProfilePage() {
                         value={editForm.email}
                         onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
                         required
-                        className="w-full h-11 pl-10 pr-4 bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 rounded-xl text-sm font-semibold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                        className="w-full h-9 pl-9 pr-3 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 rounded-lg text-sm text-slate-900 dark:text-white focus:ring-1 focus:ring-[#0055a5] focus:border-[#0055a5] outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -763,7 +756,7 @@ export default function AdminProfilePage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider mb-2">
+                    <label className="block text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] mb-1.5">
                       Direct Mobile Number
                     </label>
                     <div className="relative">
@@ -775,19 +768,19 @@ export default function AdminProfilePage() {
                           setEditForm({ ...editForm, phone: formatPhoneInput(e.target.value) })
                         }
                         placeholder="+63 999 123 7654"
-                        className="w-full h-11 pl-10 pr-4 bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 rounded-xl text-sm font-mono font-semibold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                        className="w-full h-9 pl-9 pr-3 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 rounded-lg text-sm tabular-nums text-slate-900 dark:text-white focus:ring-1 focus:ring-[#0055a5] focus:border-[#0055a5] outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider mb-2">
+                    <label className="block text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] mb-1.5">
                       Gender / Identification
                     </label>
                     <select
                       value={editForm.gender}
                       onChange={(e) => setEditForm({ ...editForm, gender: e.target.value })}
-                      className="w-full h-11 px-4 bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 rounded-xl text-sm font-semibold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                      className="w-full h-9 px-3 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 rounded-lg text-sm text-slate-900 dark:text-white focus:ring-1 focus:ring-[#0055a5] focus:border-[#0055a5] outline-none transition-colors"
                     >
                       <option value="Male">Male</option>
                       <option value="Female">Female</option>
@@ -798,7 +791,7 @@ export default function AdminProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] mb-1.5">
                     Official Headquarters Address
                   </label>
                   <div className="relative">
@@ -807,24 +800,24 @@ export default function AdminProfilePage() {
                       rows={3}
                       value={editForm.address}
                       onChange={(e) => setEditForm({ ...editForm, address: e.target.value })}
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 rounded-xl text-sm font-semibold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all resize-none"
+                      className="w-full pl-9 pr-3 py-2 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 rounded-lg text-sm text-slate-900 dark:text-white focus:ring-1 focus:ring-[#0055a5] focus:border-[#0055a5] outline-none transition-colors resize-none"
                     />
                   </div>
                 </div>
 
-                <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100 dark:border-zinc-800">
+                <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-zinc-800">
                   <button
                     type="button"
                     onClick={handleCancelEditing}
                     disabled={isSaving}
-                    className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 text-sm font-bold rounded-xl transition-colors"
+                    className="h-9 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 text-sm font-medium rounded-lg transition-colors"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isSaving}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-sm transition-all"
+                    className="inline-flex items-center gap-2 h-9 px-4 bg-[#0055a5] hover:bg-[#00478f] text-white text-sm font-semibold rounded-lg transition-colors"
                   >
                     {isSaving ? "Saving..." : "Save Changes"}
                   </button>
@@ -832,47 +825,47 @@ export default function AdminProfilePage() {
               </form>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-100 dark:border-zinc-800 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
+                <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 space-y-1">
+                  <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] block">
                     Full Legal Name
                   </span>
-                  <p className="text-base font-black text-slate-900 dark:text-white">
+                  <p className="text-sm font-medium text-slate-900 dark:text-white">
                     {profile.name}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-100 dark:border-zinc-800 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
+                <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 space-y-1">
+                  <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] block">
                     Official Administrative Email
                   </span>
-                  <p className="text-base font-bold text-blue-600 dark:text-blue-400 break-all">
+                  <p className="text-sm font-medium text-slate-900 dark:text-white break-all">
                     {profile.email}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-100 dark:border-zinc-800 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
+                <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 space-y-1">
+                  <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] block">
                     Contact Phone Number
                   </span>
-                  <p className="text-base font-mono font-bold text-slate-800 dark:text-zinc-100">
+                  <p className="text-sm font-medium tabular-nums text-slate-900 dark:text-white">
                     {profile.phone}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-100 dark:border-zinc-800 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
+                <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 space-y-1">
+                  <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] block">
                     Gender Identity
                   </span>
-                  <p className="text-base font-bold text-slate-800 dark:text-zinc-100">
+                  <p className="text-sm font-medium text-slate-900 dark:text-white">
                     {profile.gender || "Not Specified"}
                   </p>
                 </div>
 
-                <div className="sm:col-span-2 p-4 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-100 dark:border-zinc-800 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
+                <div className="sm:col-span-2 p-3.5 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 space-y-1">
+                  <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] block">
                     Headquarters / Office Address
                   </span>
-                  <p className="text-sm font-semibold text-slate-700 dark:text-zinc-300">
+                  <p className="text-sm text-slate-600 dark:text-zinc-300">
                     {profile.address}
                   </p>
                 </div>
@@ -882,23 +875,23 @@ export default function AdminProfilePage() {
 
           {/* Right Column: Account Dossier Metadata */}
           <div className="space-y-6">
-            <div className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-3xl p-6 shadow-sm space-y-4">
-              <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">
+            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs space-y-3.5">
+              <h4 className="text-xs font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em]">
                 System Account Registry
               </h4>
 
               <div className="space-y-3 text-xs">
                 <div className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-zinc-800">
-                  <span className="text-slate-500 dark:text-zinc-400 font-semibold">Account Tier</span>
-                  <span className="font-bold text-blue-600 dark:text-blue-400">Master Level 1</span>
+                  <span className="text-slate-500 dark:text-zinc-400">Account Tier</span>
+                  <span className="font-medium text-slate-700 dark:text-zinc-200">Master Level 1</span>
                 </div>
                 <div className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-zinc-800">
-                  <span className="text-slate-500 dark:text-zinc-400 font-semibold">Role Designation</span>
-                  <span className="font-bold text-slate-800 dark:text-zinc-200">System Administrator</span>
+                  <span className="text-slate-500 dark:text-zinc-400">Role Designation</span>
+                  <span className="font-medium text-slate-900 dark:text-white">System Administrator</span>
                 </div>
                 <div className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-zinc-800">
-                  <span className="text-slate-500 dark:text-zinc-400 font-semibold">Registration Date</span>
-                  <span className="font-mono font-bold text-slate-800 dark:text-zinc-200">
+                  <span className="text-slate-500 dark:text-zinc-400">Registration Date</span>
+                  <span className="tabular-nums font-medium text-slate-900 dark:text-white">
                     {new Date(profile.created_at).toLocaleDateString("en-US", {
                       year: "numeric",
                       month: "short",
@@ -907,20 +900,20 @@ export default function AdminProfilePage() {
                   </span>
                 </div>
                 <div className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-zinc-800">
-                  <span className="text-slate-500 dark:text-zinc-400 font-semibold">Authentication</span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">Bcrypt Salted</span>
+                  <span className="text-slate-500 dark:text-zinc-400">Authentication</span>
+                  <span className="font-medium text-emerald-600 dark:text-emerald-400">Bcrypt Salted</span>
                 </div>
                 <div className="flex items-center justify-between py-2">
-                  <span className="text-slate-500 dark:text-zinc-400 font-semibold">Database Authority</span>
-                  <span className="font-bold text-indigo-600 dark:text-indigo-400">Full Superuser</span>
+                  <span className="text-slate-500 dark:text-zinc-400">Database Authority</span>
+                  <span className="font-medium text-indigo-600 dark:text-indigo-400">Full Superuser</span>
                 </div>
               </div>
             </div>
 
             {/* Notification Directives Card */}
-            <div className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-3xl p-6 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs space-y-3.5">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">
+                <h4 className="text-xs font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em]">
                   Operational Alerts
                 </h4>
                 <Bell className="w-4 h-4 text-blue-600 dark:text-blue-400" />
@@ -928,7 +921,7 @@ export default function AdminProfilePage() {
 
               <div className="space-y-3">
                 <label className="flex items-center justify-between cursor-pointer py-1">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-zinc-300">
+                  <span className="text-xs font-medium text-slate-600 dark:text-zinc-300">
                     Automated Invoicing Alerts
                   </span>
                   <input
@@ -940,7 +933,7 @@ export default function AdminProfilePage() {
                 </label>
 
                 <label className="flex items-center justify-between cursor-pointer py-1">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-zinc-300">
+                  <span className="text-xs font-medium text-slate-600 dark:text-zinc-300">
                     Tenant Online Registrations
                   </span>
                   <input
@@ -952,7 +945,7 @@ export default function AdminProfilePage() {
                 </label>
 
                 <label className="flex items-center justify-between cursor-pointer py-1">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-zinc-300">
+                  <span className="text-xs font-medium text-slate-600 dark:text-zinc-300">
                     Urgent Maintenance Escalations
                   </span>
                   <input
@@ -964,7 +957,7 @@ export default function AdminProfilePage() {
                 </label>
 
                 <label className="flex items-center justify-between cursor-pointer py-1">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-zinc-300">
+                  <span className="text-xs font-medium text-slate-600 dark:text-zinc-300">
                     Scheduled Backup Reports
                   </span>
                   <input
@@ -984,20 +977,20 @@ export default function AdminProfilePage() {
       {activeTab === "security" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Change Password Card (Span 2) */}
-          <div className="lg:col-span-2 bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <div className="lg:col-span-2 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 sm:p-6 shadow-2xs">
             <div className="pb-5 border-b border-slate-100 dark:border-zinc-800 mb-6">
-              <h3 className="text-lg font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+              <h3 className="text-sm font-medium text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
                 <KeyRound className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 Administrative Credential Rotation
               </h3>
-              <p className="text-xs font-semibold text-slate-400 dark:text-zinc-400 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                 Ensure regular credential rotation to safeguard financial ledgers and sensitive tenant records.
               </p>
             </div>
 
             <form onSubmit={handleSavePassword} className="space-y-5">
               <div>
-                <label className="block text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider mb-2">
+                <label className="block text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] mb-1.5">
                   Current Administrative Password
                 </label>
                 <div className="relative">
@@ -1024,7 +1017,7 @@ export default function AdminProfilePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] mb-1.5">
                     New Secure Password
                   </label>
                   <div className="relative">
@@ -1050,7 +1043,7 @@ export default function AdminProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider mb-2">
+                  <label className="block text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] mb-1.5">
                     Confirm New Password
                   </label>
                   <div className="relative">
@@ -1078,11 +1071,11 @@ export default function AdminProfilePage() {
 
               {/* Password Strength Meter */}
               {passwordForm.newPassword && (
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-200/80 dark:border-zinc-700/60 space-y-2">
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-200/80 dark:border-zinc-700/60 space-y-2">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-slate-600 dark:text-zinc-400">Password Security Rating</span>
                     <span
-                      className={`font-bold ${
+                      className={`font-semibold ${
                         pwdScore <= 1
                           ? "text-rose-500"
                           : pwdScore === 2
@@ -1126,7 +1119,7 @@ export default function AdminProfilePage() {
                 <button
                   type="submit"
                   disabled={isSavingPassword}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl shadow-sm transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-all"
                 >
                   {isSavingPassword ? (
                     <>
@@ -1146,15 +1139,15 @@ export default function AdminProfilePage() {
 
           {/* Right Column: Security Diagnostics */}
           <div className="space-y-6">
-            <div className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-3xl p-6 shadow-sm space-y-4">
-              <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs space-y-3.5">
+              <h4 className="text-xs font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-500" />
                 Security Standards
               </h4>
 
               <div className="space-y-3 text-xs">
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-100 dark:border-zinc-800 space-y-1">
-                  <div className="flex items-center justify-between font-bold text-slate-800 dark:text-zinc-200">
+                  <div className="flex items-center justify-between font-medium text-slate-900 dark:text-white">
                     <span>Session Protocol</span>
                     <span className="text-emerald-600 dark:text-emerald-400">TLS 1.3 / AES-256</span>
                   </div>
@@ -1164,7 +1157,7 @@ export default function AdminProfilePage() {
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-100 dark:border-zinc-800 space-y-1">
-                  <div className="flex items-center justify-between font-bold text-slate-800 dark:text-zinc-200">
+                  <div className="flex items-center justify-between font-medium text-slate-900 dark:text-white">
                     <span>Password Hash Standard</span>
                     <span className="text-blue-600 dark:text-blue-400">Bcrypt 10 Rounds</span>
                   </div>
@@ -1174,7 +1167,7 @@ export default function AdminProfilePage() {
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-100 dark:border-zinc-800 space-y-1">
-                  <div className="flex items-center justify-between font-bold text-slate-800 dark:text-zinc-200">
+                  <div className="flex items-center justify-between font-medium text-slate-900 dark:text-white">
                     <span>Database Protection</span>
                     <span className="text-indigo-600 dark:text-indigo-400">Automated Backups</span>
                   </div>
@@ -1186,18 +1179,18 @@ export default function AdminProfilePage() {
             </div>
 
             {/* Active Session Fingerprint */}
-            <div className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-3xl p-6 shadow-sm space-y-3">
-              <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs space-y-3">
+              <h4 className="text-xs font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] flex items-center gap-2">
                 <Laptop className="w-4 h-4 text-blue-500" />
                 Active Device Session
               </h4>
               <div className="flex items-center justify-between text-xs py-1">
-                <span className="text-slate-500 dark:text-zinc-400 font-semibold">Environment</span>
-                <span className="font-bold text-slate-800 dark:text-zinc-200">Windows PC / Desktop</span>
+                <span className="text-slate-500 dark:text-zinc-400">Environment</span>
+                <span className="font-medium text-slate-900 dark:text-white">Windows PC / Desktop</span>
               </div>
               <div className="flex items-center justify-between text-xs py-1">
-                <span className="text-slate-500 dark:text-zinc-400 font-semibold">Connection</span>
-                <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                <span className="text-slate-500 dark:text-zinc-400">Connection</span>
+                <span className="font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
                   Authenticated
                 </span>
@@ -1210,122 +1203,122 @@ export default function AdminProfilePage() {
       {/* TAB 3: SYSTEM PRIVILEGES */}
       {activeTab === "privileges" && (
         <div className="space-y-6">
-          <div className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-6 sm:p-8 shadow-sm">
             <div className="pb-5 border-b border-slate-100 dark:border-zinc-800 mb-6">
-              <h3 className="text-lg font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+              <h3 className="text-sm font-medium text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 Role-Based Access Control (RBAC) Matrix
               </h3>
-              <p className="text-xs font-semibold text-slate-400 dark:text-zinc-400 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                 The Administrator role holds root privileges across all operational, financial, and logistic modules.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {/* Privilege 1: Financial & Billing */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-700/60 space-y-3">
+              <div className="p-5 rounded-xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-700/60 space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                   <DollarSign className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
                     Financial & Invoicing Engine
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
                     Auto-generate monthly billing statements, edit utility charges, record cash payments, and export official DOCX receipts.
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Full Root Access
                 </span>
               </div>
 
               {/* Privilege 2: Tenants Dossier */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-700/60 space-y-3">
+              <div className="p-5 rounded-xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-700/60 space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                   <Users className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
                     Tenant Lifecycle Oversight
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
                     Approve pending onboarding applications, assign rooms, update lease contracts, track payment statuses, and archive moved-out tenants.
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Full Root Access
                 </span>
               </div>
 
               {/* Privilege 3: Room Inventory */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-700/60 space-y-3">
+              <div className="p-5 rounded-xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-700/60 space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                   <Building2 className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
                     Inventory & Room Matrix
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
                     Create rooms, adjust pricing and capacity, configure male/female gender occupancy restrictions, and manage floor availability.
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Full Root Access
                 </span>
               </div>
 
               {/* Privilege 4: Maintenance Work Orders */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-700/60 space-y-3">
+              <div className="p-5 rounded-xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-700/60 space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center">
                   <Wrench className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
                     Facility Work Orders
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
                     Manage tenant maintenance tickets, assign priorities, dispatch contractors, track repairs, and mark work orders resolved.
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Full Root Access
                 </span>
               </div>
 
               {/* Privilege 5: System Backups */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-700/60 space-y-3">
+              <div className="p-5 rounded-xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-700/60 space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/70 text-purple-600 dark:text-purple-400 flex items-center justify-center">
                   <Layers className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
                     Disaster Recovery & Backups
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
                     Execute on-demand PostgreSQL database exports, configure automated schedules, and restore data from standalone snapshots.
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Full Root Access
                 </span>
               </div>
 
               {/* Privilege 6: QRPh & Payments Desk */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-700/60 space-y-3">
+              <div className="p-5 rounded-xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-700/60 space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-950/70 text-teal-600 dark:text-teal-400 flex items-center justify-center">
                   <Sparkles className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
                     QRPh & Payment Desk Gateway
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
                     Upload and manage the boarding house QRPh / GCash dynamic payment codes presented to tenants during checkout.
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Full Root Access
                 </span>
               </div>
@@ -1337,56 +1330,56 @@ export default function AdminProfilePage() {
       {/* TAB 4: PROPERTY HEADQUARTERS */}
       {activeTab === "property" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="lg:col-span-2 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 sm:p-6 shadow-2xs space-y-6">
             <div className="pb-5 border-b border-slate-100 dark:border-zinc-800">
-              <h3 className="text-lg font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+              <h3 className="text-sm font-medium text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
                 <Building2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 Boarding House Operations & Administration Desk
               </h3>
-              <p className="text-xs font-semibold text-slate-400 dark:text-zinc-400 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                 Official facility contact points, administrative office schedule, and physical dispatch address.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-100 dark:border-zinc-800 space-y-1">
-                <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 space-y-1">
+                <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] block">
                   Property Name
                 </span>
-                <p className="text-base font-black text-slate-900 dark:text-white">
+                <p className="text-sm font-medium text-slate-900 dark:text-white">
                   RentTrack Residence & Suites
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-100 dark:border-zinc-800 space-y-1">
-                <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 space-y-1">
+                <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] block">
                   Admin Office Hours
                 </span>
-                <p className="text-base font-bold text-slate-800 dark:text-zinc-100">
+                <p className="text-sm font-medium text-slate-900 dark:text-white">
                   Mon – Sat: 8:00 AM – 6:00 PM
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-100 dark:border-zinc-800 space-y-1">
-                <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 space-y-1">
+                <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] block">
                   Administrative Cash Desk
                 </span>
-                <p className="text-base font-bold text-emerald-600 dark:text-emerald-400">
+                <p className="text-base font-medium text-emerald-600 dark:text-emerald-400">
                   Administration Office (Ground Floor)
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-100 dark:border-zinc-800 space-y-1">
-                <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 space-y-1">
+                <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] block">
                   Emergency 24/7 Hotline
                 </span>
-                <p className="text-base font-mono font-bold text-rose-600 dark:text-rose-400">
+                <p className="text-base tabular-nums font-semibold text-rose-600 dark:text-rose-400">
                   +63 917 888 9999
                 </p>
               </div>
 
-              <div className="sm:col-span-2 p-4 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-100 dark:border-zinc-800 space-y-1">
-                <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
+              <div className="sm:col-span-2 p-3.5 rounded-lg bg-slate-50 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 space-y-1">
+                <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] block">
                   Facility Physical Address
                 </span>
                 <p className="text-sm font-semibold text-slate-800 dark:text-zinc-200">
@@ -1396,8 +1389,8 @@ export default function AdminProfilePage() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-3xl p-6 shadow-sm space-y-4">
-            <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 shadow-2xs space-y-3.5">
+            <h4 className="text-xs font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] flex items-center gap-2">
               <Info className="w-4 h-4 text-blue-500" />
               Tenant Guidelines Summary
             </h4>
@@ -1405,7 +1398,7 @@ export default function AdminProfilePage() {
               Rent bills are automatically disbursed on the 1st of every month with payment due within 5 days. Cash payments are logged directly at the Ground Floor Admin Office with automated digital official receipts issued to the tenant ledger.
             </p>
             <div className="pt-2 border-t border-slate-100 dark:border-zinc-800">
-              <span className="text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1">
+              <span className="text-xs font-medium text-slate-700 dark:text-zinc-200 flex items-center gap-1">
                 RentTrack Management v2.4
               </span>
             </div>
@@ -1416,13 +1409,13 @@ export default function AdminProfilePage() {
       {/* 5. AVATAR SELECTION MODAL */}
       {isAvatarModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative space-y-6">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative space-y-6">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
               <div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-sm font-medium text-slate-900 dark:text-white tracking-tight">
                   Choose Profile Avatar
                 </h3>
-                <p className="text-xs font-semibold text-slate-400 dark:text-zinc-400">
+                <p className="text-xs text-slate-500 dark:text-zinc-400">
                   Select a curated executive vector avatar or upload your own photo.
                 </p>
               </div>
@@ -1437,7 +1430,7 @@ export default function AdminProfilePage() {
 
             {/* Presets Grid */}
             <div className="space-y-3">
-              <span className="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
+              <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
                 Executive Presets
               </span>
               <div className="grid grid-cols-3 gap-3">
@@ -1446,12 +1439,12 @@ export default function AdminProfilePage() {
                     key={avatar.id}
                     type="button"
                     onClick={() => handleSelectPresetAvatar(avatar.url)}
-                    className="p-3 rounded-2xl bg-slate-50 hover:bg-blue-50 dark:bg-zinc-800/50 dark:hover:bg-blue-950/40 border border-slate-200/80 dark:border-zinc-700 hover:border-blue-500 dark:hover:border-blue-400 transition-all flex flex-col items-center gap-2 group text-center"
+                    className="p-3 rounded-xl bg-slate-50 hover:bg-blue-50 dark:bg-zinc-800/50 dark:hover:bg-blue-950/40 border border-slate-200/80 dark:border-zinc-700 hover:border-blue-500 dark:hover:border-blue-400 transition-all flex flex-col items-center gap-2 group text-center"
                   >
-                    <div className="w-14 h-14 rounded-full overflow-hidden bg-white shadow-xs group-hover:scale-105 transition-transform">
+                    <div className="w-14 h-14 rounded-full overflow-hidden bg-white shadow-2xs group-hover:scale-105 transition-transform">
                       <img src={avatar.url} alt={avatar.label} className="w-full h-full object-cover" />
                     </div>
-                    <span className="text-[11px] font-bold text-slate-700 dark:text-zinc-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 leading-tight">
+                    <span className="text-[11px] font-semibold text-slate-700 dark:text-zinc-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 leading-tight">
                       {avatar.label}
                     </span>
                   </button>
@@ -1461,11 +1454,11 @@ export default function AdminProfilePage() {
 
             {/* Upload Custom File or Input URL */}
             <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-zinc-800">
-              <span className="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
+              <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
                 Upload Custom Photo
               </span>
               <div className="flex items-center gap-3">
-                <label className="cursor-pointer flex-1 flex items-center justify-center gap-2 h-11 px-4 rounded-xl border border-dashed border-slate-300 dark:border-zinc-700 hover:border-blue-500 text-sm font-bold text-slate-700 dark:text-zinc-300 bg-slate-50 dark:bg-zinc-800/40 transition-colors">
+                <label className="cursor-pointer flex-1 flex items-center justify-center gap-2 h-11 px-4 rounded-xl border border-dashed border-slate-300 dark:border-zinc-700 hover:border-blue-500 text-sm font-semibold text-slate-700 dark:text-zinc-300 bg-slate-50 dark:bg-zinc-800/40 transition-colors">
                   <Camera className="w-4 h-4 text-blue-600" />
                   <span>Choose Image File</span>
                   <input
@@ -1489,7 +1482,7 @@ export default function AdminProfilePage() {
                   type="button"
                   onClick={handleApplyCustomUrl}
                   disabled={!customAvatarUrl.trim()}
-                  className="h-10 px-4 bg-slate-900 hover:bg-slate-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-900 text-xs font-bold rounded-xl disabled:opacity-50 transition-colors"
+                  className="h-10 px-4 bg-slate-900 hover:bg-slate-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-900 text-xs font-semibold rounded-xl disabled:opacity-50 transition-colors"
                 >
                   Apply
                 </button>
