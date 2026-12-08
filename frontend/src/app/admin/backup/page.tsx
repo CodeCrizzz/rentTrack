@@ -593,26 +593,21 @@ export default function AdminBackupPage() {
 
       {/* 1. Header & Quick Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <span className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0055a5] dark:text-blue-400 border border-blue-200/50 dark:border-blue-900/40">
-              <Database className="w-5 h-5 stroke-[2.2]" />
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-              System Backup & Disaster Recovery
-            </h1>
-          </div>
-          <p className="text-sm sm:text-base text-slate-500 dark:text-zinc-400 mt-1 font-medium">
+        <div className="min-w-0">
+          <h1 className="text-xl font-semibold text-slate-900 dark:text-white tracking-tight leading-tight">
+            System Backup & Disaster Recovery
+          </h1>
+          <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
             Automate scheduled snapshots, import/export database files, and
             protect property records against system malfunctions.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
           <button
             onClick={() => fetchBackupStatus(false)}
             disabled={isLoading}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-all cursor-pointer shadow-2xs disabled:opacity-50"
+            className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer disabled:opacity-50"
             title="Refresh Status"
           >
             <RefreshCw
@@ -624,7 +619,7 @@ export default function AdminBackupPage() {
           <button
             onClick={handleExportBackup}
             disabled={isExporting}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border border-blue-200 dark:border-blue-900/50 bg-blue-50 dark:bg-blue-950/40 text-[#0055a5] dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-all cursor-pointer shadow-2xs disabled:opacity-50"
+            className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer disabled:opacity-50"
           >
             <Download
               className={`w-4 h-4 ${isExporting ? "animate-bounce" : ""}`}
@@ -635,7 +630,7 @@ export default function AdminBackupPage() {
           <button
             onClick={handleCreateManualBackup}
             disabled={isCreatingBackup}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-[#0055a5] hover:bg-[#004182] text-white transition-all cursor-pointer shadow-sm hover:shadow-md disabled:opacity-50"
+            className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg text-sm font-semibold bg-[#0055a5] hover:bg-[#004182] text-white transition-colors cursor-pointer disabled:opacity-50"
           >
             <Server
               className={`w-4 h-4 ${isCreatingBackup ? "animate-spin" : ""}`}
@@ -650,7 +645,7 @@ export default function AdminBackupPage() {
       {/* 2. Top Telemetry KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Database Status */}
-        <div className="relative overflow-hidden text-left bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl sm:rounded-2xl p-4 sm:p-5 shadow-2xs select-none flex flex-col justify-between group hover:border-blue-300 dark:hover:border-blue-800/80 transition-colors">
+        <div className="text-left bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs select-none flex flex-col justify-between">
           {/* Minimal accent: left status bar + subtle watermark icon */}
           <div className="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-blue-500/80 dark:bg-blue-400/80" />
@@ -660,41 +655,41 @@ export default function AdminBackupPage() {
           {/* Top Header: Icon + Title + Status Chip */}
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-[#0055a5] dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-900/40">
+              <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                 <Database className="w-4.5 h-4.5 stroke-[2.2]" />
               </div>
-              <span className="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-zinc-200 truncate">
+              <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400 truncate">
                 Database Records
               </span>
             </div>
-            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
+            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 shrink-0">
               Healthy
             </span>
           </div>
 
           {/* Metric Value */}
           <div className="relative z-10 mt-3 flex items-baseline gap-1.5">
-            <span className="text-2xl sm:text-3xl font-black font-mono text-slate-950 dark:text-white tracking-tight tabular-nums">
+            <span className="text-2xl font-semibold tabular-nums text-slate-900 dark:text-white tracking-tight">
               {isLoading
                 ? "..."
                 : (data?.database.totalRecords ?? 0).toLocaleString()}
             </span>
-            <span className="text-xs sm:text-sm font-semibold text-slate-400 dark:text-zinc-500">
+            <span className="text-xs font-normal text-slate-400 dark:text-zinc-500">
               total rows
             </span>
           </div>
 
           {/* Operational Context Subtext */}
-          <div className="relative z-10 mt-2.5 flex items-center justify-between text-xs sm:text-[13px] text-slate-500 dark:text-zinc-400 font-medium">
+          <div className="relative z-10 mt-2.5 flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400">
             <span>PostgreSQL 16</span>
-            <span className="font-semibold text-slate-700 dark:text-zinc-300">
+            <span className="font-medium text-slate-700 dark:text-zinc-300">
               8 Core Tables
             </span>
           </div>
         </div>
 
         {/* Card 2: Backup Schedule */}
-        <div className="relative overflow-hidden text-left bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl sm:rounded-2xl p-4 sm:p-5 shadow-2xs select-none flex flex-col justify-between group hover:border-emerald-300 dark:hover:border-emerald-800/80 transition-colors">
+        <div className="text-left bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs select-none flex flex-col justify-between">
           {/* Minimal accent: left status bar + subtle watermark icon */}
           <div className="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-emerald-500/80 dark:bg-emerald-400/80" />
@@ -704,21 +699,21 @@ export default function AdminBackupPage() {
           {/* Top Header: Icon + Title + Status Chip */}
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-100 dark:border-emerald-900/40">
+              <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                 <CalendarClock className="w-4.5 h-4.5 stroke-[2.2]" />
               </div>
-              <span className="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-zinc-200 truncate">
+              <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400 truncate">
                 Backup Schedule
               </span>
             </div>
-            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0 capitalize">
+            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 shrink-0 capitalize">
               {data?.config.schedule === "manual" ? "Manual Only" : "Automated"}
             </span>
           </div>
 
           {/* Metric Value */}
           <div className="relative z-10 mt-3 flex items-baseline gap-1.5">
-            <span className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight capitalize">
+            <span className="text-2xl font-semibold text-slate-900 dark:text-white tracking-tight capitalize">
               {isLoading
                 ? "..."
                 : SCHEDULE_OPTIONS.find((s) => s.key === data?.config.schedule)
@@ -727,9 +722,9 @@ export default function AdminBackupPage() {
           </div>
 
           {/* Operational Context Subtext */}
-          <div className="relative z-10 mt-2.5 text-xs sm:text-[13px] text-slate-500 dark:text-zinc-400 font-medium truncate" title={data?.config.nextScheduledBackupAt || "Manual Only"}>
+          <div className="relative z-10 mt-2.5 text-xs text-slate-500 dark:text-zinc-400 truncate" title={data?.config.nextScheduledBackupAt || "Manual Only"}>
             <span className="text-slate-400 dark:text-zinc-500 font-normal">Next: </span>
-            <span className="font-semibold text-slate-700 dark:text-zinc-300">
+            <span className="font-medium text-slate-700 dark:text-zinc-300">
               {data?.config.schedule === "manual"
                 ? "Manual triggers only"
                 : formatDate(data?.config.nextScheduledBackupAt)}
@@ -738,7 +733,7 @@ export default function AdminBackupPage() {
         </div>
 
         {/* Card 3: Storage Folder */}
-        <div className="relative overflow-hidden text-left bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl sm:rounded-2xl p-4 sm:p-5 shadow-2xs select-none flex flex-col justify-between group hover:border-amber-300 dark:hover:border-amber-800/80 transition-colors">
+        <div className="text-left bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs select-none flex flex-col justify-between">
           {/* Minimal accent: left status bar + subtle watermark icon */}
           <div className="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-amber-500/80 dark:bg-amber-400/80" />
@@ -748,10 +743,10 @@ export default function AdminBackupPage() {
           {/* Top Header: Icon + Title + Action Button */}
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 border border-amber-100 dark:border-amber-900/40">
+              <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                 <FolderArchive className="w-4.5 h-4.5 stroke-[2.2]" />
               </div>
-              <span className="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-zinc-200 truncate">
+              <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400 truncate">
                 Storage Path
               </span>
             </div>
@@ -760,7 +755,7 @@ export default function AdminBackupPage() {
               onClick={() => handleOpenInFileExplorer(data?.config.backupPath)}
               disabled={isOpeningFolder}
               title="Click to open this folder in Windows File Explorer"
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-900/40 transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium text-slate-600 dark:text-zinc-300 bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 transition-colors cursor-pointer shrink-0"
             >
               <span>Explorer</span>
               <ExternalLink className="w-3 h-3" />
@@ -770,7 +765,7 @@ export default function AdminBackupPage() {
           {/* Metric Value */}
           <div className="relative z-10 mt-3">
             <div
-              className="text-xl sm:text-2xl font-black font-mono text-slate-950 dark:text-white tracking-tight truncate"
+              className="text-lg font-semibold tabular-nums text-slate-900 dark:text-white tracking-tight truncate"
               title={data?.config.backupPath}
             >
               {isLoading
@@ -787,7 +782,7 @@ export default function AdminBackupPage() {
               type="button"
               onClick={() => handleOpenInFileExplorer(data?.config.backupPath)}
               disabled={isOpeningFolder}
-              className="text-xs sm:text-[13px] text-amber-600 dark:text-amber-400 hover:underline truncate block text-left font-medium cursor-pointer"
+              className="text-xs text-slate-500 dark:text-zinc-400 hover:underline truncate block text-left font-medium cursor-pointer"
               title="Click to open folder in File Explorer"
             >
               {data?.config.backupPath || "Server storage directory"} ↗
@@ -796,7 +791,7 @@ export default function AdminBackupPage() {
         </div>
 
         {/* Card 4: Archive Library */}
-        <div className="relative overflow-hidden text-left bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl sm:rounded-2xl p-4 sm:p-5 shadow-2xs select-none flex flex-col justify-between group hover:border-purple-300 dark:hover:border-purple-800/80 transition-colors">
+        <div className="text-left bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs select-none flex flex-col justify-between">
           {/* Minimal accent: left status bar + subtle watermark icon */}
           <div className="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-purple-500/80 dark:bg-purple-400/80" />
@@ -806,32 +801,32 @@ export default function AdminBackupPage() {
           {/* Top Header: Icon + Title + Status Chip */}
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 border border-purple-100 dark:border-purple-900/40">
+              <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                 <HardDrive className="w-4.5 h-4.5 stroke-[2.2]" />
               </div>
-              <span className="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-zinc-200 truncate">
+              <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400 truncate">
                 Stored Archives
               </span>
             </div>
-            <span className="text-[11px] font-bold font-mono text-purple-600 dark:text-purple-400 shrink-0">
+            <span className="text-[11px] font-medium tabular-nums text-slate-500 dark:text-zinc-400 shrink-0">
               {isLoading ? "..." : formatBytes(data?.storage.totalStorageBytes || 0)}
             </span>
           </div>
 
           {/* Metric Value */}
           <div className="relative z-10 mt-3 flex items-baseline gap-1.5">
-            <span className="text-2xl sm:text-3xl font-black font-mono text-purple-600 dark:text-purple-400 tracking-tight tabular-nums">
+            <span className="text-2xl font-semibold tabular-nums text-slate-900 dark:text-white tracking-tight">
               {isLoading ? "..." : (data?.storage.totalBackupsCount ?? 0)}
             </span>
-            <span className="text-xs sm:text-sm font-semibold text-slate-400 dark:text-zinc-500">
+            <span className="text-xs font-normal text-slate-400 dark:text-zinc-500">
               snapshots
             </span>
           </div>
 
           {/* Operational Context Subtext */}
-          <div className="relative z-10 mt-2.5 flex items-center justify-between text-xs sm:text-[13px] text-slate-500 dark:text-zinc-400 font-medium">
+          <div className="relative z-10 mt-2.5 flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400">
             <span>Disk usage</span>
-            <span className="font-semibold text-slate-700 dark:text-zinc-300">
+            <span className="font-medium text-slate-700 dark:text-zinc-300">
               {isLoading
                 ? "..."
                 : formatBytes(data?.storage.totalStorageBytes || 0)}{" "}
@@ -842,14 +837,14 @@ export default function AdminBackupPage() {
       </div>
 
       {/* 3. Settings & Configuration Panel */}
-      <div className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-zinc-800/80">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-zinc-800">
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
               <CalendarClock className="w-5 h-5 text-[#0055a5] dark:text-blue-400" />
               <span>Automated Schedule & Storage Destination</span>
             </h2>
-            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5 font-medium">
+            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
               Choose how frequently the system captures automatic point-in-time
               snapshots and designate where files are stored on disk.
             </p>
@@ -858,7 +853,7 @@ export default function AdminBackupPage() {
           <button
             onClick={handleSaveSettings}
             disabled={isSavingSettings}
-            className="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#0055a5] hover:bg-[#004182] text-white transition-all cursor-pointer shadow-xs disabled:opacity-50"
+            className="self-start sm:self-auto inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-semibold bg-[#0055a5] hover:bg-[#004182] text-white transition-colors cursor-pointer disabled:opacity-50"
           >
             <Check className="w-4 h-4" />
             <span>
@@ -869,7 +864,7 @@ export default function AdminBackupPage() {
 
         {/* Schedule Selector Grid */}
         <div className="space-y-3">
-          <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400 flex items-center justify-between">
+          <label className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400 flex items-center justify-between">
             <span>Automated Backup Frequency:</span>
             <span className="text-[11px] font-normal text-slate-500">
               Active: {selectedSchedule.replace(/_/g, " ")}
@@ -883,14 +878,14 @@ export default function AdminBackupPage() {
                 <div
                   key={opt.key}
                   onClick={() => setSelectedSchedule(opt.key)}
-                  className={`p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
+                  className={`p-3 rounded-lg border transition-colors cursor-pointer flex flex-col justify-between ${
                     isSelected
-                      ? "border-[#0055a5] dark:border-blue-500 bg-blue-50/60 dark:bg-blue-950/30 ring-1 ring-[#0055a5]/30 shadow-2xs"
+                      ? "border-[#0055a5] dark:border-blue-500 bg-blue-50/50 dark:bg-blue-950/20 ring-1 ring-[#0055a5]/20"
                       : "border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50/50"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-slate-900 dark:text-white">
+                    <span className="text-xs font-medium text-slate-900 dark:text-white">
                       {opt.title}
                     </span>
                     <span
@@ -904,10 +899,10 @@ export default function AdminBackupPage() {
                     </span>
                   </div>
                   <div className="mt-2">
-                    <span className="inline-block text-[10px] font-bold text-[#0055a5] dark:text-blue-400 bg-blue-100/60 dark:bg-blue-900/40 px-1.5 py-0.5 rounded-md">
+                    <span className="inline-block text-[10px] font-medium text-slate-500 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded">
                       {opt.tagline}
                     </span>
-                    <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-1.5 leading-snug">
+                    <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-1.5 leading-snug">
                       {opt.description}
                     </p>
                   </div>
@@ -919,7 +914,7 @@ export default function AdminBackupPage() {
 
         {/* Storage Path Input */}
         <div className="space-y-2 pt-2">
-          <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400 flex items-center justify-between">
+          <label className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400 flex items-center justify-between">
             <span>Backup Folder Storage Path:</span>
             <span className="text-[11px] font-normal text-slate-500">
               Click folder icon or &quot;Browse Folder&quot; to pick directly
@@ -943,7 +938,7 @@ export default function AdminBackupPage() {
                 value={customPath}
                 onChange={(e) => setCustomPath(e.target.value)}
                 placeholder="Click the folder icon or Browse Folder to choose directory..."
-                className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm font-mono rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0055a5] transition-all font-medium"
+                className="w-full h-9 pl-9 pr-3 text-sm tabular-nums rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0055a5]"
               />
             </div>
 
@@ -951,7 +946,7 @@ export default function AdminBackupPage() {
               type="button"
               onClick={handleBrowseFolder}
               disabled={isBrowsingFolder}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#0055a5] hover:bg-[#004182] text-white transition-all cursor-pointer shadow-xs disabled:opacity-50 whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-medium bg-[#0055a5] hover:bg-[#004182] text-white transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
               title="Open folder window to choose backup directory"
             >
               <FolderOpen
@@ -967,7 +962,7 @@ export default function AdminBackupPage() {
               onClick={() => handleOpenInFileExplorer()}
               disabled={isOpeningFolder}
               title="Open active backup folder in Windows File Explorer"
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-all cursor-pointer whitespace-nowrap shadow-2xs"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg text-sm font-medium border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer whitespace-nowrap"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Open in Explorer</span>
@@ -976,7 +971,7 @@ export default function AdminBackupPage() {
             <button
               type="button"
               onClick={handleResetToDefaultPath}
-              className="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-500 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-all cursor-pointer whitespace-nowrap"
+              className="h-9 px-3 rounded-lg text-sm font-medium border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-500 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer whitespace-nowrap"
             >
               Reset
             </button>
@@ -994,40 +989,40 @@ export default function AdminBackupPage() {
       {/* 4. Import & Export Action Hub Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Export Card */}
-        <div className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
           <div className="space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0055a5] dark:text-blue-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
               <Download className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                 Export System Backup (.JSON)
               </h3>
-              <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 font-medium leading-relaxed">
+              <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 leading-relaxed">
                 Generates a live snapshot of all 8 core tables (rooms, tenants,
                 billing, payments, maintenance tickets, announcements, messages,
                 and notifications) and saves it directly to your computer.
               </p>
             </div>
 
-            <div className="rounded-xl p-3 bg-slate-50 dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 space-y-1.5 text-xs text-slate-600 dark:text-zinc-400">
+            <div className="rounded-lg p-3 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-1.5 text-xs text-slate-600 dark:text-zinc-400">
               <div className="flex items-center justify-between">
                 <span>Rooms & Tenants:</span>
-                <span className="font-mono font-bold text-slate-800 dark:text-zinc-200">
+                <span className="tabular-nums font-medium text-slate-800 dark:text-zinc-200">
                   {data?.database.counts.rooms ?? 0} rooms •{" "}
                   {data?.database.counts.users ?? 0} users
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span>Bills & Payments:</span>
-                <span className="font-mono font-bold text-slate-800 dark:text-zinc-200">
+                <span className="tabular-nums font-medium text-slate-800 dark:text-zinc-200">
                   {data?.database.counts.bills ?? 0} bills •{" "}
                   {data?.database.counts.payments ?? 0} payments
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span>Requests & Logs:</span>
-                <span className="font-mono font-bold text-slate-800 dark:text-zinc-200">
+                <span className="tabular-nums font-medium text-slate-800 dark:text-zinc-200">
                   {data?.database.counts.requests ?? 0} tickets •{" "}
                   {data?.database.counts.messages ?? 0} messages
                 </span>
@@ -1038,7 +1033,7 @@ export default function AdminBackupPage() {
           <button
             onClick={handleExportBackup}
             disabled={isExporting}
-            className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0055a5] hover:bg-[#004182] text-white transition-all cursor-pointer shadow-xs disabled:opacity-50"
+            className="mt-4 w-full inline-flex items-center justify-center gap-2 h-9 px-4 rounded-lg text-sm font-semibold bg-[#0055a5] hover:bg-[#004182] text-white transition-colors cursor-pointer disabled:opacity-50"
           >
             <Download className="w-4 h-4" />
             <span>
@@ -1048,30 +1043,30 @@ export default function AdminBackupPage() {
         </div>
 
         {/* Import & Restore Card */}
-        <div className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
           <div className="space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
               <Upload className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                 Import & Restore from File
               </h3>
-              <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 font-medium leading-relaxed">
+              <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 leading-relaxed">
                 Upload a previous RentTrack .JSON backup file to restore
                 complete operational data if the server malfunctions, loses
                 power, or suffers data corruption.
               </p>
             </div>
 
-            <div className="rounded-xl p-3 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/40 space-y-1">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-400">
+            <div className="rounded-lg p-3 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/40 space-y-1">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-amber-800 dark:text-amber-400">
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                 <span>Transactional Safety Guarantee</span>
               </div>
               <p className="text-[11px] text-amber-700/90 dark:text-amber-400/80 leading-snug">
                 Restorations execute inside an atomic transaction (
-                <code className="font-mono">BEGIN...COMMIT</code>). If anything
+                <code className="tabular-nums">BEGIN...COMMIT</code>). If anything
                 fails, all tables automatically rollback with zero data loss.
               </p>
             </div>
@@ -1079,7 +1074,7 @@ export default function AdminBackupPage() {
 
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-dashed border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-[#0055a5] hover:text-[#0055a5] dark:hover:border-blue-500 dark:hover:text-blue-400 transition-all cursor-pointer"
+            className="mt-4 w-full inline-flex items-center justify-center gap-2 h-9 px-4 rounded-lg text-sm font-medium border border-dashed border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-[#0055a5] hover:text-[#0055a5] dark:hover:border-blue-500 dark:hover:text-blue-400 transition-colors cursor-pointer"
           >
             <Upload className="w-4 h-4" />
             <span>Select .JSON Backup File to Restore</span>
@@ -1088,14 +1083,14 @@ export default function AdminBackupPage() {
       </div>
 
       {/* 5. Server Archive Library Table */}
-      <div className="bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
               <FolderArchive className="w-5 h-5 text-purple-600 dark:text-purple-400" />
               <span>Server Backup Archives Library</span>
             </h2>
-            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5 font-medium">
+            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
               Archives currently stored in the configured storage folder on the
               server.
             </p>
@@ -1108,15 +1103,15 @@ export default function AdminBackupPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search archives..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0055a5] transition-all font-medium"
+              className="w-full h-9 pl-8 pr-3 text-sm rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0055a5]"
             />
           </div>
         </div>
 
         {/* Table View */}
-        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-800">
+        <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-zinc-800">
           <table className="w-full text-left text-xs text-slate-600 dark:text-zinc-400 border-collapse">
-            <thead className="bg-slate-50 dark:bg-zinc-900/80 text-[11px] uppercase tracking-wider font-bold text-slate-500 dark:text-zinc-400 border-b border-slate-200 dark:border-zinc-800">
+            <thead className="bg-slate-50/70 dark:bg-zinc-900/80 text-[11px] uppercase tracking-[0.06em] font-medium text-slate-500 dark:text-zinc-400 border-b border-slate-200 dark:border-zinc-800">
               <tr>
                 <th className="px-4 py-3">Archive Filename</th>
                 <th className="px-4 py-3">Trigger Type</th>
@@ -1148,7 +1143,7 @@ export default function AdminBackupPage() {
                       <div className="flex items-center gap-2">
                         <FileJson className="w-4 h-4 text-blue-500 shrink-0" />
                         <span
-                          className="font-mono font-bold text-slate-900 dark:text-zinc-200 truncate max-w-xs"
+                          className="tabular-nums font-medium text-slate-900 dark:text-zinc-200 truncate max-w-xs"
                           title={b.filename}
                         >
                           {b.filename}
@@ -1157,7 +1152,7 @@ export default function AdminBackupPage() {
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium ${
                           b.trigger === "auto_schedule"
                             ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/40"
                             : b.trigger === "export"
@@ -1175,12 +1170,12 @@ export default function AdminBackupPage() {
                     <td className="px-4 py-3 whitespace-nowrap text-slate-700 dark:text-zinc-300">
                       {formatDate(b.createdAt)}
                     </td>
-                    <td className="px-4 py-3 font-mono font-semibold text-slate-800 dark:text-zinc-200">
+                    <td className="px-4 py-3 tabular-nums font-medium text-slate-800 dark:text-zinc-200">
                       {b.totalRecords !== null
                         ? `${b.totalRecords.toLocaleString()} records`
                         : "Full Snapshot"}
                     </td>
-                    <td className="px-4 py-3 font-mono text-slate-600 dark:text-zinc-400 whitespace-nowrap">
+                    <td className="px-4 py-3 tabular-nums text-slate-600 dark:text-zinc-400 whitespace-nowrap">
                       {formatBytes(b.sizeBytes)}
                     </td>
                     <td className="px-4 py-3 text-right whitespace-nowrap">
@@ -1194,7 +1189,7 @@ export default function AdminBackupPage() {
                         </button>
                         <button
                           onClick={() => handleSelectArchiveToRestore(b)}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-orange-200 dark:border-orange-900/50 bg-orange-50 dark:bg-orange-950/30 text-orange-700 dark:text-orange-400 hover:bg-orange-100 dark:hover:bg-orange-900/50 transition-colors text-[11px] font-bold cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-700 transition-colors text-[11px] font-medium cursor-pointer"
                           title="Restore Database from this file"
                         >
                           <RotateCcw className="w-3 h-3" />
@@ -1225,15 +1220,15 @@ export default function AdminBackupPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-lg bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-xl overflow-hidden p-6 space-y-4"
+              className="relative w-full max-w-lg bg-card border border-slate-200 dark:border-zinc-800 rounded-xl shadow-xl overflow-hidden p-6 space-y-4"
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
                     <ShieldAlert className="w-5 h-5 stroke-[2.2]" />
                   </div>
                   <div>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
+                    <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                       Confirm Database Restoration
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-zinc-400 font-medium">
@@ -1253,7 +1248,7 @@ export default function AdminBackupPage() {
               </div>
 
               <div className="p-3.5 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200 dark:border-red-900/40 text-xs text-red-800 dark:text-red-300 space-y-1.5 leading-relaxed">
-                <p className="font-bold flex items-center gap-1.5">
+                <p className="font-medium flex items-center gap-1.5">
                   <AlertTriangle className="w-4 h-4 shrink-0 text-red-600" />
                   <span>Warning: This will replace current live records!</span>
                 </p>
@@ -1269,7 +1264,7 @@ export default function AdminBackupPage() {
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs space-y-1">
                 <div className="flex justify-between">
                   <span className="text-slate-500">Source:</span>
-                  <span className="font-mono font-bold text-slate-800 dark:text-zinc-200">
+                  <span className="tabular-nums font-medium text-slate-800 dark:text-zinc-200">
                     {restoreModalData.type === "upload"
                       ? "Uploaded File"
                       : "Server Storage"}
@@ -1278,7 +1273,7 @@ export default function AdminBackupPage() {
                 <div className="flex justify-between">
                   <span className="text-slate-500">Filename:</span>
                   <span
-                    className="font-mono font-bold text-slate-800 dark:text-zinc-200 truncate max-w-xs"
+                    className="tabular-nums font-medium text-slate-800 dark:text-zinc-200 truncate max-w-xs"
                     title={restoreModalData.filename}
                   >
                     {restoreModalData.filename}
@@ -1287,7 +1282,7 @@ export default function AdminBackupPage() {
                 {restoreModalData.sizeBytes && (
                   <div className="flex justify-between">
                     <span className="text-slate-500">File Size:</span>
-                    <span className="font-mono text-slate-800 dark:text-zinc-200">
+                    <span className="tabular-nums text-slate-800 dark:text-zinc-200">
                       {formatBytes(restoreModalData.sizeBytes)}
                     </span>
                   </div>
@@ -1296,9 +1291,9 @@ export default function AdminBackupPage() {
 
               {/* Security confirmation prompt */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300">
+                <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">
                   Type{" "}
-                  <span className="font-mono text-red-600 dark:text-red-400 font-black">
+                  <span className="tabular-nums text-red-600 dark:text-red-400 font-semibold">
                     RESTORE
                   </span>{" "}
                   below to proceed:
@@ -1308,7 +1303,7 @@ export default function AdminBackupPage() {
                   value={confirmInput}
                   onChange={(e) => setConfirmInput(e.target.value)}
                   placeholder="Type RESTORE"
-                  className="w-full px-3.5 py-2 text-sm font-mono rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all font-bold"
+                  className="w-full h-9 px-3 text-sm tabular-nums rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all font-medium"
                 />
               </div>
 
@@ -1321,7 +1316,7 @@ export default function AdminBackupPage() {
                     setConfirmInput("");
                   }}
                   disabled={isRestoring}
-                  className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 transition-colors cursor-pointer"
+                  className="h-9 px-4 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1332,7 +1327,7 @@ export default function AdminBackupPage() {
                     confirmInput.trim().toUpperCase() !== "RESTORE" ||
                     isRestoring
                   }
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-600 hover:bg-red-700 text-white transition-all cursor-pointer shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-xs sm:text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition-all cursor-pointer shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <RotateCcw
                     className={`w-4 h-4 ${isRestoring ? "animate-spin" : ""}`}
@@ -1357,14 +1352,14 @@ export default function AdminBackupPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-md bg-card border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-xl overflow-hidden p-6 space-y-4"
+              className="relative w-full max-w-md bg-card border border-slate-200 dark:border-zinc-800 rounded-xl shadow-xl overflow-hidden p-6 space-y-4"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
                   <Trash2 className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-slate-900 dark:text-white">
+                  <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                     Delete Backup Archive
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-zinc-400 font-medium">
@@ -1375,7 +1370,7 @@ export default function AdminBackupPage() {
 
               <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
                 Are you sure you want to permanently delete{" "}
-                <span className="font-mono font-bold text-slate-900 dark:text-white">
+                <span className="tabular-nums font-medium text-slate-900 dark:text-white">
                   &quot;{deleteModalFilename}&quot;
                 </span>{" "}
                 from the server disk? This file cannot be recovered once
@@ -1387,7 +1382,7 @@ export default function AdminBackupPage() {
                   type="button"
                   onClick={() => setDeleteModalFilename(null)}
                   disabled={isDeleting}
-                  className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 transition-colors cursor-pointer"
+                  className="h-9 px-4 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1395,7 +1390,7 @@ export default function AdminBackupPage() {
                   type="button"
                   onClick={handleExecuteDelete}
                   disabled={isDeleting}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-600 hover:bg-red-700 text-white transition-all cursor-pointer shadow-sm disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-xs sm:text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition-all cursor-pointer shadow-sm disabled:opacity-50"
                 >
                   <Trash2
                     className={`w-4 h-4 ${isDeleting ? "animate-spin" : ""}`}
