@@ -660,25 +660,20 @@ function RoomsContent() {
       {/* 1. TOP HEADER */}
       <div className="flex items-center justify-between gap-2.5 shrink-0">
         {/* Left Title */}
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-800/40 shadow-xs">
-            <Building2 className="w-5 h-5 stroke-[2.2]" />
-          </div>
-          <div>
-            <h1 className="text-lg sm:text-xl font-black text-slate-950 dark:text-white tracking-tight leading-none">
-              Manage Rooms
-            </h1>
-            <p className="text-[11px] text-slate-500 dark:text-zinc-400 font-medium mt-0.5">
-              View and manage all rooms, bedspaces and their current status.
-            </p>
-          </div>
+        <div>
+          <h1 className="text-xl font-semibold text-slate-900 dark:text-white tracking-tight leading-tight">
+            Manage Rooms
+          </h1>
+          <p className="text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
+            View and manage all rooms, bedspaces and their current status.
+          </p>
         </div>
       </div>
 
       {/* 2. ROOM STATUS METRIC CARDS (display only) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 shrink-0">
         {/* Card 1: Full */}
-        <div className="relative overflow-hidden text-left bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-3.5 shadow-2xs select-none flex flex-col justify-between">
+        <div className="relative overflow-hidden text-left bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs select-none flex flex-col justify-between">
           {/* Minimal accent: left status bar + cropped watermark icon */}
           <div className="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-emerald-500/80 dark:bg-emerald-400/80" />
@@ -695,7 +690,7 @@ function RoomsContent() {
               </span>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-xs sm:text-[13px] font-bold font-mono text-slate-800 dark:text-zinc-100 bg-slate-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-md shrink-0">
+              <span className="text-xs sm:text-[13px] font-bold tabular-nums text-slate-800 dark:text-zinc-100 bg-slate-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-md shrink-0">
                 {metrics.fullPct}%
               </span>
             </div>
@@ -703,7 +698,7 @@ function RoomsContent() {
 
           {/* Metric Value */}
           <div className="relative z-10 mt-2.5 flex items-baseline gap-1.5">
-            <span className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white tracking-tight tabular-nums">
+            <span className="text-xl sm:text-2xl font-semibold text-slate-950 dark:text-white tracking-tight tabular-nums">
               {metrics.full}
             </span>
             <span className="text-xs font-medium text-slate-400 dark:text-zinc-500">
@@ -712,7 +707,7 @@ function RoomsContent() {
           </div>
 
           {/* Precision Progress Track */}
-          <div className="relative z-10 mt-2.5 w-full h-1.5 bg-slate-200/90 dark:bg-zinc-700/60 rounded-full overflow-hidden ring-1 ring-slate-300/40 dark:ring-zinc-700/50">
+          <div className="relative z-10 mt-2.5 w-full h-1 bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden">
             <div
               className="h-full bg-emerald-500 rounded-full transition-all duration-500"
               style={{ width: `${metrics.fullPct}%` }}
@@ -730,7 +725,7 @@ function RoomsContent() {
         </div>
 
         {/* Card 2: Occupied w/ Beds */}
-        <div className="relative overflow-hidden text-left bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-3.5 shadow-2xs select-none flex flex-col justify-between">
+        <div className="relative overflow-hidden text-left bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs select-none flex flex-col justify-between">
           {/* Minimal accent: left status bar + cropped watermark icon */}
           <div className="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-amber-500/80 dark:bg-amber-400/80" />
@@ -747,7 +742,7 @@ function RoomsContent() {
               </span>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-xs sm:text-[13px] font-bold font-mono text-slate-800 dark:text-zinc-100 bg-slate-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-md shrink-0">
+              <span className="text-xs sm:text-[13px] font-bold tabular-nums text-slate-800 dark:text-zinc-100 bg-slate-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-md shrink-0">
                 {metrics.occupiedWithBedsPct}%
               </span>
             </div>
@@ -755,7 +750,7 @@ function RoomsContent() {
 
           {/* Metric Value */}
           <div className="relative z-10 mt-2.5 flex items-baseline gap-1.5">
-            <span className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white tracking-tight tabular-nums">
+            <span className="text-xl sm:text-2xl font-semibold text-slate-950 dark:text-white tracking-tight tabular-nums">
               {metrics.occupiedWithBeds}
             </span>
             <span className="text-xs font-medium text-slate-400 dark:text-zinc-500">
@@ -764,7 +759,7 @@ function RoomsContent() {
           </div>
 
           {/* Precision Progress Track */}
-          <div className="relative z-10 mt-2.5 w-full h-1.5 bg-slate-200/90 dark:bg-zinc-700/60 rounded-full overflow-hidden ring-1 ring-slate-300/40 dark:ring-zinc-700/50">
+          <div className="relative z-10 mt-2.5 w-full h-1 bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden">
             <div
               className="h-full bg-amber-500 rounded-full transition-all duration-500"
               style={{ width: `${metrics.occupiedWithBedsPct}%` }}
@@ -782,7 +777,7 @@ function RoomsContent() {
         </div>
 
         {/* Card 3: Vacant */}
-        <div className="relative overflow-hidden text-left bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-3.5 shadow-2xs select-none flex flex-col justify-between">
+        <div className="relative overflow-hidden text-left bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs select-none flex flex-col justify-between">
           {/* Minimal accent: left status bar + cropped watermark icon */}
           <div className="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-blue-500/80 dark:bg-blue-400/80" />
@@ -799,7 +794,7 @@ function RoomsContent() {
               </span>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-xs sm:text-[13px] font-bold font-mono text-slate-800 dark:text-zinc-100 bg-slate-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-md shrink-0">
+              <span className="text-xs sm:text-[13px] font-bold tabular-nums text-slate-800 dark:text-zinc-100 bg-slate-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-md shrink-0">
                 {metrics.vacantPct}%
               </span>
             </div>
@@ -807,7 +802,7 @@ function RoomsContent() {
 
           {/* Metric Value */}
           <div className="relative z-10 mt-2.5 flex items-baseline gap-1.5">
-            <span className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white tracking-tight tabular-nums">
+            <span className="text-xl sm:text-2xl font-semibold text-slate-950 dark:text-white tracking-tight tabular-nums">
               {metrics.vacant}
             </span>
             <span className="text-xs font-medium text-slate-400 dark:text-zinc-500">
@@ -816,7 +811,7 @@ function RoomsContent() {
           </div>
 
           {/* Precision Progress Track */}
-          <div className="relative z-10 mt-2.5 w-full h-1.5 bg-slate-200/90 dark:bg-zinc-700/60 rounded-full overflow-hidden ring-1 ring-slate-300/40 dark:ring-zinc-700/50">
+          <div className="relative z-10 mt-2.5 w-full h-1 bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden">
             <div
               className="h-full bg-blue-500 rounded-full transition-all duration-500"
               style={{ width: `${metrics.vacantPct}%` }}
@@ -834,7 +829,7 @@ function RoomsContent() {
         </div>
 
         {/* Card 4: Maintenance */}
-        <div className="relative overflow-hidden text-left bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-3.5 shadow-2xs select-none flex flex-col justify-between">
+        <div className="relative overflow-hidden text-left bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs select-none flex flex-col justify-between">
           {/* Minimal accent: left status bar + cropped watermark icon */}
           <div className="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-rose-500/80 dark:bg-rose-400/80" />
@@ -851,7 +846,7 @@ function RoomsContent() {
               </span>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-xs sm:text-[13px] font-bold font-mono text-slate-800 dark:text-zinc-100 bg-slate-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-md shrink-0">
+              <span className="text-xs sm:text-[13px] font-bold tabular-nums text-slate-800 dark:text-zinc-100 bg-slate-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-md shrink-0">
                 {metrics.maintenancePct}%
               </span>
             </div>
@@ -859,7 +854,7 @@ function RoomsContent() {
 
           {/* Metric Value */}
           <div className="relative z-10 mt-2.5 flex items-baseline gap-1.5">
-            <span className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white tracking-tight tabular-nums">
+            <span className="text-xl sm:text-2xl font-semibold text-slate-950 dark:text-white tracking-tight tabular-nums">
               {metrics.maintenance}
             </span>
             <span className="text-xs font-medium text-slate-400 dark:text-zinc-500">
@@ -868,7 +863,7 @@ function RoomsContent() {
           </div>
 
           {/* Precision Progress Track */}
-          <div className="relative z-10 mt-2.5 w-full h-1.5 bg-slate-200/90 dark:bg-zinc-700/60 rounded-full overflow-hidden ring-1 ring-slate-300/40 dark:ring-zinc-700/50">
+          <div className="relative z-10 mt-2.5 w-full h-1 bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden">
             <div
               className="h-full bg-rose-500 rounded-full transition-all duration-500"
               style={{ width: `${metrics.maintenancePct}%` }}
@@ -896,7 +891,7 @@ function RoomsContent() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search room, tenant, type..."
-            className="w-full pl-8 pr-7 py-2 text-sm sm:text-base font-medium rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:ring-1 focus:ring-blue-500"
+            className="w-full h-9 pl-8 pr-7 text-sm rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:ring-1 focus:ring-blue-500"
           />
           {searchQuery && (
             <button
@@ -916,7 +911,7 @@ function RoomsContent() {
             onChange={(val) => setSelectedFloorTab(val)}
             options={["All Floors", ...uniqueFloors]}
             maxListHeight="175px"
-            className="w-full px-3 py-2 text-sm sm:text-base font-semibold rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 outline-none"
+            className="w-full px-3 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 outline-none"
           />
         </div>
 
@@ -932,7 +927,7 @@ function RoomsContent() {
               "Vacant",
               "Maintenance",
             ]}
-            className="w-full px-3 py-2 text-sm sm:text-base font-semibold rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 outline-none"
+            className="w-full px-3 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 outline-none"
           />
         </div>
 
@@ -942,7 +937,7 @@ function RoomsContent() {
             value={genderFilter}
             onChange={(val) => setGenderFilter(val)}
             options={["All Genders", "Male Only", "Female Only"]}
-            className="w-full px-3 py-2 text-sm sm:text-base font-semibold rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 outline-none"
+            className="w-full px-3 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 outline-none"
           />
         </div>
 
@@ -952,14 +947,14 @@ function RoomsContent() {
             value={rentalTypeFilter}
             onChange={(val) => setRentalTypeFilter(val)}
             options={["All Rental Models", "Whole Room", "Per Bed / Bedspace"]}
-            className="w-full px-3 py-2 text-sm sm:text-base font-semibold rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 outline-none"
+            className="w-full px-3 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 outline-none"
           />
         </div>
 
         {/* 6. Add Room Button */}
         <button
           onClick={() => handleOpenModal()}
-          className="px-4 py-2 text-sm sm:text-base font-bold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center gap-2 shadow-xs shrink-0 cursor-pointer"
+          className="h-9 px-3.5 text-sm font-semibold rounded-lg bg-[#0055a5] hover:bg-[#00478f] text-white transition-colors flex items-center gap-2 shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4 stroke-[2.5]" />
           <span>Add Room</span>
@@ -973,7 +968,7 @@ function RoomsContent() {
           {groupedByFloor.length === 0 ? (
             <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-8 text-center">
               <DoorOpen className="w-10 h-10 text-slate-300 dark:text-zinc-700 mx-auto mb-2" />
-              <h3 className="text-sm sm:text-base font-bold text-slate-800 dark:text-zinc-200">
+              <h3 className="text-sm font-semibold text-slate-800 dark:text-zinc-200">
                 No rooms match the selected criteria
               </h3>
               <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
@@ -998,22 +993,22 @@ function RoomsContent() {
               return (
                 <div
                   key={group.floor}
-                  className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-2xl p-3.5 sm:p-4 shadow-2xs space-y-2.5 shrink-0"
+                  className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs space-y-3 shrink-0"
                 >
                   {/* Floor Header Bar */}
                   <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
                     {/* Left: Floor Title & Room Counter beside it */}
                     <div className="flex items-center gap-2">
-                      <h2 className="text-base sm:text-lg font-black text-slate-950 dark:text-white tracking-tight">
+                      <h2 className="text-sm font-semibold text-slate-900 dark:text-white tracking-tight">
                         {group.floor}
                       </h2>
-                      <span className="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200/60 shrink-0">
+                      <span className="text-xs font-medium text-slate-500 dark:text-zinc-400 shrink-0">
                         {group.rooms.length} {group.rooms.length === 1 ? "room" : "rooms"}
                       </span>
                     </div>
 
                     {/* Right: Room Status Summary for this floor */}
-                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-bold">
+                    <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
                       {floorFull > 0 && (
                         <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
@@ -1042,7 +1037,7 @@ function RoomsContent() {
                   </div>
 
                   {/* Rooms Horizontal Row: 1 floor per row with horizontal scrollbar to show other room cards */}
-                  <div className="flex items-stretch gap-3 overflow-x-auto pb-2.5 pt-0.5 custom-scrollbar scroll-smooth">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                     {group.rooms.map((room) => {
                       const cat = getRoomCategory(room);
                       const isSelected = selectedRoom?.id === room.id;
@@ -1058,23 +1053,23 @@ function RoomsContent() {
                           id={`room-card-${room.id}`}
                           data-room-number={room.room_number}
                           onClick={() => setSelectedRoom(room)}
-                          className={`w-[245px] sm:w-[260px] min-w-[245px] sm:min-w-[260px] shrink-0 bg-white dark:bg-zinc-900 rounded-2xl p-3 sm:p-3.5 border cursor-pointer transition-all flex flex-col justify-between relative shadow-2xs hover:shadow-xs group min-h-[210px] sm:min-h-[220px] ${
+                          className={`bg-white dark:bg-zinc-900 rounded-xl p-4 border cursor-pointer transition-colors flex flex-col justify-between relative group min-h-[200px] ${
                             isHighlighted
-                              ? "border-blue-600 dark:border-blue-400 ring-4 ring-blue-500/40 shadow-lg scale-[1.02] bg-blue-50/25 dark:bg-blue-950/35"
+                              ? "border-blue-500 dark:border-blue-400 ring-1 ring-blue-500/30"
                               : isSelected
-                                ? "border-blue-600 dark:border-blue-500 ring-2 ring-blue-500/20 bg-blue-50/15 dark:bg-blue-950/25"
+                                ? "border-blue-400 dark:border-blue-500 ring-1 ring-blue-500/20"
                                 : "border-slate-200/90 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700"
                           }`}
                         >
                           <div>
                             {/* Top Line: Room Number & Gender Badge */}
                             <div className="flex items-center justify-between gap-1.5 mb-0.5">
-                              <span className="font-black text-base sm:text-lg font-mono text-slate-900 dark:text-white whitespace-nowrap truncate">
+                              <span className="font-semibold text-base sm:text-lg tabular-nums text-slate-900 dark:text-white whitespace-nowrap truncate">
                                 Room {room.room_number}
                               </span>
                               {room.gender && (
                                 <span
-                                  className={`text-xs font-bold shrink-0 whitespace-nowrap ${
+                                  className={`text-xs font-medium shrink-0 whitespace-nowrap ${
                                     room.gender.toLowerCase().includes("male") &&
                                     !room.gender.toLowerCase().includes("female")
                                       ? "text-blue-600 dark:text-blue-400"
@@ -1089,12 +1084,12 @@ function RoomsContent() {
                             </div>
 
                             {/* Room Subtitle: Rental Model */}
-                            <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 font-semibold mt-0.5 truncate">
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
                               {room.rental_type === "Per Bed / Bedspace" ? "Per Bed / Bedspace" : "Whole Room"}
                             </p>
 
                             {/* Bed Capacity & Occupancy Visualization (5 columns, min 2 rows, scrollable if >= 3 rows) */}
-                            <div className="flex items-center justify-between gap-2.5 bg-slate-50 dark:bg-zinc-800/60 rounded-xl p-2 my-2 border border-slate-100 dark:border-zinc-800">
+                            <div className="flex items-center justify-between gap-2.5 bg-slate-50 dark:bg-zinc-800/50 rounded-lg p-2 my-2">
                               <div
                                 className={`w-fit min-h-[38px] max-h-[38px] ${
                                   hasBedScroll
@@ -1121,7 +1116,7 @@ function RoomsContent() {
                                   })}
                                 </div>
                               </div>
-                              <span className="text-xs sm:text-sm font-bold text-slate-700 dark:text-zinc-300 font-mono shrink-0 whitespace-nowrap text-right pl-2">
+                              <span className="text-xs font-medium text-slate-600 dark:text-zinc-300 tabular-nums shrink-0 whitespace-nowrap text-right pl-2">
                                 {room.current_occupants || 0} / {room.capacity || 1} Beds
                               </span>
                             </div>
@@ -1129,20 +1124,20 @@ function RoomsContent() {
                             {/* Room Status Line (Replaces tenant name) */}
                             <div className="min-h-[24px] flex items-center">
                               {cat === "Maintenance" && (
-                                <div className="text-xs sm:text-sm font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5 truncate">
+                                <div className="text-xs font-medium text-rose-600 dark:text-rose-400 flex items-center gap-1.5 truncate">
                                   <Wrench className="w-3.5 h-3.5 text-rose-500 shrink-0" />
                                   <span className="truncate">Under Maintenance</span>
                                 </div>
                               )}
                               {cat === "Full" && (
-                                <div className="text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 truncate">
+                                <div className="text-xs font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 truncate">
                                   <CheckCircle className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                                   <span className="truncate">Full</span>
                                 </div>
                               )}
                               {cat === "OccupiedWithBeds" && (
                                 <div
-                                  className="text-xs sm:text-sm font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5 truncate"
+                                  className="text-xs font-medium text-amber-600 dark:text-amber-400 flex items-center gap-1.5 truncate"
                                   title={`Occupied with ${availBeds} ${availBeds === 1 ? "available bed" : "available beds"}`}
                                 >
                                   <Users className="w-3.5 h-3.5 text-amber-500 shrink-0" />
@@ -1152,7 +1147,7 @@ function RoomsContent() {
                                 </div>
                               )}
                               {cat === "Vacant" && (
-                                <div className="text-xs sm:text-sm font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1.5 truncate">
+                                <div className="text-xs font-medium text-blue-600 dark:text-blue-400 flex items-center gap-1.5 truncate">
                                   <DoorOpen className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                                   <span className="truncate">Vacant • Ready for Move-in</span>
                                 </div>
@@ -1163,7 +1158,7 @@ function RoomsContent() {
                           {/* Bottom Row: Monthly Rate, Amenities & Action Menu */}
                           <div className="pt-2 mt-1.5 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between">
                             <div>
-                              <span className="text-base sm:text-lg font-bold font-mono text-slate-900 dark:text-white">
+                              <span className="text-base sm:text-lg font-bold tabular-nums text-slate-900 dark:text-white">
                                 ₱{Number(room.price).toLocaleString()}
                               </span>
                               <span className="text-xs text-slate-400 dark:text-zinc-500 font-medium"> / mo</span>
@@ -1187,7 +1182,7 @@ function RoomsContent() {
                                 {activeMenuRoomId === room.id && (
                                   <div
                                     onClick={(e) => e.stopPropagation()}
-                                    className="absolute right-0 bottom-7 w-40 bg-white dark:bg-zinc-900 rounded-xl shadow-lg border border-slate-200 dark:border-zinc-800 py-1 z-30 text-sm"
+                                    className="absolute right-0 bottom-7 w-40 bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-800 py-1 z-30 text-sm"
                                   >
                                     <button
                                       type="button"
@@ -1248,7 +1243,7 @@ function RoomsContent() {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 flex-nowrap min-w-0">
-                    <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white whitespace-nowrap shrink-0">
+                    <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white whitespace-nowrap shrink-0">
                       Room {selectedRoom.room_number}
                     </h2>
                     {selectedRoom.gender && (
@@ -1309,7 +1304,7 @@ function RoomsContent() {
               {/* Price & Rental Mode Pill */}
               <div className="flex items-center justify-between pt-0.5">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-lg sm:text-xl font-black font-mono text-slate-950 dark:text-white">
+                  <span className="text-lg sm:text-xl font-semibold tabular-nums text-slate-950 dark:text-white">
                     ₱ {Number(selectedRoom.price).toLocaleString()}
                   </span>
                   <span className="text-xs text-slate-400 font-medium">
@@ -1416,7 +1411,7 @@ function RoomsContent() {
                               {resident.email ||
                                 `${resident.name.toLowerCase().replace(/\s+/g, ".")}@email.com`}
                             </p>
-                            <p className="text-xs sm:text-[13px] text-slate-400 dark:text-zinc-500 font-mono font-medium mt-0.5">
+                            <p className="text-xs sm:text-[13px] text-slate-400 dark:text-zinc-500 tabular-nums font-medium mt-0.5">
                               {formatPhoneNumber(resident.phone, "+63 999 123 7654")}
                             </p>
                           </div>
@@ -1483,7 +1478,7 @@ function RoomsContent() {
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
-              className="bg-white dark:bg-zinc-900 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-zinc-800 max-h-[90vh] flex flex-col"
+              className="bg-white dark:bg-zinc-900 rounded-xl w-full max-w-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-zinc-800 max-h-[90vh] flex flex-col"
             >
               {/* Modal Header */}
               <div className="px-6 py-5 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center shrink-0">
