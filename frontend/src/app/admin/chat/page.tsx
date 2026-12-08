@@ -76,7 +76,7 @@ interface ConversationItem {
 // Palette for single-letter avatars
 const getAvatarColor = (name: string) => {
     const palette = [
-        "bg-[#0062cc] text-white", // Solid royal blue
+        "bg-[#0055a5] text-white", // Solid royal blue
         "bg-[#2563eb] text-white", // Blue
         "bg-[#0284c7] text-white", // Sky blue
         "bg-[#4f46e5] text-white", // Indigo
@@ -738,18 +738,18 @@ export default function AdminChat() {
     }, [selectedTenant?.messages]);
 
     return (
-        <div suppressHydrationWarning className="w-full h-[calc(100vh-6.2rem)] md:h-[calc(100vh-7.2rem)] lg:h-[calc(100dvh-7.2rem)] flex flex-col font-sans text-slate-900 dark:text-zinc-100 overflow-hidden">
+        <div suppressHydrationWarning className="w-full h-full flex-1 min-h-0 flex flex-col font-sans text-slate-900 dark:text-zinc-100 overflow-hidden">
             
             {/* 3-Column Split Screen Container */}
-            <div className="flex-1 min-h-0 bg-white dark:bg-zinc-950 border border-slate-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-xs flex">
+            <div className="flex-1 min-h-0 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden shadow-2xs flex">
                 
                 {/* ========================================================
                     LEFT COLUMN: Conversations List
                    ======================================================== */}
-                <div className="w-full sm:w-72 md:w-80 lg:w-[310px] xl:w-[330px] border-r border-slate-200/80 dark:border-zinc-800 flex flex-col shrink-0 bg-white dark:bg-zinc-950">
+                <div className="w-full sm:w-72 md:w-80 lg:w-[310px] xl:w-[330px] border-r border-slate-200 dark:border-zinc-800 flex flex-col shrink-0 bg-white dark:bg-zinc-950">
                     
                     {/* Search Bar Header */}
-                    <div className="p-3.5 border-b border-slate-100 dark:border-zinc-900">
+                    <div className="p-3 border-b border-slate-200 dark:border-zinc-800">
                         <div className="relative">
                             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                             <input
@@ -757,7 +757,7 @@ export default function AdminChat() {
                                 placeholder="Search conversations..."
                                 value={searchFilter}
                                 onChange={(e) => setSearchFilter(e.target.value)}
-                                className="w-full py-2.5 pl-9 pr-3.5 text-sm sm:text-base rounded-xl bg-slate-50/80 dark:bg-zinc-900/90 border border-slate-200/80 dark:border-zinc-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-600 transition-all"
+                                className="w-full h-9 pl-9 pr-3 text-sm rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0055a5] transition-colors"
                             />
                         </div>
                     </div>
@@ -781,24 +781,24 @@ export default function AdminChat() {
                                     <div
                                         key={conv.id}
                                         onClick={() => handleSelectConversation(conv)}
-                                        className={`p-2.5 rounded-xl cursor-pointer transition-all flex items-center gap-3 select-none ${
+                                        className={`p-2.5 rounded-lg cursor-pointer transition-colors flex items-center gap-3 select-none ${
                                             isSelected
-                                                ? 'bg-[#edf5ff] dark:bg-blue-950/40 text-slate-900 dark:text-white'
+                                                ? 'bg-slate-100 dark:bg-zinc-800/70 text-slate-900 dark:text-white'
                                                 : 'hover:bg-slate-50 dark:hover:bg-zinc-900/60 text-slate-700 dark:text-zinc-300'
                                         }`}
                                     >
                                         {/* Avatar with Online Status */}
                                         <div className="relative shrink-0">
                                             {conv.isGroup ? (
-                                                <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/50 text-[#0062cc] dark:text-blue-400 flex items-center justify-center shadow-xs">
+                                                <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center">
                                                     <Users className="w-5 h-5 stroke-[2.2]" />
                                                 </div>
                                             ) : conv.isTeam ? (
-                                                <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/50 text-[#0062cc] dark:text-blue-400 flex items-center justify-center shadow-xs">
+                                                <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center">
                                                     <Wrench className="w-5 h-5 stroke-[2.2]" />
                                                 </div>
                                             ) : (
-                                                <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shadow-xs select-none ${getAvatarColor(conv.name)}`}>
+                                                <div className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm shadow-2xs select-none ${getAvatarColor(conv.name)}`}>
                                                     {conv.name.trim().charAt(0).toUpperCase()}
                                                 </div>
                                             )}
@@ -811,29 +811,29 @@ export default function AdminChat() {
                                         {/* Name, Snippet, Time & Counter */}
                                         <div className="flex-1 min-w-0">
                                             <div className="flex items-center justify-between gap-1 leading-tight">
-                                                <span className={`text-sm sm:text-base truncate ${
+                                                <span className={`text-sm truncate ${
                                                     isSelected 
-                                                        ? 'font-bold text-slate-950 dark:text-white' 
+                                                        ? 'font-semibold text-slate-950 dark:text-white' 
                                                         : conv.unread_count > 0 
-                                                            ? 'font-bold text-slate-900 dark:text-zinc-100' 
-                                                            : 'font-semibold text-slate-800 dark:text-zinc-200'
+                                                            ? 'font-semibold text-slate-900 dark:text-zinc-100' 
+                                                            : 'font-medium text-slate-800 dark:text-zinc-200'
                                                 }`}>
                                                     {conv.name}
                                                 </span>
                                                 <span className={`text-xs shrink-0 font-semibold ${
-                                                    isSelected ? 'text-[#0062cc] dark:text-blue-400' : 'text-slate-400 dark:text-zinc-500'
+                                                    isSelected ? 'text-slate-500 dark:text-zinc-400' : 'text-slate-400 dark:text-zinc-500'
                                                 }`}>
                                                     {conv.last_message_time}
                                                 </span>
                                             </div>
 
                                             <div className="flex items-center justify-between gap-2 mt-1">
-                                                <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 truncate">
+                                                <p className="text-xs text-slate-500 dark:text-zinc-400 truncate">
                                                     {conv.last_message}
                                                 </p>
 
                                                 {conv.unread_count > 0 && (
-                                                    <span className="min-w-5 h-5 px-1.5 rounded-full bg-[#0062cc] text-white text-xs font-bold flex items-center justify-center shadow-xs shrink-0">
+                                                    <span className="min-w-5 h-5 px-1.5 rounded-full bg-[#0055a5] text-white text-[10px] font-semibold flex items-center justify-center shrink-0">
                                                         {conv.unread_count}
                                                     </span>
                                                 )}
@@ -849,25 +849,25 @@ export default function AdminChat() {
                 {/* ========================================================
                     CENTER COLUMN: Active Chat Canvas (flex-1)
                    ======================================================== */}
-                <div className="flex-1 flex flex-col bg-white dark:bg-zinc-950 overflow-hidden min-h-0 relative border-r border-slate-200/80 dark:border-zinc-800">
+                <div className="flex-1 flex flex-col bg-white dark:bg-zinc-950 overflow-hidden min-h-0 relative border-r border-slate-200 dark:border-zinc-800">
                     
                     {selectedTenant ? (
                         <>
                             {/* Thread Header */}
-                            <div className="p-3.5 sm:px-5 sm:py-3.5 border-b border-slate-200/80 dark:border-zinc-800 flex items-center justify-between bg-white dark:bg-zinc-950 shrink-0">
+                            <div className="px-4 py-3 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between bg-white dark:bg-zinc-950 shrink-0">
                                 {/* Resident Info Left */}
                                 <div className="flex items-center gap-3">
                                     <div className="relative shrink-0">
                                         {selectedTenant.isGroup ? (
-                                            <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/50 text-[#0062cc] dark:text-blue-400 flex items-center justify-center shadow-xs">
+                                            <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center">
                                                 <Users className="w-5 h-5 stroke-[2.2]" />
                                             </div>
                                         ) : selectedTenant.isTeam ? (
-                                            <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/50 text-[#0062cc] dark:text-blue-400 flex items-center justify-center shadow-xs">
+                                            <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center">
                                                 <Wrench className="w-5 h-5 stroke-[2.2]" />
                                             </div>
                                         ) : (
-                                            <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shadow-xs select-none ${getAvatarColor(selectedTenant.name)}`}>
+                                            <div className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm shadow-2xs select-none ${getAvatarColor(selectedTenant.name)}`}>
                                                 {selectedTenant.name.trim().charAt(0).toUpperCase()}
                                             </div>
                                         )}
@@ -878,19 +878,19 @@ export default function AdminChat() {
                                     </div>
 
                                     <div>
-                                        <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-tight">
+                                        <h3 className="font-semibold text-sm text-slate-900 dark:text-white leading-tight">
                                             {selectedTenant.name}
                                         </h3>
 
-                                        <div className="flex items-center gap-2 text-xs sm:text-sm mt-0.5">
+                                        <div className="flex items-center gap-2 text-xs mt-0.5">
                                             {/* Online / Offline status */}
                                             {selectedTenant.is_online ? (
-                                                <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold text-xs sm:text-sm">
+                                                <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold text-xs">
                                                     <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                                                     <span>Online</span>
                                                 </div>
                                             ) : (
-                                                <div className="flex items-center gap-1 text-slate-400 dark:text-zinc-500 font-semibold text-xs sm:text-sm">
+                                                <div className="flex items-center gap-1 text-slate-400 dark:text-zinc-500 font-semibold text-xs">
                                                     <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-zinc-600"></span>
                                                     <span>Offline</span>
                                                 </div>
@@ -899,7 +899,7 @@ export default function AdminChat() {
                                             <span className="text-slate-300 dark:text-zinc-600">•</span>
 
                                             {/* Room & Role */}
-                                            <div className="flex items-center gap-1.5 text-slate-500 dark:text-zinc-400 text-xs sm:text-sm font-medium">
+                                            <div className="flex items-center gap-1.5 text-slate-500 dark:text-zinc-400 text-xs font-medium">
                                                 <Building2 className="w-4 h-4 text-slate-400" />
                                                 <span>{selectedTenant.room_number || "—"}</span>
                                                 <span className="text-slate-300 dark:text-zinc-600">•</span>
@@ -915,7 +915,7 @@ export default function AdminChat() {
                                     <button
                                         type="button"
                                         onClick={() => toast.info("Conversation Active", { description: `Direct messaging channel with ${selectedTenant.name}.` })}
-                                        className="w-8 h-8 rounded-lg border border-slate-200/80 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-850 flex items-center justify-center text-slate-600 dark:text-zinc-400 transition-colors cursor-pointer"
+                                        className="w-8 h-8 rounded-lg border border-slate-200 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 flex items-center justify-center text-slate-500 dark:text-zinc-400 transition-colors cursor-pointer"
                                         title="Options"
                                     >
                                         <MoreVertical className="w-4 h-4" />
@@ -925,20 +925,20 @@ export default function AdminChat() {
 
                             {/* Pinned community announcement, shown under the thread name */}
                             {latestAnnouncement && (
-                                <div className="shrink-0 border-b border-slate-200/80 dark:border-zinc-800 bg-[#f6f8fb] dark:bg-zinc-900/60 px-4 sm:px-5 py-2.5 flex items-start gap-2.5">
+                                <div className="shrink-0 border-b border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/60 px-4 py-2.5 flex items-start gap-2.5">
                                     <div className="w-7 h-7 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0 mt-0.5">
                                         <Bell className="w-3.5 h-3.5" />
                                     </div>
                                     <div className="min-w-0 flex-1">
                                         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                                            <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wide bg-slate-200/80 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-300/60 dark:border-zinc-700">
+                                            <span className="px-1.5 py-0.5 rounded text-[9px] font-medium uppercase tracking-[0.08em] bg-white dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 border border-slate-200 dark:border-zinc-700">
                                                 Announcement
                                             </span>
-                                            <span className="text-xs font-bold text-slate-800 dark:text-zinc-100 truncate max-w-full">
+                                            <span className="text-xs font-medium text-slate-800 dark:text-zinc-100 truncate max-w-full">
                                                 {latestAnnouncement.title}
                                             </span>
                                             {latestAnnouncement.created_at && (
-                                                <span className="text-[10px] text-slate-400 dark:text-zinc-500 font-mono">
+                                                <span className="text-[10px] text-slate-400 dark:text-zinc-500 tabular-nums">
                                                     {new Date(latestAnnouncement.created_at).toLocaleDateString()}
                                                 </span>
                                             )}
@@ -965,7 +965,7 @@ export default function AdminChat() {
                                 ) : selectedTenant.messages.length === 0 ? (
                                     <div className="flex-1 flex flex-col items-center justify-center text-slate-400 dark:text-zinc-500">
                                         <MessageSquare className="w-12 h-12 mb-3 opacity-30" />
-                                        <p className="text-base font-bold text-slate-600 dark:text-zinc-300">No messages yet</p>
+                                        <p className="text-sm font-semibold text-slate-600 dark:text-zinc-300">No messages yet</p>
                                         <p className="text-sm font-medium mt-1">Send a message to start a conversation.</p>
                                     </div>
                                 ) : (
@@ -975,7 +975,7 @@ export default function AdminChat() {
                                                 {/* Date Separator */}
                                                 <div className="relative flex py-2 items-center select-none my-1">
                                                     <div className="flex-grow border-t border-slate-100 dark:border-zinc-900"></div>
-                                                    <span className="flex-shrink mx-4 text-xs sm:text-sm font-bold text-slate-400 dark:text-zinc-500">
+                                                    <span className="flex-shrink mx-4 text-xs font-medium text-slate-400 dark:text-zinc-500">
                                                         {group.date}
                                                     </span>
                                                     <div className="flex-grow border-t border-slate-100 dark:border-zinc-900"></div>
@@ -990,27 +990,27 @@ export default function AdminChat() {
                                                             <div key={msg.id} className="w-full flex justify-end mb-4">
                                                                 <div className="flex flex-col items-end max-w-[500px]">
                                                                     {/* Admin Outgoing Bubble */}
-                                                                    <div className="bg-[#0062cc] text-white rounded-2xl rounded-tr-xs p-4 shadow-xs text-sm sm:text-base leading-relaxed">
+                                                                    <div className="bg-[#0055a5] text-white rounded-xl rounded-tr-sm px-3.5 py-2.5 shadow-2xs text-sm leading-relaxed">
                                                                         <p className="whitespace-pre-wrap">{msg.text}</p>
 
                                                                         {/* Maintenance Ticket Card inside Outgoing Bubble */}
                                                                         {msg.maintenanceTicket && (
-                                                                            <div className="mt-3 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white rounded-xl border border-white/20 dark:border-zinc-800 p-3 shadow-xs text-left">
+                                                                            <div className="mt-3 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white rounded-lg border border-slate-200 dark:border-zinc-800 p-3 text-left">
                                                                                 <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-zinc-800">
                                                                                     <div className="flex items-center gap-2 min-w-0">
-                                                                                        <div className="w-7 h-7 rounded-md bg-blue-50 dark:bg-blue-950/60 text-[#0062cc] dark:text-blue-400 flex items-center justify-center shrink-0">
+                                                                                        <div className="w-7 h-7 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                                                                                             <Wrench className="w-4 h-4 stroke-[2.2]" />
                                                                                         </div>
                                                                                         <div className="min-w-0">
-                                                                                            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 block leading-none">
+                                                                                            <span className="text-[10px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400 block leading-none">
                                                                                                 Updated Ticket
                                                                                             </span>
-                                                                                            <span className="text-sm font-mono font-bold text-slate-900 dark:text-white leading-tight mt-0.5 block truncate">
+                                                                                            <span className="text-sm tabular-nums font-semibold text-slate-900 dark:text-white leading-tight mt-0.5 block truncate">
                                                                                                 {msg.maintenanceTicket.request_number}
                                                                                             </span>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0 ${
+                                                                                    <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0 ${
                                                                                         normalizeTicketStatus(msg.maintenanceTicket.status) === 'Resolved'
                                                                                             ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400'
                                                                                             : normalizeTicketStatus(msg.maintenanceTicket.status) === 'In Progress'
@@ -1023,11 +1023,11 @@ export default function AdminChat() {
                                                                                     </span>
                                                                                 </div>
                                                                                 <div className="pt-2">
-                                                                                    <h5 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-tight">
+                                                                                    <h5 className="font-semibold text-sm text-slate-900 dark:text-white leading-tight">
                                                                                         {msg.maintenanceTicket.title}
                                                                                     </h5>
                                                                                     {msg.maintenanceTicket.description && (
-                                                                                        <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 mt-1 line-clamp-2">
+                                                                                        <p className="text-xs text-slate-600 dark:text-zinc-400 mt-1 line-clamp-2">
                                                                                             {msg.maintenanceTicket.description}
                                                                                         </p>
                                                                                     )}
@@ -1040,7 +1040,7 @@ export default function AdminChat() {
                                                                                                 `/admin/requests?tenant=${encodeURIComponent(selectedTenant.name)}&requestId=${msg.maintenanceTicket?.id}`
                                                                                             )
                                                                                         }
-                                                                                        className="mt-2.5 w-full pt-2 border-t border-slate-100 dark:border-zinc-800 text-xs sm:text-sm font-bold text-[#0062cc] dark:text-blue-400 flex items-center justify-between hover:underline cursor-pointer"
+                                                                                        className="mt-2.5 w-full pt-2 border-t border-slate-200 dark:border-zinc-800 text-xs font-medium text-[#0055a5] dark:text-blue-400 flex items-center justify-between hover:underline cursor-pointer"
                                                                                     >
                                                                                         <span>View Maintenance Ticket</span>
                                                                                         <ArrowRight className="w-4 h-4" />
@@ -1061,7 +1061,7 @@ export default function AdminChat() {
                                                                                         <div className="flex items-center gap-2.5 min-w-0">
                                                                                             <FileText className="w-4 h-4 text-white shrink-0" />
                                                                                             <div className="min-w-0">
-                                                                                                <p className="truncate max-w-[200px] text-xs sm:text-sm font-semibold leading-tight">{msg.attachment.title}</p>
+                                                                                                <p className="truncate max-w-[200px] text-xs font-semibold leading-tight">{msg.attachment.title}</p>
                                                                                                 {msg.attachment.size && <span className="text-xs text-white/70">{msg.attachment.size}</span>}
                                                                                             </div>
                                                                                         </div>
@@ -1074,7 +1074,7 @@ export default function AdminChat() {
 
                                                                     {/* Timestamp & Read Receipt */}
                                                                     <div className="flex items-center gap-1 text-xs text-slate-400 dark:text-zinc-500 mt-1 pr-1 font-sans">
-                                                                        <CheckCheck className="w-4 h-4 text-[#0062cc] dark:text-blue-400" />
+                                                                        <CheckCheck className="w-4 h-4 text-[#0055a5] dark:text-blue-400" />
                                                                         <span>{msg.time}</span>
                                                                     </div>
                                                                 </div>
@@ -1091,24 +1091,24 @@ export default function AdminChat() {
                                                         return (
                                                             <div key={msg.id} className="w-full flex justify-start items-start gap-2.5 mb-4">
                                                                 <div className="shrink-0 mt-0.5">
-                                                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs select-none shadow-2xs ${getAvatarColor(selectedTenant.name)}`}>
+                                                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold text-xs select-none shadow-2xs ${getAvatarColor(selectedTenant.name)}`}>
                                                                         {selectedTenant.name.trim().charAt(0).toUpperCase()}
                                                                     </div>
                                                                 </div>
 
                                                                 <div className="flex flex-col items-start max-w-[460px] w-full sm:w-[370px]">
-                                                                    <div className="w-full bg-white dark:bg-zinc-900 rounded-2xl rounded-tl-xs border border-slate-200/90 dark:border-zinc-800 shadow-xs overflow-hidden">
+                                                                    <div className="w-full bg-white dark:bg-zinc-900 rounded-xl rounded-tl-sm border border-slate-200 dark:border-zinc-800 shadow-2xs overflow-hidden">
                                                                         {/* Ticket Header */}
-                                                                        <div className="px-3.5 py-2.5 bg-slate-50/80 dark:bg-zinc-900/80 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2">
+                                                                        <div className="px-3.5 py-2.5 bg-slate-50 dark:bg-zinc-900/80 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-2">
                                                                             <div className="flex items-center gap-2 min-w-0">
-                                                                                <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0062cc] dark:text-blue-400 flex items-center justify-center shrink-0">
+                                                                                <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                                                                                     <Wrench className="w-4 h-4 stroke-[2.2]" />
                                                                                 </div>
                                                                                 <div className="min-w-0">
-                                                                                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 block leading-none">
+                                                                                    <span className="text-[10px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400 block leading-none">
                                                                                         Requested Maintenance Ticket
                                                                                     </span>
-                                                                                    <span className="text-sm font-mono font-bold text-slate-900 dark:text-white leading-tight mt-0.5 block truncate">
+                                                                                    <span className="text-sm tabular-nums font-semibold text-slate-900 dark:text-white leading-tight mt-0.5 block truncate">
                                                                                         {ticket.request_number}
                                                                                     </span>
                                                                                 </div>
@@ -1117,22 +1117,22 @@ export default function AdminChat() {
                                                                             {/* Status - Colored text only */}
                                                                             <div className="shrink-0">
                                                                                 {normStatus === 'Pending' && (
-                                                                                    <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-amber-600 dark:text-amber-400">
+                                                                                    <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400">
                                                                                         <Clock className="w-3.5 h-3.5" /> Pending
                                                                                     </span>
                                                                                 )}
                                                                                 {normStatus === 'In Progress' && (
-                                                                                    <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400">
+                                                                                    <span className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400">
                                                                                         <User className="w-3.5 h-3.5" /> In Progress
                                                                                     </span>
                                                                                 )}
                                                                                 {normStatus === 'Resolved' && (
-                                                                                    <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                                                                                    <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
                                                                                         <CheckCircle2 className="w-3.5 h-3.5" /> Resolved
                                                                                     </span>
                                                                                 )}
                                                                                 {normStatus === 'Cancelled' && (
-                                                                                    <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400">
+                                                                                    <span className="inline-flex items-center gap-1 text-xs font-medium text-rose-600 dark:text-rose-400">
                                                                                         Cancelled
                                                                                     </span>
                                                                                 )}
@@ -1141,12 +1141,12 @@ export default function AdminChat() {
 
                                                                         {/* Ticket Body */}
                                                                         <div className="p-3.5 space-y-2">
-                                                                            <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">
+                                                                            <h4 className="font-semibold text-sm text-slate-900 dark:text-white leading-snug">
                                                                                 {ticket.title}
                                                                             </h4>
 
                                                                             {ticket.description && (
-                                                                                <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed line-clamp-3 whitespace-pre-wrap">
+                                                                                <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed line-clamp-3 whitespace-pre-wrap">
                                                                                     {ticket.description}
                                                                                 </p>
                                                                             )}
@@ -1158,17 +1158,17 @@ export default function AdminChat() {
                                                                                 </span>
                                                                                 <span className="text-slate-300 dark:text-zinc-700">•</span>
                                                                                 {normPriority === 'High' && (
-                                                                                    <span className="inline-flex items-center gap-1 font-bold text-rose-600 dark:text-rose-400">
+                                                                                    <span className="inline-flex items-center gap-1 font-medium text-rose-600 dark:text-rose-400">
                                                                                         <Flame className="w-3.5 h-3.5 fill-current" /> High Priority
                                                                                     </span>
                                                                                 )}
                                                                                 {normPriority === 'Medium' && (
-                                                                                    <span className="inline-flex items-center gap-1 font-bold text-amber-600 dark:text-amber-400">
+                                                                                    <span className="inline-flex items-center gap-1 font-medium text-amber-600 dark:text-amber-400">
                                                                                         <Zap className="w-3.5 h-3.5 fill-current" /> Medium Priority
                                                                                     </span>
                                                                                 )}
                                                                                 {normPriority === 'Low' && (
-                                                                                    <span className="inline-flex items-center font-bold text-teal-600 dark:text-teal-400">
+                                                                                    <span className="inline-flex items-center font-medium text-teal-600 dark:text-teal-400">
                                                                                         Low Priority
                                                                                     </span>
                                                                                 )}
@@ -1203,7 +1203,7 @@ export default function AdminChat() {
                                                                                         `/admin/requests?tenant=${encodeURIComponent(selectedTenant.name)}&requestId=${ticket.id}`
                                                                                     )
                                                                                 }
-                                                                                className="w-full px-3.5 py-2.5 border-t border-slate-100 dark:border-zinc-800 bg-slate-50/40 dark:bg-zinc-900/40 hover:bg-blue-50/60 dark:hover:bg-blue-950/30 text-xs sm:text-sm font-bold text-[#0062cc] dark:text-blue-400 flex items-center justify-between transition-colors cursor-pointer"
+                                                                                className="w-full px-3.5 py-2.5 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-xs font-medium text-[#0055a5] dark:text-blue-400 flex items-center justify-between transition-colors cursor-pointer"
                                                                             >
                                                                                 <span>View Maintenance Ticket</span>
                                                                                 <ArrowRight className="w-4 h-4" />
@@ -1223,13 +1223,13 @@ export default function AdminChat() {
                                                     return (
                                                         <div key={msg.id} className="w-full flex justify-start items-start gap-2.5 mb-4">
                                                             <div className="shrink-0 mt-0.5">
-                                                                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs select-none shadow-2xs ${getAvatarColor(selectedTenant.name)}`}>
+                                                                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold text-xs select-none shadow-2xs ${getAvatarColor(selectedTenant.name)}`}>
                                                                     {selectedTenant.name.trim().charAt(0).toUpperCase()}
                                                                 </div>
                                                             </div>
 
                                                             <div className="flex flex-col items-start max-w-[480px]">
-                                                                <div className="bg-[#f0f2f5] dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 rounded-2xl rounded-tl-xs px-4 py-3 shadow-2xs text-sm sm:text-base leading-relaxed border border-slate-100 dark:border-zinc-800/80">
+                                                                <div className="bg-slate-100 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 rounded-xl rounded-tl-sm px-3.5 py-2.5 text-sm leading-relaxed border border-slate-200/70 dark:border-zinc-800">
                                                                     <p className="whitespace-pre-wrap">{msg.text}</p>
                                                                     {msg.attachment && (
                                                                         <div className="mt-2.5 pt-2 border-t border-slate-200/60 dark:border-zinc-800">
@@ -1238,8 +1238,8 @@ export default function AdminChat() {
                                                                                     <img src={msg.attachment.url} alt={msg.attachment.title} className="max-h-60 max-w-full rounded-lg object-contain bg-black/5 dark:bg-black/20" />
                                                                                 </a>
                                                                             ) : (
-                                                                                <a href={msg.attachment.url} download={msg.attachment.title} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-zinc-700 transition-colors">
-                                                                                    <FileText className="w-4 h-4 text-[#0062cc]" />
+                                                                                <a href={msg.attachment.url} download={msg.attachment.title} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-700 transition-colors">
+                                                                                    <FileText className="w-4 h-4 text-[#0055a5]" />
                                                                                     <span className="truncate max-w-[200px]">{msg.attachment.title}</span>
                                                                                     <Download className="w-3.5 h-3.5 opacity-70 ml-1" />
                                                                                 </a>
@@ -1262,7 +1262,7 @@ export default function AdminChat() {
                             </div>
 
                             {/* Chat Input Bar */}
-                            <div className="p-3.5 border-t border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 shrink-0">
+                            <div className="p-3 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shrink-0">
                                 {/* Hidden file input to open file manager */}
                                 <input
                                     ref={fileInputRef}
@@ -1274,25 +1274,25 @@ export default function AdminChat() {
 
                                 {/* Selected Attachment Preview Banner */}
                                 {selectedFile && (
-                                    <div className="mb-2.5 px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-between gap-3 shadow-2xs">
+                                    <div className="mb-2.5 px-3 py-2 rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-3">
                                         <div className="flex items-center gap-2.5 min-w-0">
                                             {filePreviewUrl ? (
                                                 <div className="w-10 h-10 rounded-lg overflow-hidden border border-slate-200 dark:border-zinc-700 bg-black/5 shrink-0">
                                                     <img src={filePreviewUrl} alt={selectedFile.name} className="w-full h-full object-cover" />
                                                 </div>
                                             ) : (
-                                                <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0062cc] dark:text-blue-400 flex items-center justify-center border border-blue-200/50 dark:border-blue-900/50 shrink-0">
+                                                <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0">
                                                     <FileText className="w-5 h-5 stroke-[2]" />
                                                 </div>
                                             )}
                                             <div className="min-w-0">
-                                                <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate max-w-[240px] sm:max-w-md">
+                                                <p className="text-sm font-medium text-slate-900 dark:text-white truncate max-w-[240px] sm:max-w-md">
                                                     {selectedFile.name}
                                                 </p>
-                                                <div className="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500 dark:text-zinc-400 font-semibold">
-                                                    <span className="font-mono">{formatFileSize(selectedFile.size)}</span>
+                                                <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400">
+                                                    <span className="tabular-nums">{formatFileSize(selectedFile.size)}</span>
                                                     <span>•</span>
-                                                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">Max {MAX_FILE_SIZE_MB} MB</span>
+                                                    <span className="text-emerald-600 dark:text-emerald-400 font-medium">Max {MAX_FILE_SIZE_MB} MB</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -1314,9 +1314,9 @@ export default function AdminChat() {
                                         type="button"
                                         onClick={() => fileInputRef.current?.click()}
                                         disabled={isSending}
-                                        className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+                                        className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
                                             selectedFile
-                                                ? "bg-blue-50 text-[#0062cc] dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-900/40"
+                                                ? "bg-slate-100 text-slate-700 dark:bg-zinc-800 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700"
                                                 : "text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800"
                                         }`}
                                         title={`Attach image or file (Max ${MAX_FILE_SIZE_MB} MB)`}
@@ -1330,14 +1330,14 @@ export default function AdminChat() {
                                         placeholder={selectedFile ? "Add a message with this file (optional)..." : "Type a message..."}
                                         value={newMessage}
                                         onChange={(e) => setNewMessage(e.target.value)}
-                                        className="flex-1 py-3 px-4 text-sm sm:text-base rounded-xl bg-slate-50/70 dark:bg-zinc-900/90 border border-slate-200/80 dark:border-zinc-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-600 transition-all"
+                                        className="flex-1 h-9 px-3 text-sm rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0055a5] transition-colors"
                                     />
 
                                     {/* Send Button */}
                                     <button
                                         type="submit"
                                         disabled={(!newMessage.trim() && !selectedFile) || isSending}
-                                        className="w-9 h-9 rounded-xl bg-[#0062cc] hover:bg-[#0052ad] text-white flex items-center justify-center shadow-xs transition-colors cursor-pointer shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
+                                        className="w-9 h-9 rounded-lg bg-[#0055a5] hover:bg-[#00478f] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
                                         title="Send message"
                                     >
                                         <Send className="w-4 h-4 ml-0.5" />
@@ -1349,7 +1349,7 @@ export default function AdminChat() {
                         /* No conversation selected placeholder */
                         <div className="flex-1 flex flex-col items-center justify-center text-slate-400 dark:text-zinc-500">
                             <MessageSquare className="w-14 h-14 mb-3 opacity-30" />
-                            <p className="text-base sm:text-lg font-bold text-slate-600 dark:text-zinc-300">
+                            <p className="text-sm font-semibold text-slate-600 dark:text-zinc-300">
                                 {isLoadingConversations ? 'Loading conversations...' : 'Select a conversation'}
                             </p>
                             <p className="text-sm font-medium mt-1">Choose a tenant from the list to start messaging.</p>
@@ -1360,25 +1360,25 @@ export default function AdminChat() {
                 {/* ========================================================
                     RIGHT COLUMN: Details Panel
                    ======================================================== */}
-                <div className="hidden lg:flex w-72 xl:w-80 shrink-0 flex-col gap-3.5 p-4 bg-slate-50/50 dark:bg-zinc-900/30 overflow-y-auto custom-scrollbar">
+                <div className="hidden lg:flex w-72 xl:w-80 shrink-0 flex-col gap-3 p-4 bg-slate-50/50 dark:bg-zinc-900/30 overflow-y-auto custom-scrollbar">
 
                     {selectedTenant && (
                         <>
                             {/* Card 1: Resident / Tenant Profile */}
-                            <div className="bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-4 shadow-xs space-y-3.5">
+                            <div className="bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs space-y-3.5">
                                 {/* Avatar + Name + Status + Room */}
                                 <div className="flex items-start gap-3">
                                     <div className="relative shrink-0">
                                         {selectedTenant.isGroup ? (
-                                            <div className="w-14 h-14 rounded-full bg-blue-100 dark:bg-blue-900/50 text-[#0062cc] dark:text-blue-400 flex items-center justify-center shadow-xs">
+                                            <div className="w-14 h-14 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center">
                                                 <Users className="w-7 h-7 stroke-[2.2]" />
                                             </div>
                                         ) : selectedTenant.isTeam ? (
-                                            <div className="w-14 h-14 rounded-full bg-blue-100 dark:bg-blue-900/50 text-[#0062cc] dark:text-blue-400 flex items-center justify-center shadow-xs">
+                                            <div className="w-14 h-14 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center">
                                                 <Wrench className="w-7 h-7 stroke-[2.2]" />
                                             </div>
                                         ) : (
-                                            <div className={`w-14 h-14 rounded-full flex items-center justify-center font-bold text-xl shadow-xs select-none ${getAvatarColor(selectedTenant.name)}`}>
+                                            <div className={`w-14 h-14 rounded-full flex items-center justify-center font-semibold text-xl shadow-2xs select-none ${getAvatarColor(selectedTenant.name)}`}>
                                                 {selectedTenant.name.trim().charAt(0).toUpperCase()}
                                             </div>
                                         )}
@@ -1389,19 +1389,19 @@ export default function AdminChat() {
                                     </div>
 
                                     <div className="min-w-0 flex-1">
-                                        <h3 className="font-bold text-lg sm:text-xl text-slate-900 dark:text-white truncate leading-tight">
+                                        <h3 className="font-semibold text-base text-slate-900 dark:text-white truncate leading-tight">
                                             {selectedTenant.name}
                                         </h3>
 
                                         {/* Online / Offline badge */}
                                         <div className="flex items-center gap-1.5 mt-1.5">
                                             {selectedTenant.is_online ? (
-                                                <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                                                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
                                                     <span className="w-2 h-2 rounded-full bg-emerald-500" />
                                                     Online
                                                 </span>
                                             ) : (
-                                                <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-500 dark:text-zinc-400">
+                                                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-zinc-400">
                                                     <span className="w-2 h-2 rounded-full bg-slate-400" />
                                                     Offline
                                                 </span>
@@ -1409,7 +1409,7 @@ export default function AdminChat() {
                                         </div>
 
                                         {/* Room & Bedspace info */}
-                                        <div className="flex items-center gap-1.5 text-sm sm:text-base text-slate-500 dark:text-zinc-400 mt-2 truncate">
+                                        <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400 mt-2 truncate">
                                             <Building2 className="w-4 h-4 shrink-0 text-slate-400" />
                                             <span className="truncate">
                                                 {selectedTenant.room_number || "Room —"} {selectedTenant.bed_space ? `• ${selectedTenant.bed_space}` : ""}
@@ -1419,7 +1419,7 @@ export default function AdminChat() {
                                 </div>
 
                                 {/* Contact Info (Email & Phone) */}
-                                <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-zinc-900 text-sm sm:text-base">
+                                <div className="space-y-2 pt-3 border-t border-slate-200 dark:border-zinc-800 text-xs">
                                     <div className="flex items-center gap-2.5 text-slate-600 dark:text-zinc-300">
                                         <Mail className="w-4 h-4 text-slate-400 shrink-0" />
                                         <span className="truncate">{selectedTenant.email || "No email registered"}</span>
@@ -1433,7 +1433,7 @@ export default function AdminChat() {
                                 {/* View Tenant Profile Button */}
                                 <Link
                                     href={`/admin/tenants?tenant=${encodeURIComponent(selectedTenant.name)}`}
-                                    className="w-full py-2.5 px-3 border border-[#0062cc] text-[#0062cc] hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                                    className="w-full h-9 px-3 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
                                 >
                                     <ExternalLink className="w-4 h-4" />
                                     <span>View Tenant Profile</span>
@@ -1441,8 +1441,8 @@ export default function AdminChat() {
                             </div>
 
                             {/* Card 2: Quick Actions */}
-                            <div className="bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-4 shadow-xs">
-                                <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-3">
+                            <div className="bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-2xs">
+                                <h4 className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400 mb-2">
                                     Quick Actions
                                 </h4>
 
@@ -1450,10 +1450,10 @@ export default function AdminChat() {
                                     {/* View Room Details */}
                                     <Link
                                         href={`/admin/rooms${selectedTenant.room_number ? `?search=${encodeURIComponent(selectedTenant.room_number.replace(/\D/g, ''))}` : ''}`}
-                                        className="w-full p-2.5 rounded-xl border border-slate-200/70 dark:border-zinc-800 hover:border-blue-300 hover:bg-blue-50/40 dark:hover:bg-zinc-900 flex items-center justify-between text-sm font-semibold text-slate-700 dark:text-zinc-200 transition-colors group cursor-pointer"
+                                        className="w-full px-2 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-zinc-900 flex items-center justify-between text-sm font-medium text-slate-700 dark:text-zinc-200 transition-colors group cursor-pointer"
                                     >
                                         <div className="flex items-center gap-2.5">
-                                            <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0062cc] dark:text-blue-400 flex items-center justify-center shrink-0">
+                                            <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                                                 <FileText className="w-4 h-4 stroke-[2.2]" />
                                             </div>
                                             <span>View Room Details</span>
@@ -1464,10 +1464,10 @@ export default function AdminChat() {
                                     {/* View Payment History */}
                                     <Link
                                         href={`/admin/billing?tenant=${encodeURIComponent(selectedTenant.name)}&tenantId=${encodeURIComponent(String(selectedTenant.id))}&history=true`}
-                                        className="w-full p-2.5 rounded-xl border border-slate-200/70 dark:border-zinc-800 hover:border-blue-300 hover:bg-blue-50/40 dark:hover:bg-zinc-900 flex items-center justify-between text-sm font-semibold text-slate-700 dark:text-zinc-200 transition-colors group cursor-pointer"
+                                        className="w-full px-2 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-zinc-900 flex items-center justify-between text-sm font-medium text-slate-700 dark:text-zinc-200 transition-colors group cursor-pointer"
                                     >
                                         <div className="flex items-center gap-2.5">
-                                            <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0062cc] dark:text-blue-400 flex items-center justify-center shrink-0">
+                                            <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                                                 <CreditCard className="w-4 h-4 stroke-[2.2]" />
                                             </div>
                                             <span>View Payment History</span>
@@ -1479,10 +1479,10 @@ export default function AdminChat() {
                                     <button
                                         type="button"
                                         onClick={handleViewMaintenanceRequest}
-                                        className="w-full p-2.5 rounded-xl border border-slate-200/70 dark:border-zinc-800 hover:border-blue-300 hover:bg-blue-50/40 dark:hover:bg-zinc-900 flex items-center justify-between text-sm font-semibold text-slate-700 dark:text-zinc-200 transition-colors group cursor-pointer"
+                                        className="w-full px-2 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-zinc-900 flex items-center justify-between text-sm font-medium text-slate-700 dark:text-zinc-200 transition-colors group cursor-pointer"
                                     >
                                         <div className="flex items-center gap-2.5">
-                                            <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0062cc] dark:text-blue-400 flex items-center justify-center shrink-0">
+                                            <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                                                 <Wrench className="w-4 h-4 stroke-[2.2]" />
                                             </div>
                                             <span>View Request Maintenance</span>
@@ -1494,10 +1494,10 @@ export default function AdminChat() {
                                     <button
                                         type="button"
                                         onClick={() => setShowAnnouncementModal(true)}
-                                        className="w-full p-2.5 rounded-xl border border-slate-200/70 dark:border-zinc-800 hover:border-blue-300 hover:bg-blue-50/40 dark:hover:bg-zinc-900 flex items-center justify-between text-sm font-semibold text-slate-700 dark:text-zinc-200 transition-colors group cursor-pointer"
+                                        className="w-full px-2 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-zinc-900 flex items-center justify-between text-sm font-medium text-slate-700 dark:text-zinc-200 transition-colors group cursor-pointer"
                                     >
                                         <div className="flex items-center gap-2.5">
-                                            <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0062cc] dark:text-blue-400 flex items-center justify-center shrink-0">
+                                            <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 flex items-center justify-center shrink-0">
                                                 <Bell className="w-4 h-4 stroke-[2.2]" />
                                             </div>
                                             <span>Post Announcement</span>
@@ -1516,10 +1516,10 @@ export default function AdminChat() {
             {/* Post Announcement Modal */}
             {showAnnouncementModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+                    <div className="bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl shadow-xl w-full max-w-md overflow-hidden">
                         <div className="p-5 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between">
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <Bell className="w-5 h-5 text-[#0062cc] dark:text-blue-400" />
+                            <h3 className="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                                <Bell className="w-5 h-5 text-slate-500 dark:text-zinc-400" />
                                 Post Announcement
                             </h3>
                             <button
@@ -1534,7 +1534,7 @@ export default function AdminChat() {
 
                         <form onSubmit={handlePostAnnouncement}>
                             <div className="p-5">
-                                <label className="block text-sm font-semibold text-slate-700 dark:text-zinc-300 mb-1">
+                                <label className="block text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400 mb-1.5">
                                     Message
                                 </label>
                                 <textarea
@@ -1542,7 +1542,7 @@ export default function AdminChat() {
                                     onChange={(e) => setAnnouncementText(e.target.value)}
                                     rows={5}
                                     placeholder="e.g. Water interruption on Saturday, 8:00 AM to 12:00 PM."
-                                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm text-slate-900 dark:text-white outline-none focus:border-[#0062cc] dark:focus:border-blue-500 resize-none"
+                                    className="w-full px-3 py-2 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg text-sm text-slate-900 dark:text-white outline-none focus:ring-1 focus:ring-[#0055a5] focus:border-[#0055a5] resize-none"
                                     required
                                 />
                                 <p className="text-xs text-slate-500 dark:text-zinc-400 mt-2">
@@ -1555,14 +1555,14 @@ export default function AdminChat() {
                                     type="button"
                                     onClick={() => setShowAnnouncementModal(false)}
                                     disabled={isPostingAnnouncement}
-                                    className="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer disabled:opacity-50"
+                                    className="h-9 px-4 rounded-lg text-sm font-medium text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer disabled:opacity-50"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={isPostingAnnouncement}
-                                    className="px-5 py-2.5 rounded-xl bg-[#0062cc] hover:bg-[#0052a8] text-white text-sm font-bold transition-colors cursor-pointer disabled:opacity-50"
+                                    className="h-9 px-4 rounded-lg bg-[#0055a5] hover:bg-[#00478f] text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50"
                                 >
                                     {isPostingAnnouncement ? 'Publishing...' : 'Publish'}
                                 </button>
