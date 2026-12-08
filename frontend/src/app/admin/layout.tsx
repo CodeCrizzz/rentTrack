@@ -468,18 +468,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                             <SidebarTrigger className="-ml-2 text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white" />
                             <div className="h-5 w-px bg-slate-200 dark:bg-zinc-800 hidden sm:block" />
                             <div className="flex flex-col">
-                                <h1 className="text-base sm:text-lg lg:text-xl font-black text-slate-900 dark:text-white leading-tight tracking-tight">
+                                <h1 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-tight tracking-tight">
                                     {getPageTitle()}
                                 </h1>
-                                <p className="text-xs sm:text-sm font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest hidden sm:block">
-                                    Admin Portal
+                                <p className="text-[11px] font-medium text-slate-400 dark:text-zinc-500 tracking-wide hidden sm:block">
+                                    RentTrack Admin
                                 </p>
                             </div>
                         </div>
 
                         <div className="flex items-center gap-2">
                             {currentDate && (
-                                <div className="hidden md:flex items-center px-3 py-1.5 mr-2 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-zinc-800 rounded-lg text-sm font-semibold text-slate-700 dark:text-zinc-200">
+                                <div className="hidden md:flex items-center px-3 py-1.5 mr-2 bg-white dark:bg-white/5 border border-slate-200 dark:border-zinc-800 rounded-lg text-xs font-medium text-slate-500 dark:text-zinc-300">
                                     {currentDate}
                                 </div>
                             )}
@@ -611,10 +611,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                         const isManageTenants = pathname?.startsWith('/admin/tenants');
                         const isRequests = pathname?.startsWith('/admin/requests');
                         const isActivityLogs = pathname?.startsWith('/admin/activity-logs');
-                        const isNoPageScroll = isManageRooms || isManageTenants || isRequests || isActivityLogs;
+                        const isChat = pathname?.startsWith('/admin/chat');
+                        const isNoPageScroll = isManageRooms || isManageTenants || isRequests || isActivityLogs || isChat;
                         return (
-                            <div className={`flex-1 flex flex-col ${isNoPageScroll ? 'overflow-hidden' : 'overflow-y-auto'} overflow-x-hidden ${isNoPageScroll ? '' : 'custom-scrollbar'} bg-[#f4f7fb] dark:bg-background`}>
-                                <div className={`px-4 pt-3 pb-2 sm:px-5 sm:pt-3.5 sm:pb-2.5 lg:px-6 lg:pt-3.5 lg:pb-2.5 relative ${isNoPageScroll ? 'h-full flex-1 flex flex-col min-h-0 overflow-hidden' : ''}`}>
+                            <div className={`flex-1 flex flex-col ${isNoPageScroll ? 'overflow-hidden' : 'overflow-y-auto'} overflow-x-hidden ${isNoPageScroll ? '' : 'custom-scrollbar'} bg-slate-50 dark:bg-background`}>
+                                <div className={`px-4 pt-4 pb-3 sm:px-6 sm:pt-5 sm:pb-4 lg:px-8 relative ${isNoPageScroll ? 'h-full flex-1 flex flex-col min-h-0 overflow-hidden' : ''}`}>
                                     <AnimatePresence mode="wait">
                                         <div key={`${pathname}-${refreshKey}`} className={`w-full flex-1 flex flex-col ${isNoPageScroll ? 'h-full min-h-0 overflow-hidden' : ''}`}>
                                             {children}
